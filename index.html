@@ -44,16 +44,48 @@
 
   <section class="card">
     <h2>Patch lain yang sedang dikerjakan</h2>
-    <ul class="games">
-      <li><span>Crimson Gem Saga</span><span class="badge testing">Sedang diuji</span></li>
-      <li><span>Persona 3 Portable</span><span class="badge testing">Sedang diuji</span></li>
-      <li><span>Mystic Chronicles</span><span class="badge testing">Sedang diuji</span></li>
-      <li><span>Brandish - The Dark Revenant</span><span class="badge testing">Sedang diuji</span></li>
-      <li><span>Ys Seven</span><span class="badge testing">Sedang diuji</span></li>
-      <li><span>Lunar - Silver Star Harmony</span><span class="badge working">Sedang diterjemahkan</span></li>
-    </ul>
+    <div id="stats-list">
+      <ul class="games">
+        <li><span>Crimson Gem Saga</span><span class="badge testing">Sedang diuji</span></li>
+        <li><span>Persona 3 Portable</span><span class="badge testing">Sedang diuji</span></li>
+        <li><span>Mystic Chronicles</span><span class="badge testing">Sedang diuji</span></li>
+        <li><span>Brandish - The Dark Revenant</span><span class="badge testing">Sedang diuji</span></li>
+        <li><span>Ys Seven</span><span class="badge testing">Sedang diuji</span></li>
+        <li><span>Lunar - Silver Star Harmony</span><span class="badge working">Sedang diterjemahkan</span></li>
+      </ul>
+    </div>
+    <p class="small" id="stats-updated">Statistik dari Patch ID.</p>
     <p class="small">Patch yang masih diuji belum dibagikan untuk umum. Begitu lolos uji main dan pemeriksaan akhir, tombol unduhnya muncul di halaman ini.</p>
   </section>
+<script>
+(function () {
+  function fmt(n) { return n == null ? null : n.toLocaleString('id-ID'); }
+  fetch('stats.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error('no stats'); return r.json(); })
+    .then(function (data) {
+      var wrap = document.getElementById('stats-list');
+      var html = '<ul class="games stats">';
+      data.games.forEach(function (g) {
+        html += '<li class="stat-row">';
+        html += '<div class="stat-head"><span class="stat-name">' + g.name + '</span>' +
+          '<span class="badge ' + g.status + '">' + g.statusLabel + '</span></div>';
+        html += '<div class="bar" role="progressbar" aria-valuenow="' + g.pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan ' + g.name + '">' +
+          '<div class="bar-fill ' + g.status + '" style="width:' + g.pct + '%"></div></div>';
+        var meta = g.pct + '% teks terjemah';
+        if (g.translated != null && g.total != null) meta += ' · ' + fmt(g.translated) + ' dari ' + fmt(g.total) + ' baris';
+        if (g.final != null) meta += ' · Final ' + fmt(g.final);
+        html += '<div class="stat-meta">' + meta + '</div>';
+        if (g.note) html += '<div class="stat-note">' + g.note + '</div>';
+        html += '</li>';
+      });
+      html += '</ul>';
+      wrap.innerHTML = html;
+      document.getElementById('stats-updated').textContent =
+        'Statistik nyata dari Patch ID · diperbarui ' + data.updatedAt + '.';
+    })
+    .catch(function () { /* daftar statis tetap tampil */ });
+})();
+</script>
 
   <section class="card">
     <h2>Tentang Patch ID</h2>

@@ -96,6 +96,23 @@ main { max-width: 46rem; margin: 0 auto; padding: 1.4rem 1rem 2rem; }
   border-bottom: 1px solid var(--border);
 }
 .games li:last-child { border-bottom: none; }
+.games.stats li.stat-row { display: block; padding: 0.8rem 0; }
+.stat-head { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; }
+.stat-name { font-weight: 600; }
+.bar {
+  height: 0.55rem;
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  margin: 0.5rem 0 0.35rem;
+  overflow: hidden;
+}
+.bar-fill { height: 100%; border-radius: 999px; }
+.bar-fill.testing { background: var(--amber); }
+.bar-fill.working { background: var(--blue); }
+.bar-fill.ready { background: var(--green); }
+.stat-meta { font-size: 0.88rem; color: var(--text); }
+.stat-note { font-size: 0.85rem; color: var(--muted); }
 .small { color: var(--muted); font-size: 0.9rem; }
 footer { text-align: center; color: var(--muted); padding: 1rem 1rem 2.5rem; font-size: 0.9rem; }
 footer a { color: var(--accent-soft); }
