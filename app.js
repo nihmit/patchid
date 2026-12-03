@@ -74,6 +74,11 @@ function displayTranslated(p) {
   if (p.slug === "mystic-chronicles") return 18230;
   return s.translated;
 }
+function displayTotal(p) {
+  var s = statsOf(p);
+  if (p.slug === "mystic-chronicles") return 18230; /* total teks v4; total mentah aplikasi 18.231 termasuk 1 baris hantu */
+  return s.total_in_scope;
+}
 function platformLabel(p) {
   var base = p.platform || "PSP";
   var bits = ["USA"];
@@ -255,7 +260,7 @@ function gameCard(p, withDownload) {
     requestAnimationFrame(function () { fill.style.width = pct + "%"; });
   });
 
-  var counts = fmt(displayTranslated(p)) + " dari " + fmt(s.total_in_scope) + " baris terjemah";
+  var counts = fmt(displayTranslated(p)) + " dari " + fmt(displayTotal(p)) + " baris terjemah";
   if (s.final_count != null) counts += " · Final " + fmt(s.final_count);
   body.appendChild(el("div", "counts", counts));
   if (TEST_INFO[p.slug]) body.appendChild(el("div", "note", "Pengujian: " + TEST_INFO[p.slug]));
@@ -306,7 +311,7 @@ function renderLiveStrip() {
   state.projects.forEach(function (p) {
     var s = statsOf(p);
     totalT += displayTranslated(p) || 0;
-    totalAll += s.total_in_scope || 0;
+    totalAll += displayTotal(p) || 0;
     if (p.status === "ready") ready++;
   });
   var pct = totalAll > 0 ? Math.round((totalT / totalAll) * 100) : 0;
