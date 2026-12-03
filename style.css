@@ -77,6 +77,17 @@ main { max-width: 46rem; margin: 0 auto; padding: 0 1rem 2rem; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn:hover { filter: brightness(1.15); }
 .steps li { margin-bottom: 0.45rem; }
+.steps p { margin: 0.3rem 0; }
+.shot img, .shot-full img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: block;
+}
+.shot-full { text-align: center; }
+.shot-full img { max-width: 17rem; margin: 0 auto; }
+.small-shot img { max-width: 8rem; }
 .games { list-style: none; padding: 0; margin: 0; }
 .games li {
   display: flex;
