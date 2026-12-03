@@ -190,6 +190,7 @@ function renderDownloads() {
 }
 
 function renderOverall(data) {
+  if (!document.getElementById("ov-games")) return;
   var games = data.games;
   var ready = games.filter(function (g) { return g.status === "ready"; }).length;
   var translated = 0, total = 0;
