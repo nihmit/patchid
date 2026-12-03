@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Patch ID — Patch Bahasa Indonesia untuk Game PSP</title>
 <meta name="description" content="Patch ID membagikan patch terjemahan bahasa Indonesia untuk game PSP dalam bentuk file xdelta kecil. Tanpa file game, tanpa ISO.">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -18,6 +18,7 @@
     <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
       <a href="#unduh">Unduh Patch</a>
       <a href="#progres">Progres</a>
+      <a href="#aktivitas">Aktivitas</a>
       <a href="#pasang">Cara Pasang</a>
       <a href="#tentang">Tentang</a>
       <a href="https://github.com/nihmit/patchid" target="_blank" rel="noopener">GitHub</a>
@@ -32,6 +33,8 @@
       <p>Memuat statistik Patch ID…</p>
     </div>
     <div id="stats-error" class="state-box" hidden></div>
+
+    <div class="live-strip" id="live-strip" aria-label="Statistik langsung keseluruhan"></div>
 
     <section class="block" id="unduh">
       <div class="section-head">
@@ -68,6 +71,18 @@
       </div>
       <p class="updated" id="stats-updated">Statistik dari Patch ID.</p>
       <p class="small">Patch yang masih diuji belum dibagikan untuk umum. Begitu lolos uji main dan pemeriksaan akhir, tombol unduhnya muncul di halaman ini.</p>
+    </section>
+
+    <section class="block" id="aktivitas">
+      <div class="section-head">
+        <div>
+          <h2>Log Aktivitas</h2>
+          <p>Aktivitas terbaru dari Patch ID — terjemahan, finalisasi, build, verifikasi, dan rilis.</p>
+        </div>
+      </div>
+      <div class="info-card">
+        <div id="activity-list"></div>
+      </div>
     </section>
 
     <section class="block" id="pasang">
@@ -134,6 +149,7 @@
   </div>
 </footer>
 
-<script src="app.js?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
