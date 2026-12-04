@@ -69,7 +69,8 @@ function fmtDate(iso) {
 function badge(status, label) {
   var b = el("span", "badge " + status);
   b.appendChild(el("span", "pulse"));
-  b.appendChild(document.createTextNode(label));
+  var text = status === "ready" ? "Sudah Rilis" : "Belum Rilis";
+  b.appendChild(document.createTextNode(text));
   return b;
 }
 function statsOf(p) { return state.stats[p.id] || {}; }
@@ -237,17 +238,16 @@ function gameCard(p, withDownload) {
   img.addEventListener("error", function () {
     cw.textContent = "";
     cw.appendChild(el("div", "cover-fallback", p.name));
-    var bb = el("div", "cover-badge"); bb.appendChild(badge(p.status, p.status_label)); cw.appendChild(bb);
   });
   cw.appendChild(bg);
   cw.appendChild(img);
-  var cb = el("div", "cover-badge");
-  cb.appendChild(badge(p.status, p.status_label));
-  cw.appendChild(cb);
   card.appendChild(cw);
 
   var body = el("div", "card-body");
-  body.appendChild(el("h3", null, p.name));
+  var titleRow = el("div", "title-row");
+  titleRow.appendChild(el("h3", null, p.name));
+  titleRow.appendChild(badge(p.status, p.status_label));
+  body.appendChild(titleRow);
 
   var ml = el("div", "meta-line");
   ml.appendChild(el("span", null, platformLabel(p)));
