@@ -114,9 +114,13 @@ a { color: #C4B5FD; }
 
 /* Sections */
 section.block { padding: 2rem 0 .6rem; }
-.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.section-head h2 { margin: 0; font-size: 1.45rem; }
-.section-head p { margin: .2rem 0 0; color: var(--muted); font-size: .92rem; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .9rem; }
+.section-head h2 { margin: 0; font-size: 1.4rem; line-height: 1.25; position: relative; padding-left: .7rem; }
+.section-head h2::before {
+  content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 4px;
+  border-radius: 999px; background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+.section-head p { margin: .25rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; max-width: 36rem; }
 
 /* Toolbar */
 .toolbar { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
