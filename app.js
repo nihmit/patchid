@@ -48,6 +48,7 @@ function el(tag, cls, text) {
   return n;
 }
 function fmt(n) { return n == null ? "—" : Number(n).toLocaleString("id-ID"); }
+var MONTHS_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 function fmtBytes(b) {
   if (b == null) return "—";
   return (b / 1048576).toFixed(2).replace(".", ",") + " MB (xdelta)";
@@ -340,6 +341,102 @@ function renderLiveStrip() {
   strip.appendChild(sync);
 }
 
+function witDate(iso) {
+  var d = new Date(iso);
+  return new Date(d.getTime() + 9 * 3600 * 1000);
+}
+function dayKey(iso) {
+  var d = witDate(iso);
+  return d.getUTCFullYear() + "-" + (d.getUTCMonth() + 1) + "-" + d.getUTCDate();
+}
+function dayLabel(iso) {
+  var k = dayKey(iso);
+  var now = new Date(Date.now() + 9 * 3600 * 1000);
+  var today = now.getUTCFullYear() + "-" + (now.getUTCMonth() + 1) + "-" + now.getUTCDate();
+  var y = new Date(now.getTime() - 86400000);
+  var yest = y.getUTCFullYear() + "-" + (y.getUTCMonth() + 1) + "-" + y.getUTCDate();
+  if (k === today) return "Hari ini";
+  if (k === yest) return "Kemarin";
+  var d = witDate(iso);
+  return d.getUTCDate() + " " + MONTHS_ID[d.getUTCMonth()] + " " + d.getUTCFullYear();
+}
+function timeLabel(iso) {
+  var d = witDate(iso);
+  var hh = ("0" + d.getUTCHours()).slice(-2);
+  var mm = ("0" + d.getUTCMinutes()).slice(-2);
+  return hh + "." + mm + " WIT";
+}
+function shortEvidence(summary) {
+  var s = String(summary || "");
+  var i = s.indexOf("— ");
+  if (i >= 0) s = s.slice(i + 2);
+  s = s.replace(/^(Laporan|Screenshot) big [^:]+:\s*/, "");
+  s = s.replace(/\s*\(CRC32 [0-9a-f]+\)/gi, "");
+  s = s.replace(/\s*pada uji main v\d+/i, "");
+  if (s.length > 150) s = s.slice(0, 147) + "…";
+  return s;
+}
+function countOf(summary) {
+  var m = String(summary || "").match(/([\d.]+)\s*(baris|string)/);
+  if (!m) return 0;
+  return parseInt(m[1].replace(/\./g, ""), 10) || 0;
+}
+function groupEvents(events) {
+  var groups = [];
+  var byKey = {};
+  var histFinalDays = {};
+  events.forEach(function (e) {
+    if (e.kind === "finalization" && countOf(e.summary) > 0) histFinalDays[e.project_id + "|" + dayKey(e.occurred_at)] = true;
+  });
+  events.forEach(function (e) {
+    var day = dayKey(e.occurred_at);
+    var pt = String(e.summary || "").match(/^Playtest (.+?) Test versi (\S+?): (PASS|FAIL)/);
+    if (pt) {
+      var k1 = "pt|" + e.project_id + "|" + pt[2] + "|" + day;
+      if (!byKey[k1]) {
+        byKey[k1] = { cat: "playtest", kind: "verification", pid: e.project_id, day: day, at: e.occurred_at, version: pt[2], pass: 0, fail: 0, chips: [], details: [] };
+        groups.push(byKey[k1]);
+      }
+      var g1 = byKey[k1];
+      if (pt[3] === "PASS") g1.pass++; else g1.fail++;
+      g1.chips.push({ label: pt[1], ok: pt[3] === "PASS" });
+      g1.details.push(pt[1] + ": " + shortEvidence(e.summary));
+      return;
+    }
+    var isCount = (e.kind === "translation" || e.kind === "finalization" || e.kind === "review") && countOf(e.summary) > 0;
+    if (isCount && e.kind === "review" && /Finalisasi/.test(e.summary) && histFinalDays[e.project_id + "|" + day]) return;
+    if (isCount) {
+      var kind2 = /Finalisasi massal/.test(e.summary) ? "finalization" : e.kind;
+      var k2 = "cnt|" + kind2 + "|" + e.project_id + "|" + day;
+      if (!byKey[k2]) {
+        byKey[k2] = { cat: "progress", kind: kind2, pid: e.project_id, day: day, at: e.occurred_at, count: 0 };
+        groups.push(byKey[k2]);
+      }
+      byKey[k2].count += countOf(e.summary);
+      return;
+    }
+    var ver = String(e.summary || "").match(/versi (\S+?)[.:]/);
+    groups.push({
+      cat: e.kind === "release" ? "release" : "build",
+      kind: e.kind, pid: e.project_id, day: day, at: e.occurred_at,
+      title: e.kind === "release" ? "Rilis & distribusi" : (ver ? "Build " + ver[1] + " tercatat" : "Pembaruan build"),
+      sub: String(e.summary || "").split(". ")[0] + "."
+    });
+  });
+  groups.forEach(function (g) {
+    if (g.cat === "playtest") {
+      g.title = "Uji main " + g.version;
+      g.sub = g.pass + " PASS" + (g.fail ? " · " + g.fail + " FAIL" : " · semua modul lolos");
+    } else if (g.cat === "progress") {
+      if (g.kind === "translation") { g.title = "Terjemahan berjalan"; g.sub = fmt(g.count) + " baris Draft baru"; }
+      else if (g.kind === "finalization") { g.title = "Finalisasi"; g.sub = fmt(g.count) + " baris menjadi Final"; }
+      else { g.title = "Peninjauan"; g.sub = fmt(g.count) + " baris ditinjau"; }
+    }
+  });
+  return groups;
+}
+var activityFilter = "all";
+var activityShown = 10;
 function renderEvents() {
   var list = document.getElementById("activity-list");
   if (!list) return;
@@ -348,16 +445,60 @@ function renderEvents() {
     list.appendChild(el("p", "small", "Belum ada aktivitas tercatat."));
     return;
   }
-  state.events.slice(0, 30).forEach(function (e) {
-    var row = el("div", "activity-row");
-    var proj = state.projects.filter(function (p) { return p.id === e.project_id; })[0];
-    row.appendChild(el("span", "activity-kind " + e.kind, KIND_LABEL[e.kind] || e.kind));
-    var main = el("div", "activity-main");
-    main.appendChild(el("div", "activity-summary", e.summary));
-    main.appendChild(el("div", "activity-meta", (proj ? proj.name : "") + " · " + fmtDate(e.occurred_at)));
+  var filters = el("div", "activity-filters");
+  [["all", "Semua"], ["playtest", "Uji main"], ["progress", "Terjemahan"], ["buildrelease", "Build & rilis"]].forEach(function (f) {
+    var b = el("button", "chip" + (activityFilter === f[0] ? " active" : ""), f[1]);
+    b.type = "button";
+    b.addEventListener("click", function () { activityFilter = f[0]; activityShown = 10; renderEvents(); });
+    filters.appendChild(b);
+  });
+  list.appendChild(filters);
+  var groups = groupEvents(state.events).filter(function (g) {
+    if (activityFilter === "all") return true;
+    if (activityFilter === "buildrelease") return g.cat === "build" || g.cat === "release";
+    return g.cat === activityFilter;
+  });
+  if (!groups.length) {
+    list.appendChild(el("p", "small", "Tidak ada aktivitas pada kategori ini."));
+    return;
+  }
+  var lastDay = "";
+  groups.slice(0, activityShown).forEach(function (g) {
+    if (g.day !== lastDay) {
+      lastDay = g.day;
+      list.appendChild(el("div", "tl-day", dayLabel(g.at)));
+    }
+    var proj = state.projects.filter(function (p) { return p.id === g.pid; })[0];
+    var row = el("div", "tl-row");
+    row.appendChild(el("span", "tl-dot " + g.kind));
+    var main = el("div", "tl-main");
+    var head = el("div", "tl-head");
+    head.appendChild(el("span", "tl-title", g.title));
+    head.appendChild(el("span", "tl-time", timeLabel(g.at)));
+    main.appendChild(head);
+    main.appendChild(el("div", "tl-sub", g.sub + (proj ? " · " + proj.name : "")));
+    if (g.chips && g.chips.length) {
+      var chips = el("div", "tl-chips");
+      g.chips.forEach(function (c) {
+        chips.appendChild(el("span", "tl-chip " + (c.ok ? "ok" : "bad"), c.label + (c.ok ? " ✓" : " ✗")));
+      });
+      main.appendChild(chips);
+    }
+    if (g.details && g.details.length) {
+      var det = el("details", "tl-details");
+      det.appendChild(el("summary", null, "Lihat catatan uji"));
+      g.details.forEach(function (d) { det.appendChild(el("p", null, d)); });
+      main.appendChild(det);
+    }
     row.appendChild(main);
     list.appendChild(row);
   });
+  if (groups.length > activityShown) {
+    var more = el("button", "btn ghost tl-more", "Tampilkan lebih banyak");
+    more.type = "button";
+    more.addEventListener("click", function () { activityShown += 10; renderEvents(); });
+    list.appendChild(more);
+  }
 }
 
 function renderAll() {
@@ -424,7 +565,7 @@ function fetchLive() {
     rest("releases?select=*&published=eq.true"),
     rest("patch_builds?select=*"),
     rest("statistics_history?select=*&order=recorded_at.asc"),
-    rest("activity_events?select=*&order=occurred_at.desc&limit=60"),
+    rest("activity_events?select=*&order=occurred_at.desc&limit=200"),
     rest("sync_status?select=last_sync_at&id=eq.1")
   ]).then(function (parts) {
     var data = {
