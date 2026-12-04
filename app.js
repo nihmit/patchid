@@ -35,14 +35,15 @@ var DOWNLOADS_FALLBACK = {
   }
 };
 
-var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony"];
+var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
 var TEST_INFO = {
   "crimson-gem-saga": "Uji main v9 belum tercatat: rute taman, warp, dan titik NPC.",
   "persona-3-portable": "Lolos uji main 6/6 modul (boot, menu, dialog, font, overflow, save/load).",
   "mystic-chronicles": "Uji main v4 di PPSSPP belum tercatat.",
   "brandish-the-dark-revenant": "Uji boot v7 di PPSSPP belum tercatat.",
   "star-ocean-second-evolution": "Lolos uji main 6/6 modul; gerbang distribusi 7/7.",
-  "lunar-silver-star-harmony": "Uji main v3 6/6 modul PASS (4 Desember 2026)."
+  "lunar-silver-star-harmony": "Uji main v3 6/6 modul PASS (4 Desember 2026).",
+  "brave-story-new-traveler": "Pilot nama + menu berjalan; dialog menyusul."
 };
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
