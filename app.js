@@ -25,15 +25,22 @@ var DOWNLOADS_FALLBACK = {
     md5Patch: "7eb6441facdd771eaca65707bfc732cf", crc32: "eba1cdda",
     md5Iso: "72c194c04fbd2657acb418413c0de873",
     extraNote: "Patch hanya cocok untuk ISO asli dengan MD5 di atas."
+  },
+  "lunar-silver-star-harmony": {
+    version: "v3", size: "5,34 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta",
+    md5Patch: "7c1d8ecc5daa06b4cd877543022e8c21", crc32: "d612e3fe",
+    md5Iso: "8060253a45b50acc5bc088eba69b86d7",
+    extraNote: "Catatan jujur: logo judul dan ikon universal dipertahankan; video tanpa subtitle tidak diubah."
   }
 };
 
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony"];
 var TEST_INFO = {
-  "crimson-gem-saga": "Terverifikasi statis; uji main belum tercatat.",
+  "crimson-gem-saga": "Uji main v9 belum tercatat: rute taman, warp, dan titik NPC.",
   "persona-3-portable": "Lolos uji main 6/6 modul (boot, menu, dialog, font, overflow, save/load).",
-  "mystic-chronicles": "Menunggu uji main.",
-  "brandish-the-dark-revenant": "Menunggu uji boot.",
+  "mystic-chronicles": "Uji main v4 di PPSSPP belum tercatat.",
+  "brandish-the-dark-revenant": "Uji boot v7 di PPSSPP belum tercatat.",
   "star-ocean-second-evolution": "Lolos uji main 6/6 modul; gerbang distribusi 7/7.",
   "lunar-silver-star-harmony": "Uji main v3 6/6 modul PASS (4 Desember 2026)."
 };
@@ -172,8 +179,8 @@ function detailBlock(p) {
     ["Belum diterjemahkan", fmt(s.untranslated) + " baris"],
     ["Ditahan di luar cakupan", fmt(s.held_count) + " baris"],
     ["Total mentah", fmt(s.total_raw) + " baris"],
-    ["Skor kesehatan", s.health_score == null ? "—" : String(s.health_score)],
-    ["Skor kesiapan", s.readiness_score == null ? "—" : String(s.readiness_score)],
+    ["Skor kesehatan", (s.health_score == null || p.slug === "brandish-the-dark-revenant") ? "—" : String(s.health_score)],
+    ["Skor kesiapan", (s.readiness_score == null || p.slug === "brandish-the-dark-revenant") ? "—" : String(s.readiness_score)],
     ["Gerbang distribusi", s.distribution_ready ? "Lolos (siap distribusi)" : "Belum lolos"]
   ];
   if (p.slug === "mystic-chronicles") {
@@ -245,13 +252,13 @@ function gameCard(p, withDownload) {
   ml.appendChild(el("span", null, platformLabel(p)));
   var b = latestBuild(p);
   var rel = releaseOf(p);
-  var vlabel = rel ? rel.version_label : (b ? b.version_label : "—");
-  if (p.slug === "brandish-the-dark-revenant") vlabel = "v7";
-  ml.appendChild(el("span", "dot", "Patch " + vlabel));
+  var vlabel = rel ? rel.version_label : (b ? b.version_label : (p.slug === "brandish-the-dark-revenant" ? "v7" : "—"));
+  var vtext = "Patch " + vlabel;
   if (rel && rel.released_at) {
     var rd = witDate(rel.released_at);
-    ml.appendChild(el("span", "dot", "rilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear()));
+    vtext += " · rilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear();
   }
+  ml.appendChild(el("span", "dot", vtext));
   body.appendChild(ml);
 
   var pr = el("div", "progress-row");
