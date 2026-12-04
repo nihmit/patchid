@@ -370,7 +370,7 @@ function shortEvidence(summary) {
   var s = String(summary || "");
   var i = s.indexOf("— ");
   if (i >= 0) s = s.slice(i + 2);
-  s = s.replace(/^(Laporan|Screenshot) big [^:]+:\s*/, "");
+  s = s.replace(/^(Laporan|Screenshot) big .*?WIT:\s*/, "");
   s = s.replace(/\s*\(CRC32 [0-9a-f]+\)/gi, "");
   s = s.replace(/\s*pada uji main v\d+/i, "");
   if (s.length > 150) s = s.slice(0, 147) + "…";
@@ -420,7 +420,7 @@ function groupEvents(events) {
       cat: e.kind === "release" ? "release" : "build",
       kind: e.kind, pid: e.project_id, day: day, at: e.occurred_at,
       title: e.kind === "release" ? "Rilis & distribusi" : (ver ? "Build " + ver[1] + " tercatat" : "Pembaruan build"),
-      sub: String(e.summary || "").split(". ")[0] + "."
+      sub: String(e.summary || "").split(". ")[0].replace(/\.+$/, "") + "."
     });
   });
   groups.forEach(function (g) {
