@@ -449,7 +449,7 @@ function groupEvents(events) {
       }
       return;
     }
-    var isCount = (e.kind === "translation" || e.kind === "finalization" || e.kind === "review") && countOf(e.summary) > 0;
+    var isCount = ((e.kind === "translation" || e.kind === "finalization") && /baris menjadi (Draft|Final)/.test(String(e.summary || "")) || (e.kind === "review" && /Finalisasi massal/.test(String(e.summary || "")))) && countOf(e.summary) > 0;
     if (isCount && e.kind === "review" && /Finalisasi/.test(e.summary) && histFinalDays[e.project_id + "|" + day]) return;
     if (isCount) {
       var kind2 = /Finalisasi massal/.test(e.summary) ? "finalization" : e.kind;
@@ -462,10 +462,11 @@ function groupEvents(events) {
       return;
     }
     var ver = String(e.summary || "").match(/versi (\S+?)[.:]/);
+    var isImport = /^Impor CSV/.test(String(e.summary || ""));
     groups.push({
       cat: e.kind === "release" ? "release" : "build",
       kind: e.kind, pid: e.project_id, day: day, at: e.occurred_at,
-      title: e.kind === "release" ? "Rilis & distribusi" : (ver ? "Build " + ver[1] + " tercatat" : "Pembaruan build"),
+      title: e.kind === "release" ? "Rilis & distribusi" : (isImport ? "Impor terjemahan" : (ver ? "Build " + ver[1] + " tercatat" : "Pembaruan build")),
       sub: String(e.summary || "").split(". ")[0].replace(/\.+$/, "") + "."
     });
   });
