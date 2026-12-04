@@ -281,4 +281,5 @@ section.block, main[id] { scroll-margin-top: 84px; }
 .tl-row { max-width: 100%; }
 .note, .small, .counts, .meta-line, .card-body p, .detail-body, .hist-item { overflow-wrap: anywhere; }
 body { overflow-x: clip; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .tl-more { margin-top: 12px; }
