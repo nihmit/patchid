@@ -498,7 +498,34 @@ function groupEvents(events) {
   return groups;
 }
 var activityFilter = "all";
-var activityShown = 5;
+var tlAuto = { timer: null, resumeTimer: null, paused: false };
+function tlStartAutoScroll(box) {
+  if (!box) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (tlAuto.timer) clearInterval(tlAuto.timer);
+  tlAuto.paused = false;
+  tlAuto.timer = setInterval(function () {
+    if (tlAuto.paused) return;
+    if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) {
+      tlAuto.paused = true;
+      tlAuto.resumeTimer = setTimeout(function () {
+        box.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(function () { tlAuto.paused = false; }, 900);
+      }, 1400);
+      return;
+    }
+    box.scrollTop += 1;
+  }, 30);
+  function pause() {
+    tlAuto.paused = true;
+    if (tlAuto.resumeTimer) clearTimeout(tlAuto.resumeTimer);
+    tlAuto.resumeTimer = setTimeout(function () { tlAuto.paused = false; }, 3000);
+  }
+  box.addEventListener("pointerdown", pause);
+  box.addEventListener("wheel", pause, { passive: true });
+  box.addEventListener("touchstart", pause, { passive: true });
+  box.addEventListener("mouseenter", pause);
+}
 function renderEvents() {
   var list = document.getElementById("activity-list");
   if (!list) return;
@@ -511,7 +538,7 @@ function renderEvents() {
   [["all", "Semua"], ["playtest", "Uji main"], ["progress", "Terjemahan"], ["buildrelease", "Build & rilis"]].forEach(function (f) {
     var b = el("button", "chip" + (activityFilter === f[0] ? " active" : ""), f[1]);
     b.type = "button";
-    b.addEventListener("click", function () { activityFilter = f[0]; activityShown = 5; renderEvents(); });
+    b.addEventListener("click", function () { activityFilter = f[0]; renderEvents(); });
     filters.appendChild(b);
   });
   list.appendChild(filters);
@@ -524,11 +551,15 @@ function renderEvents() {
     list.appendChild(el("p", "small", "Tidak ada aktivitas pada kategori ini."));
     return;
   }
+  var box = el("div", "tl-scroll");
+  box.setAttribute("tabindex", "0");
+  box.setAttribute("aria-label", "Daftar aktivitas, bergulir otomatis; gulir manual untuk membaca");
+  list.appendChild(box);
   var lastDay = "";
-  groups.slice(0, activityShown).forEach(function (g) {
+  groups.forEach(function (g) {
     if (g.day !== lastDay) {
       lastDay = g.day;
-      list.appendChild(el("div", "tl-day", dayLabel(g.at)));
+      box.appendChild(el("div", "tl-day", dayLabel(g.at)));
     }
     var proj = state.projects.filter(function (p) { return p.id === g.pid; })[0];
     var row = el("div", "tl-row");
@@ -553,28 +584,9 @@ function renderEvents() {
       main.appendChild(det);
     }
     row.appendChild(main);
-    list.appendChild(row);
+    box.appendChild(row);
   });
-  if (groups.length > activityShown) {
-    var sentinel = el("div", "tl-sentinel");
-    sentinel.setAttribute("aria-hidden", "true");
-    list.appendChild(sentinel);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) {
-          io.disconnect();
-          activityShown += 5;
-          renderEvents();
-        }
-      }, { rootMargin: "240px 0px" });
-      io.observe(sentinel);
-    } else {
-      var more = el("button", "btn ghost tl-more", "Tampilkan lebih banyak");
-      more.type = "button";
-      more.addEventListener("click", function () { activityShown += 5; renderEvents(); });
-      list.appendChild(more);
-    }
-  }
+  tlStartAutoScroll(box);
 }
 
 function renderAll() {
