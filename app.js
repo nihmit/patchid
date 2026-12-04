@@ -711,9 +711,24 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   var search = document.getElementById("game-search");
+  var searchToggle = document.getElementById("search-toggle");
+  var headerSearch = document.getElementById("header-search");
+  if (searchToggle && headerSearch) {
+    searchToggle.addEventListener("click", function () {
+      var open = headerSearch.hidden;
+      headerSearch.hidden = !open;
+      searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) search.focus();
+    });
+  }
   search.addEventListener("input", function () {
+    var hadQuery = state.query !== "";
     state.query = search.value.trim().toLowerCase();
     renderProgress();
+    if (!hadQuery && state.query !== "") {
+      var progres = document.getElementById("progres");
+      if (progres) progres.scrollIntoView({ behavior: "smooth" });
+    }
   });
 
   var chips = document.querySelectorAll(".chip[data-filter]");
