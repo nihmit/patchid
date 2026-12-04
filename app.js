@@ -43,7 +43,7 @@ var TEST_INFO = {
   "brandish-the-dark-revenant": "Uji boot v7 di PPSSPP belum tercatat.",
   "star-ocean-second-evolution": "Lolos uji main 6/6 modul; gerbang distribusi 7/7.",
   "lunar-silver-star-harmony": "Uji main v3 6/6 modul PASS (4 Desember 2026).",
-  "brave-story-new-traveler": "Uji main v3: boot, font, dan overflow lolos; crash saat memuat Chapter 2 — perbaikan v4 berjalan."
+  "brave-story-new-traveler": "Uji main v4 6/6 modul PASS (5 Desember 2026)."
 };
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
@@ -463,10 +463,12 @@ function groupEvents(events) {
     }
     var ver = String(e.summary || "").match(/versi (\S+?)[.:]/);
     var isImport = /^Impor CSV/.test(String(e.summary || ""));
+    var isScope = /^Cakupan Scope/.test(String(e.summary || ""));
+    var isCover = /^Cover otomatis/.test(String(e.summary || ""));
     groups.push({
       cat: e.kind === "release" ? "release" : "build",
       kind: e.kind, pid: e.project_id, day: day, at: e.occurred_at,
-      title: e.kind === "release" ? "Rilis & distribusi" : (isImport ? "Impor terjemahan" : (ver ? "Build " + ver[1] + " tercatat" : "Pembaruan build")),
+      title: e.kind === "release" ? "Rilis & distribusi" : (isImport ? "Impor terjemahan" : (isScope ? "Cakupan scope" : (isCover ? "Cover proyek" : (ver ? "Build " + ver[1] + " tercatat" : "Pembaruan build")))),
       sub: String(e.summary || "").split(". ")[0].replace(/\.+$/, "") + "."
     });
   });
