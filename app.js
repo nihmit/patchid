@@ -93,6 +93,7 @@ function downloadData(p) {
     return {
       version: r.version_label, size: fmtBytes(r.file_size), url: r.download_url,
       md5Patch: r.md5_patch, crc32: r.crc32_patched_iso, md5Iso: r.md5_source_iso,
+      releasedAt: r.released_at,
       extraNote: (DOWNLOADS_FALLBACK[p.slug] || {}).extraNote || ""
     };
   }
@@ -247,6 +248,10 @@ function gameCard(p, withDownload) {
   var vlabel = rel ? rel.version_label : (b ? b.version_label : "—");
   if (p.slug === "brandish-the-dark-revenant") vlabel = "v7";
   ml.appendChild(el("span", "dot", "Patch " + vlabel));
+  if (rel && rel.released_at) {
+    var rd = witDate(rel.released_at);
+    ml.appendChild(el("span", "dot", "rilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear()));
+  }
   body.appendChild(ml);
 
   var pr = el("div", "progress-row");
@@ -314,11 +319,12 @@ function renderLiveStrip() {
   var strip = document.getElementById("live-strip");
   if (!strip) return;
   strip.textContent = "";
-  var totalT = 0, totalAll = 0, ready = 0;
+  var totalT = 0, totalAll = 0, totalFinal = 0, ready = 0;
   state.projects.forEach(function (p) {
     var s = statsOf(p);
-    totalT += displayTranslated(p) || 0;
-    totalAll += displayTotal(p) || 0;
+    totalT += s.translated || 0;
+    totalAll += s.total_in_scope || 0;
+    totalFinal += s.final_count || 0;
     if (p.status === "ready") ready++;
   });
   var pct = totalAll > 0 ? Math.round((totalT / totalAll) * 100) : 0;
@@ -326,6 +332,7 @@ function renderLiveStrip() {
     ["Game", String(state.projects.length)],
     ["Siap unduh", String(ready)],
     ["Baris terjemah", fmt(totalT)],
+    ["Baris Final", fmt(totalFinal)],
     ["Cakupan keseluruhan", pct + "%"]
   ];
   items.forEach(function (it) {
@@ -335,9 +342,10 @@ function renderLiveStrip() {
     strip.appendChild(box);
   });
   var sync = el("div", "live-stat sync");
-  var dot = el("span", "live-dot" + (state.source === "supabase" ? " on" : ""));
+  var stale = state.lastSync && (Date.now() - new Date(state.lastSync).getTime() > 3600000);
+  var dot = el("span", "live-dot" + (state.source === "supabase" ? (stale ? " stale" : " on") : ""));
   sync.appendChild(dot);
-  sync.appendChild(el("span", "live-label", "Terakhir sinkron: " + fmtDate(state.lastSync)));
+  sync.appendChild(el("span", "live-label", "Terakhir sinkron: " + fmtDate(state.lastSync) + (stale ? " (data mungkin basi)" : "")));
   strip.appendChild(sync);
 }
 
