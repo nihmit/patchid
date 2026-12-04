@@ -93,7 +93,7 @@ function downloadData(p) {
     return {
       version: r.version_label, size: fmtBytes(r.file_size), url: r.download_url,
       md5Patch: r.md5_patch, crc32: r.crc32_patched_iso, md5Iso: r.md5_source_iso,
-      releasedAt: r.released_at,
+      releasedAt: r.released_at, releaseId: r.id || 0,
       extraNote: (DOWNLOADS_FALLBACK[p.slug] || {}).extraNote || ""
     };
   }
@@ -299,10 +299,22 @@ function matches(p) {
   return true;
 }
 
+function releaseRecency(p) {
+  var d = downloadData(p);
+  if (!d) return { t: 0, id: 0 };
+  return { t: d.releasedAt ? Date.parse(d.releasedAt) || 0 : 0, id: d.releaseId || 0 };
+}
+function byReleaseRecency(a, b) {
+  var ra = releaseRecency(a), rb = releaseRecency(b);
+  if (rb.t !== ra.t) return rb.t - ra.t;
+  return rb.id - ra.id;
+}
+
 function renderDownloads() {
   var grid = document.getElementById("download-grid");
   grid.textContent = "";
   state.projects.filter(function (p) { return p.status === "ready"; })
+    .sort(byReleaseRecency)
     .forEach(function (p) { grid.appendChild(gameCard(p, true)); });
 }
 
@@ -311,6 +323,9 @@ function renderProgress() {
   var empty = document.getElementById("progress-empty");
   grid.textContent = "";
   var list = state.projects.filter(matches);
+  var readyFirst = list.filter(function (p) { return p.status === "ready"; }).sort(byReleaseRecency);
+  var rest = list.filter(function (p) { return p.status !== "ready"; });
+  list = readyFirst.concat(rest);
   list.forEach(function (p) { grid.appendChild(gameCard(p, false)); });
   empty.hidden = list.length > 0;
 }
