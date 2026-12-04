@@ -498,7 +498,7 @@ function groupEvents(events) {
   return groups;
 }
 var activityFilter = "all";
-var activityShown = 10;
+var activityShown = 5;
 function renderEvents() {
   var list = document.getElementById("activity-list");
   if (!list) return;
@@ -511,7 +511,7 @@ function renderEvents() {
   [["all", "Semua"], ["playtest", "Uji main"], ["progress", "Terjemahan"], ["buildrelease", "Build & rilis"]].forEach(function (f) {
     var b = el("button", "chip" + (activityFilter === f[0] ? " active" : ""), f[1]);
     b.type = "button";
-    b.addEventListener("click", function () { activityFilter = f[0]; activityShown = 10; renderEvents(); });
+    b.addEventListener("click", function () { activityFilter = f[0]; activityShown = 5; renderEvents(); });
     filters.appendChild(b);
   });
   list.appendChild(filters);
@@ -563,7 +563,7 @@ function renderEvents() {
       var io = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) {
           io.disconnect();
-          activityShown += 10;
+          activityShown += 5;
           renderEvents();
         }
       }, { rootMargin: "240px 0px" });
@@ -571,7 +571,7 @@ function renderEvents() {
     } else {
       var more = el("button", "btn ghost tl-more", "Tampilkan lebih banyak");
       more.type = "button";
-      more.addEventListener("click", function () { activityShown += 10; renderEvents(); });
+      more.addEventListener("click", function () { activityShown += 5; renderEvents(); });
       list.appendChild(more);
     }
   }
