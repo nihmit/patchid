@@ -612,7 +612,7 @@ function renderAll() {
   renderEvents();
   settleAnchor();
   var upd = document.getElementById("stats-updated");
-  if (upd) upd.textContent = "Statistik langsung dari Patch ID · terakhir sinkron " + fmtDate(state.lastSync) + ".";
+  if (upd) upd.textContent = "Statistik langsung dari Patch ID · data terakhir diperbarui " + fmtDate(state.lastSync) + ".";
 }
 
 function showError(msg) {
