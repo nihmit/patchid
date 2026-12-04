@@ -232,7 +232,8 @@ details.checksum summary { cursor: pointer; font-weight: 700; font-size: .88rem;
 .steps li::marker { color: var(--primary); font-weight: 800; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .small { color: var(--muted); font-size: .88rem; }
-.updated { color: var(--muted); font-size: .85rem; margin-top: .8rem; }
+.updated { color: #64748B; font-size: .78rem; line-height: 1.55; margin-top: .8rem; }
+.updated + .small { color: #64748B; font-size: .78rem; line-height: 1.55; margin-top: .15rem; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); margin-top: 2.6rem; padding: 1.6rem 0 2.2rem; background: rgba(11,15,25,.6); }
