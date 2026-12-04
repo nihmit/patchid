@@ -1,19 +1,22 @@
-# Patch ID
+Patch ID
 
-Website resmi Patch ID — patch terjemahan bahasa Indonesia untuk game PSP.
+Website resmi Patch ID — platform penyedia patch terjemahan Bahasa Indonesia untuk game PSP.
 
-🌐 **Website:** https://nihmit.github.io/patchid/
+🌐 Website: https://nihmit.github.io/patchid/
 
-## Tentang
+Tentang
 
-Patch ID membagikan patch terjemahan bahasa Indonesia dalam bentuk file **xdelta** kecil. Pasang patch ke ISO game asli milikmu sendiri dengan UniPatcher, lalu mainkan di PPSSPP.
+Patch ID menyediakan patch terjemahan game PSP dalam format ".xdelta" agar mudah diunduh dan dipasang menggunakan UniPatcher.
 
-Repository ini hanya berisi website dan rilis patch (xdelta, checksum, tutorial, catatan rilis). Tidak ada ISO, ROM, file game hasil patch, maupun aset game apa pun di sini.
+Cara Instalasi
 
-Patch ID adalah proyek terjemahan penggemar dan tidak berafiliasi dengan penerbit atau pengembang game mana pun. Semua nama game dan merek adalah milik pemiliknya masing-masing.
+1. Siapkan ISO game asli yang sesuai.
+2. Unduh file patch ".xdelta".
+3. Buka UniPatcher.
+4. Pilih ISO dan file patch.
+5. Simpan hasil patch sebagai file baru.
+6. Mainkan menggunakan PPSSPP.
 
-## Rilis
+---
 
-- **Star Ocean - Second Evolution v1** — siap unduh di halaman Releases.
-- Crimson Gem Saga, Persona 3 Portable, Mystic Chronicles, Brandish, Ys Seven — sedang diuji.
-- Lunar - Silver Star Harmony — sedang diterjemahkan.
+Patch ID — Play Games, Understand Every Story.
