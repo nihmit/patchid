@@ -24,7 +24,7 @@ var DOWNLOADS_FALLBACK = {
     url: "https://github.com/nihmit/patchid/releases/download/persona3-v3/Persona3Portable_Indonesia_v3.xdelta",
     md5Patch: "7eb6441facdd771eaca65707bfc732cf", crc32: "eba1cdda",
     md5Iso: "72c194c04fbd2657acb418413c0de873",
-    extraNote: "Patch hanya cocok untuk ISO asli dengan MD5 di atas."
+    extraNote: "Catatan jujur: dirilis apa adanya sesudah uji main 6/6 modul lolos; sebagian tanda tanya dialog dipertahankan sesuai batas byte game."
   },
   "lunar-silver-star-harmony": {
     version: "v3", size: "5,34 MB (xdelta)",
@@ -43,7 +43,7 @@ var TEST_INFO = {
   "brandish-the-dark-revenant": "Uji boot v7 di PPSSPP belum tercatat.",
   "star-ocean-second-evolution": "Lolos uji main 6/6 modul; gerbang distribusi 7/7.",
   "lunar-silver-star-harmony": "Uji main v3 6/6 modul PASS (4 Desember 2026).",
-  "brave-story-new-traveler": "Pilot nama + menu berjalan; dialog menyusul."
+  "brave-story-new-traveler": "Uji main v3: boot, font, dan overflow lolos; crash saat memuat Chapter 2 — perbaikan v4 berjalan."
 };
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
@@ -329,7 +329,18 @@ function renderDownloads() {
     .forEach(function (p) { grid.appendChild(gameCard(p, true)); });
 }
 
+function updateFilterChips() {
+  document.querySelectorAll(".chip[data-filter]").forEach(function (chip) {
+    var f = chip.getAttribute("data-filter");
+    if (f === "all") { chip.hidden = false; return; }
+    var n = state.projects.filter(function (p) { return p.status === f; }).length;
+    chip.hidden = n === 0;
+    if (chip.hidden && state.filter === f) state.filter = "all";
+  });
+}
+
 function renderProgress() {
+  updateFilterChips();
   var grid = document.getElementById("progress-grid");
   var empty = document.getElementById("progress-empty");
   grid.textContent = "";
@@ -428,13 +439,14 @@ function groupEvents(events) {
     if (pt) {
       var k1 = "pt|" + e.project_id + "|" + pt[2] + "|" + day;
       if (!byKey[k1]) {
-        byKey[k1] = { cat: "playtest", kind: "verification", pid: e.project_id, day: day, at: e.occurred_at, version: pt[2], pass: 0, fail: 0, chips: [], details: [] };
+        byKey[k1] = { cat: "playtest", kind: "verification", pid: e.project_id, day: day, at: e.occurred_at, version: pt[2], pass: 0, fail: 0, chips: [], details: [], modules: {} };
         groups.push(byKey[k1]);
       }
       var g1 = byKey[k1];
-      if (pt[3] === "PASS") g1.pass++; else g1.fail++;
-      g1.chips.push({ label: pt[1], ok: pt[3] === "PASS" });
-      g1.details.push(pt[1] + ": " + shortEvidence(e.summary));
+      var prev = g1.modules[pt[1]];
+      if (!prev || String(e.occurred_at) >= String(prev.at)) {
+        g1.modules[pt[1]] = { ok: pt[3] === "PASS", at: e.occurred_at, detail: pt[1] + ": " + shortEvidence(e.summary) };
+      }
       return;
     }
     var isCount = (e.kind === "translation" || e.kind === "finalization" || e.kind === "review") && countOf(e.summary) > 0;
@@ -459,6 +471,12 @@ function groupEvents(events) {
   });
   groups.forEach(function (g) {
     if (g.cat === "playtest") {
+      Object.keys(g.modules || {}).forEach(function (m) {
+        var r = g.modules[m];
+        if (r.ok) g.pass++; else g.fail++;
+        g.chips.push({ label: m, ok: r.ok });
+        g.details.push(r.detail);
+      });
       g.title = "Uji main " + g.version;
       g.sub = g.pass + " PASS" + (g.fail ? " · " + g.fail + " FAIL" : " · semua modul lolos");
     } else if (g.cat === "progress") {
@@ -621,12 +639,18 @@ function fromStatsJson() {
       var nameToSlug = {
         "Crimson Gem Saga": "crimson-gem-saga", "Persona 3 Portable": "persona-3-portable",
         "Mystic Chronicles": "mystic-chronicles", "Brandish - The Dark Revenant": "brandish-the-dark-revenant",
-        "Star Ocean - Second Evolution": "star-ocean-second-evolution", "Lunar - Silver Star Harmony": "lunar-silver-star-harmony"
+        "Star Ocean - Second Evolution": "star-ocean-second-evolution", "Lunar - Silver Star Harmony": "lunar-silver-star-harmony",
+        "Brave Story - New Traveler": "brave-story-new-traveler"
+      };
+      var slugToCode = {
+        "crimson-gem-saga": "ULUS10400", "persona-3-portable": "ULUS10512", "mystic-chronicles": "NPUH10189",
+        "brandish-the-dark-revenant": "NPUH10195", "star-ocean-second-evolution": "ULUS10375",
+        "lunar-silver-star-harmony": "ULUS10482", "brave-story-new-traveler": "ULUS10279"
       };
       var projects = [], stats = [];
       sj.games.forEach(function (g, i) {
         var slug = nameToSlug[g.name] || ("game-" + i);
-        projects.push({ id: 1000 + i, slug: slug, name: g.name, platform: "PSP", game_code: "", status: g.status, status_label: g.statusLabel, note: g.note, cover_url: "assets/" + slug + ".jpg" });
+        projects.push({ id: 1000 + i, slug: slug, name: g.name, platform: "PSP", game_code: slugToCode[slug] || "", status: g.status, status_label: g.statusLabel, note: g.note, cover_url: "assets/" + slug + ".jpg" });
         stats.push({ project_id: 1000 + i, coverage_pct: g.pct, final_pct: g.total ? Math.round(g.final / g.total * 100) : 0, translated: g.translated, total_in_scope: g.total, total_raw: g.total, final_count: g.final, draft_count: 0, review_count: 0, untranslated: g.total - g.translated, held_count: 0, health_score: null, readiness_score: null, distribution_ready: g.status === "ready" });
       });
       applyData({ projects: projects, stats: stats, releases: [], builds: [], history: [], events: [], lastSync: null }, "statsjson");
