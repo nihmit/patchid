@@ -589,12 +589,28 @@ function renderEvents() {
   tlStartAutoScroll(box);
 }
 
+var anchorSettled = false;
+function settleAnchor() {
+  if (anchorSettled) return;
+  anchorSettled = true;
+  if (!location.hash || location.hash === "#atas") return;
+  var target = document.querySelector(location.hash);
+  if (target) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    });
+  }
+}
+
 function renderAll() {
   document.getElementById("stats-loading").hidden = true;
   renderLiveStrip();
   renderDownloads();
   renderProgress();
   renderEvents();
+  settleAnchor();
   var upd = document.getElementById("stats-updated");
   if (upd) upd.textContent = "Statistik langsung dari Patch ID · terakhir sinkron " + fmtDate(state.lastSync) + ".";
 }
