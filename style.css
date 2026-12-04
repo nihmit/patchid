@@ -135,7 +135,8 @@ section.block { padding: 2rem 0 .6rem; }
 }
 .game-card:hover { transform: translateY(-3px); border-color: rgba(139,92,246,.55); }
 .cover-wrap { position: relative; aspect-ratio: 16/10; background: #0d1322; overflow: hidden; }
-.cover-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.cover-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(26px) brightness(.55) saturate(1.2); transform: scale(1.25); display: block; }
+.cover-main { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
 .cover-fallback {
   width: 100%; height: 100%; display: grid; place-items: center;
   background: linear-gradient(135deg, rgba(139,92,246,.35), rgba(99,102,241,.2));
