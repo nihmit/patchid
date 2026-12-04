@@ -273,7 +273,17 @@ section.block, main[id] { scroll-margin-top: 84px; }
 .spark { width: 100%; max-width: 320px; height: 44px; color: #8B5CF6; }
 .build-list { margin: 6px 0 0; padding-left: 18px; }
 .build-list li { margin-bottom: 8px; }
-.activity-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.activity-filters {
+  display: flex; gap: 8px; flex-wrap: nowrap; margin-bottom: 10px;
+  overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.activity-filters::-webkit-scrollbar { display: none; }
+.activity-filters .chip { flex: none; padding: .45rem .95rem; font-size: .85rem; white-space: nowrap; }
+.activity-filters .chip.active {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff; border-color: transparent;
+}
 .tl-day { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted, #94A3B8); margin: 16px 0 4px; }
 .tl-row { display: flex; gap: 12px; padding: 10px 0 10px 2px; border-bottom: 1px solid var(--border); align-items: flex-start; position: relative; }
 .tl-row:last-of-type { border-bottom: none; }
