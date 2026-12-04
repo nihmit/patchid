@@ -556,10 +556,24 @@ function renderEvents() {
     list.appendChild(row);
   });
   if (groups.length > activityShown) {
-    var more = el("button", "btn ghost tl-more", "Tampilkan lebih banyak");
-    more.type = "button";
-    more.addEventListener("click", function () { activityShown += 10; renderEvents(); });
-    list.appendChild(more);
+    var sentinel = el("div", "tl-sentinel");
+    sentinel.setAttribute("aria-hidden", "true");
+    list.appendChild(sentinel);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          activityShown += 10;
+          renderEvents();
+        }
+      }, { rootMargin: "240px 0px" });
+      io.observe(sentinel);
+    } else {
+      var more = el("button", "btn ghost tl-more", "Tampilkan lebih banyak");
+      more.type = "button";
+      more.addEventListener("click", function () { activityShown += 10; renderEvents(); });
+      list.appendChild(more);
+    }
   }
 }
 
