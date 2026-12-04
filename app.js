@@ -215,15 +215,21 @@ function gameCard(p, withDownload) {
   var card = el("article", "game-card");
 
   var cw = el("div", "cover-wrap");
-  var img = el("img");
+  var img = el("img", "cover-main");
   img.src = p.cover_url || ("assets/" + p.slug + ".jpg");
   img.alt = "Sampul " + p.name;
   img.loading = "lazy";
+  var bg = el("img", "cover-bg");
+  bg.src = img.src;
+  bg.alt = "";
+  bg.setAttribute("aria-hidden", "true");
+  bg.loading = "lazy";
   img.addEventListener("error", function () {
     cw.textContent = "";
     cw.appendChild(el("div", "cover-fallback", p.name));
     var bb = el("div", "cover-badge"); bb.appendChild(badge(p.status, p.status_label)); cw.appendChild(bb);
   });
+  cw.appendChild(bg);
   cw.appendChild(img);
   var cb = el("div", "cover-badge");
   cb.appendChild(badge(p.status, p.status_label));
