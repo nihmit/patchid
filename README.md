@@ -1,5 +1,3 @@
-Patch ID
-
 Website resmi Patch ID — platform penyedia patch terjemahan Bahasa Indonesia untuk game PSP.
 
 🌐 Website: https://nihmit.github.io/patchid/
