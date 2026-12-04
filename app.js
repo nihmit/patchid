@@ -304,7 +304,14 @@ function gameCard(p, withDownload) {
   return card;
 }
 
+function inProgress(p) {
+  /* Game yang sudah siap unduh (rilis publik terbit) hanya tampil di
+     bagian Patch Siap Diunduh, bukan di Progres Penerjemahan. */
+  return !(p.status === "ready" && releaseOf(p));
+}
+
 function matches(p) {
+  if (!inProgress(p)) return false;
   if (state.filter !== "all" && p.status !== state.filter) return false;
   if (state.query && p.name.toLowerCase().indexOf(state.query) === -1) return false;
   return true;
@@ -333,7 +340,7 @@ function updateFilterChips() {
   document.querySelectorAll(".chip[data-filter]").forEach(function (chip) {
     var f = chip.getAttribute("data-filter");
     if (f === "all") { chip.hidden = false; return; }
-    var n = state.projects.filter(function (p) { return p.status === f; }).length;
+    var n = state.projects.filter(function (p) { return inProgress(p) && p.status === f; }).length;
     chip.hidden = n === 0;
     if (chip.hidden && state.filter === f) state.filter = "all";
   });
