@@ -54,6 +54,16 @@ a { color: #C4B5FD; }
   border: 1px solid var(--border); border-radius: 10px;
   padding: .45rem .7rem; font-size: 1rem; cursor: pointer;
 }
+.header-actions { display: flex; align-items: center; gap: .5rem; }
+.search-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: .5rem .6rem; cursor: pointer;
+}
+.search-toggle[aria-expanded="true"] { border-color: var(--primary); color: #C4B5FD; }
+.header-search { padding-bottom: .8rem; }
+.header-search .search-box { flex: none; }
 
 /* Hero */
 .hero { padding: 3.2rem 0 1.6rem; text-align: center; }
