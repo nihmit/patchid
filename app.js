@@ -35,7 +35,7 @@ var TEST_INFO = {
   "mystic-chronicles": "Menunggu uji main.",
   "brandish-the-dark-revenant": "Menunggu uji boot.",
   "star-ocean-second-evolution": "Lolos uji main 6/6 modul; gerbang distribusi 7/7.",
-  "lunar-silver-star-harmony": "Belum masuk tahap uji; dialog massal berjalan."
+  "lunar-silver-star-harmony": "Uji main v3 6/6 modul PASS (4 Desember 2026)."
 };
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
