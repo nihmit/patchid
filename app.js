@@ -276,7 +276,10 @@ function gameCard(p, withDownload) {
   if (s.final_count != null) counts += " · Final " + fmt(s.final_count);
   body.appendChild(el("div", "counts", counts));
   if (TEST_INFO[p.slug]) body.appendChild(el("div", "note", "Pengujian: " + TEST_INFO[p.slug]));
-  if (p.note) body.appendChild(el("div", "note", p.note));
+  if (p.note) {
+    var noteText = withDownload ? p.note.replace(/;\s*unduh di kartu atas\.?$/i, ".") : p.note;
+    body.appendChild(el("div", "note", noteText));
+  }
 
   var actions = el("div", "card-actions");
   var d = downloadData(p);
