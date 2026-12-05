@@ -214,6 +214,9 @@ function detailBlock(p) {
       : "Angka Patch ID di atas mencerminkan sinkronisasi data yang dijeda."));
   }
 
+  var d = downloadData(p);
+  if (d && d.extraNote) det.appendChild(el("p", "small detail-note", d.extraNote));
+
   var builds = state.builds[p.id] || [];
   if (builds.length) {
     det.appendChild(el("h4", null, "Build terbaru"));
@@ -323,9 +326,6 @@ function gameCard(p, withDownload) {
     gameLink.target = "_blank";
     gameLink.rel = "noopener noreferrer";
     actions.appendChild(gameLink);
-  }
-  if (withDownload && p.status === "ready" && d && d.extraNote) {
-    actions.appendChild(el("p", "small card-footnote", d.extraNote));
   }
   detailGroup.appendChild(detailBlock(p));
   Array.prototype.forEach.call(detailGroup.children, function (panel) {
