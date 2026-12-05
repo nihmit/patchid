@@ -180,7 +180,7 @@ function detailBlock(p) {
     ["Final", fmt(s.final_count) + " baris"],
     ["Draf", fmt(s.draft_count) + " baris"],
     ["Peninjauan", fmt(s.review_count) + " baris"],
-    ["Belum diterjemahkan", fmt(s.untranslated) + " baris"]
+    ["Belum", fmt(s.untranslated) + " baris"]
   ];
   if (p.slug === "mystic-chronicles") {
     rows.unshift(["Patch v4 diterjemahkan", "18.230/18.230 baris"]);
