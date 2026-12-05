@@ -318,7 +318,7 @@ function gameCard(p, withDownload) {
     detailGroup.appendChild(checksumBlock(d));
   }
   if (GAME_LINKS[p.slug]) {
-    var gameLink = el("a", "btn", "Lihat halaman game ↗");
+    var gameLink = el("a", "btn", "Link Game");
     gameLink.href = GAME_LINKS[p.slug];
     gameLink.target = "_blank";
     gameLink.rel = "noopener noreferrer";
