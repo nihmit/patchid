@@ -175,9 +175,13 @@ function detailBlock(p) {
   var det = el("details", "checksum detail-stats");
   det.appendChild(el("summary", null, "Statistik & riwayat"));
   var dl = el("dl");
+  var mysticSync = p.slug === "mystic-chronicles" && s.translated != null &&
+    s.total_in_scope != null && s.translated < s.total_in_scope;
   var rows = [
-    ["Diterjemahkan", fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris"],
-    ["Final", fmt(s.final_count) + " baris"],
+    [mysticSync ? "Tersinkron ke Patch ID" : "Diterjemahkan",
+      fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris" +
+        (mysticSync && s.coverage_pct != null ? " (" + s.coverage_pct + "%)" : "")],
+    [mysticSync ? "Final tercatat di Patch ID" : "Final", fmt(s.final_count) + " baris"],
     ["Draf", fmt(s.draft_count) + " baris"],
     ["Peninjauan", fmt(s.review_count) + " baris"],
     ["Belum", fmt(s.untranslated) + " baris"]
@@ -193,7 +197,11 @@ function detailBlock(p) {
   });
   det.appendChild(dl);
   if (p.slug === "mystic-chronicles") {
-    det.appendChild(el("p", "small detail-note", "Angka Patch ID di atas mencerminkan sinkronisasi data yang dijeda."));
+    det.appendChild(el("p", "small detail-note", mysticSync
+      ? "Teks patch v4 lengkap di luar sinkronisasi ini. Angka Patch ID di atas adalah data tersinkron yang dijeda: " +
+        fmt(s.translated) + " dari " + fmt(s.total_in_scope) + " baris (" + s.coverage_pct +
+        "%); Final tercatat " + fmt(s.final_count) + " baris adalah bagian dari data tersinkron itu."
+      : "Angka Patch ID di atas mencerminkan sinkronisasi data yang dijeda."));
   }
 
   var builds = state.builds[p.id] || [];
@@ -247,7 +255,7 @@ function gameCard(p, withDownload) {
   body.appendChild(ml);
 
   var pr = el("div", "progress-row");
-  pr.appendChild(el("span", null, "Progres terjemahan"));
+  pr.appendChild(el("span", null, p.slug === "mystic-chronicles" ? "Teks patch v4 diterjemahkan" : "Progres terjemahan"));
   pr.appendChild(el("span", "pct", pct + "%"));
   body.appendChild(pr);
 
@@ -265,11 +273,28 @@ function gameCard(p, withDownload) {
   });
 
   var counts = fmt(displayTranslated(p)) + "/" + fmt(displayTotal(p)) + " baris";
-  if (s.final_count != null) counts += " · Final " + fmt(s.final_count);
+  if (p.slug === "mystic-chronicles") counts += " teks patch v4";
+  if (s.final_count != null) {
+    counts += p.slug === "mystic-chronicles"
+      ? " · Final tercatat di Patch ID " + fmt(s.final_count)
+      : " · Final " + fmt(s.final_count);
+  }
   body.appendChild(el("div", "counts", counts));
   if (TEST_INFO[p.slug]) body.appendChild(el("div", "note", TEST_INFO[p.slug]));
   if (p.note && !(withDownload && TEST_INFO[p.slug])) {
     var noteText = withDownload ? p.note.replace(/;\s*unduh di kartu atas\.?$/i, ".") : p.note;
+    if (p.slug === "mystic-chronicles") {
+      if (s.translated != null && s.total_in_scope != null && s.translated < s.total_in_scope) {
+        noteText = "Sinkronisasi ke Patch ID dijeda pada " + fmt(s.translated) + "/" +
+          fmt(s.total_in_scope) + " baris (" + s.coverage_pct +
+          "%); angka Final di atas berasal dari data tersinkron itu.";
+      } else {
+        noteText = noteText.replace(
+          "sinkronisasi data Patch ID 59% (dijeda)",
+          "sinkronisasi ke Patch ID dijeda pada 10.739/18.231 baris (59%)"
+        );
+      }
+    }
     body.appendChild(el("div", "note", noteText));
   }
 
@@ -439,6 +464,11 @@ function cleanActivityText(text) {
   s = s.replace(/\bINDEX\b/gi, "daftar isi berkas game");
   s = s.replace(/\bISO USA bersih\b/gi, "ISO USA asli");
   s = s.replace(/\bMD5 cocok katalog\b/gi, "MD5 cocok dengan data acuan");
+  /* Laporan awal Persona v3 belum merinci modul lain, tetapi enam
+     catatan modul tercatat dan konfirmasi berikutnya menyatakan dialog,
+     menu, huruf, teks tidak meluber, dan simpan/muat aman. */
+  s = s.replace(/Modul dialog\/menu\/font\/overflow\/save-load belum dirinci big pada laporan ini\.?/gi,
+    "Modul dialog, menu, huruf, teks tidak meluber, dan simpan/muat kemudian dikonfirmasi aman oleh penguji.");
   /* Persona v1 gagal mulai; catatan lama yang menyebutnya dirilis
      tidak boleh dibaca sebagai rilis publik yang berhasil. */
   s = s.replace(/Patch Persona 3 Portable v1 dirilis(?: \d{1,2} [A-Za-z]+ \d{4})?/gi, "Patch Persona 3 Portable v1");
@@ -465,6 +495,8 @@ function cleanActivityText(text) {
   s = s.replace(/\b(Laporan|Konfirmasi|Screenshot|Video|Playtest|Uji main|Uji) big\b/gi, "$1 penguji");
   s = s.replace(/\boleh big\b/gi, "oleh penguji");
   s = s.replace(/\bbig (menyatakan|melaporkan|menyebutkan)\b/gi, "penguji $1");
+  /* Nama internal penguji tidak ditampilkan ke publik. */
+  s = s.replace(/\bbig\b/gi, "penguji");
   s = s.replace(/\bbuild [0-9a-f]{8}\b/gi, "build ini");
   s = s.replace(/black screen/gi, "layar hitam");
   s = s.replace(/\bglyph\b/gi, "huruf");
@@ -474,8 +506,18 @@ function cleanActivityText(text) {
   s = s.replace(/\bPASS\b/g, "lolos").replace(/\bFAIL\b/g, "gagal");
   s = s.replace(/\bfont\b/gi, "huruf").replace(/save\/load/gi, "simpan/muat");
   s = s.replace(/\s*\(FPS [\d.]+\)/gi, "");
-  s = s.replace(/Invalid Memory Access Write Word(?: [0-9a-f]+)?/gi, "game berhenti");
+  s = s.replace(/\bgame crash Invalid Memory Access Write Word at ([0-9a-f]+)(?: \(sz: \d+\))?, PC ([0-9a-f]+)/gi,
+    "game berhenti (kode teknis $1, PC $2)");
+  s = s.replace(/Invalid Memory Access Write Word at ([0-9a-f]+)(?: \(sz: \d+\))?, PC ([0-9a-f]+)(?: \(text\+[0-9a-f]+\))?(?:, RA ([0-9a-f]+))?/gi,
+    function (_m, code, pc, ra) {
+      return "game berhenti (kode teknis " + code + ", PC " + pc + (ra ? ", RA " + ra : "") + ")";
+    });
+  s = s.replace(/CPU Jump to [0-9a-f]+/gi, "game keluar ke alamat tidak valid");
+  s = s.replace(/\bgame crash\b/gi, "game berhenti");
+  s = s.replace(/Invalid Memory Access Write Word(?: at [0-9a-f]+)?/gi, "game berhenti");
   s = s.replace(/Write Word [0-9a-f]+, PC text\+0x[0-9a-f]+/gi, "game berhenti");
+  s = s.replace(/\bberhentit\b/gi, "berhenti");
+  s = s.replace(/\bcrash\b/gi, "berhenti");
   s = s.replace(/EBOOT re-sign[^.;]*/gi, "patch terpasang");
   s = s.replace(/\bDraft\b/g, "Draf");
   s = s.replace(/\bstrings?\b/gi, "baris");
@@ -621,18 +663,22 @@ function groupEvents(events) {
     if (distCheck && e.kind === "verification" && releaseCheckKeys[e.project_id + "|" + e.occurred_at + "|" + distCheck[1]]) return;
     if (e.kind === "release" || distCheck) {
       var checkFailed = /BERMASALAH/.test(summary);
+      var isReadiness = !!distCheck;
       var checkSub = cleanActivityText(summary.split(". ")[0].replace(/\.+$/, "")) + ".";
-      if (published && !checkFailed) {
+      if (isReadiness && !checkFailed) {
         var checkCounts = summary.match(/\((\d+) masalah dari (\d+) (?:baris )?pemeriksaan\)/);
-        checkSub = "Patch " + version + " dirilis untuk umum setelah pemeriksaan kesiapan rilis lolos" +
+        checkSub = "Pemeriksaan kesiapan rilis patch " + version + " lolos" +
           (checkCounts ? " (" + checkCounts[1] + " masalah dari " + checkCounts[2] + " pemeriksaan)" : "") + ".";
+        if (published) checkSub += " Rilis publiknya tercatat pada kartu unduhan.";
+      } else if (!isReadiness && published && !checkFailed) {
+        checkSub = "Patch " + version + " dirilis untuk umum.";
       } else if (checkFailed && passedReleaseChecks[e.project_id + "|" + version]) {
         checkSub += " Pemeriksaan berikutnya lolos.";
       }
       if (!published) checkSub += " Belum dirilis untuk umum.";
       groups.push({
         cat: "release", kind: "release", pid: e.project_id, day: day, at: e.occurred_at,
-        title: (published && !checkFailed)
+        title: (!isReadiness && published && !checkFailed)
           ? "Rilis patch " + version + " — " + name
           : "Pemeriksaan kesiapan rilis " + version + " — " + name,
         sub: checkSub
@@ -685,6 +731,13 @@ function groupEvents(events) {
       sub: "Patch " + rel.version_label + " dirilis untuk umum."
     });
   });
+  var progressTotals = {};
+  groups.forEach(function (g) {
+    if (g.cat === "progress" && g.count != null) {
+      var totalKey = g.pid + "|" + g.kind;
+      progressTotals[totalKey] = (progressTotals[totalKey] || 0) + g.count;
+    }
+  });
   groups.forEach(function (g) {
     if (g.cat === "playtest") {
       Object.keys(g.modules || {}).forEach(function (m) {
@@ -716,6 +769,9 @@ function groupEvents(events) {
       var currentTarget = (state.stats[g.pid] || {}).total_in_scope || 0;
       if (currentTarget && g.count > currentTarget) {
         g.sub += " (catatan historis hari itu; target terjemahan saat ini " + fmt(currentTarget) + " baris)";
+      } else if (currentTarget && progressTotals[g.pid + "|" + g.kind] > currentTarget) {
+        g.sub += " (catatan historis per hari; jumlah antarhari dapat menghitung ulang baris yang direvisi, target saat ini " +
+          fmt(currentTarget) + " baris)";
       }
     }
   });
