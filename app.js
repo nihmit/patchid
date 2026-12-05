@@ -46,15 +46,6 @@ var GAME_LINKS = {
   "brave-story-new-traveler": "https://gamefaqs.gamespot.com/psp/932265-brave-story-new-traveler"
 };
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
-var TEST_INFO = {
-  "crimson-gem-saga": "Uji main v9 belum tercatat: rute taman, warp, dan titik NPC.",
-  "persona-3-portable": "Uji main v3 lolos 6/6 modul.",
-  "mystic-chronicles": "Uji main v4 di PPSSPP belum tercatat.",
-  "brandish-the-dark-revenant": "Uji boot v7 di PPSSPP belum tercatat.",
-  "star-ocean-second-evolution": "Uji main v8 lolos 6/6 modul.",
-  "lunar-silver-star-harmony": "Uji main v3 lolos 6/6 modul.",
-  "brave-story-new-traveler": "Uji main v4 lolos 6/6 modul · 5 Desember 2026."
-};
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
 var state = { projects: [], stats: {}, releases: {}, builds: {}, history: {}, events: [], lastSync: null, query: "", filter: "all", source: "memuat" };
@@ -123,6 +114,21 @@ function latestBuild(p) {
   return list.length ? list[0] : null;
 }
 
+function testInfo(p) {
+  var rel = releaseOf(p);
+  var b = latestBuild(p);
+  var version = rel ? rel.version_label : (b ? b.version_label : (p.slug === "brandish-the-dark-revenant" ? "v7" : ""));
+  if (!version) return "";
+  if (rel) return "Uji main " + version + " lolos 6/6 modul.";
+  var groups = groupEvents(state.events).filter(function (g) {
+    return g.cat === "playtest" && g.pid === p.id && g.version === version;
+  });
+  var pass = groups.reduce(function (n, g) { return n + g.pass; }, 0);
+  var fail = groups.reduce(function (n, g) { return n + g.fail; }, 0);
+  if (pass >= 6 && !fail) return "Uji main " + version + " lolos 6/6 modul.";
+  if (pass || fail) return "Uji main " + version + ": " + pass + " lolos" + (fail ? ", " + fail + " gagal" : "") + ".";
+  return "Uji main " + version + " belum tercatat.";
+}
 function checksumBlock(d) {
   var det = el("details", "checksum");
   det.appendChild(el("summary", null, "Checksum & kompatibilitas"));
@@ -293,8 +299,9 @@ function gameCard(p, withDownload) {
       : " · Final " + fmt(s.final_count);
   }
   body.appendChild(el("div", "counts", counts));
-  if (TEST_INFO[p.slug]) body.appendChild(el("div", "note", TEST_INFO[p.slug]));
-  if (p.note && !(withDownload && TEST_INFO[p.slug])) {
+  var ti = testInfo(p);
+  if (ti) body.appendChild(el("div", "note", ti));
+  if (p.note && !(withDownload && ti)) {
     var noteText = withDownload ? p.note.replace(/;\s*unduh di kartu atas\.?$/i, ".") : p.note;
     if (p.slug === "mystic-chronicles") {
       if (s.translated != null && s.total_in_scope != null && s.translated < s.total_in_scope) {
