@@ -144,30 +144,6 @@ function checksumBlock(d) {
   return det;
 }
 
-function sparkline(points) {
-  var w = 260, h = 44, pad = 3;
-  var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 " + w + " " + h);
-  svg.setAttribute("class", "spark");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "Grafik riwayat cakupan terjemahan");
-  if (!points.length) return svg;
-  var max = 100;
-  var stepX = points.length > 1 ? (w - pad * 2) / (points.length - 1) : 0;
-  var dAttr = points.map(function (pt, i) {
-    var x = pad + i * stepX;
-    var y = h - pad - (pt.coverage_pct / max) * (h - pad * 2);
-    return (i === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1);
-  }).join(" ");
-  var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", dAttr);
-  path.setAttribute("fill", "none");
-  path.setAttribute("stroke", "currentColor");
-  path.setAttribute("stroke-width", "2");
-  svg.appendChild(path);
-  return svg;
-}
-
 function verificationLabel(status) {
   var labels = {
     valid: "Terverifikasi",
@@ -181,7 +157,7 @@ function verificationLabel(status) {
 function buildEntry(b, latest) {
   var entry = el("div", "build-entry" + (latest ? " latest" : ""));
   var head = el("div", "build-head");
-  head.appendChild(el("strong", null, b.version_label + " · " + fmtBytes(b.xdelta_size)));
+  head.appendChild(el("strong", null, b.version_label + " · " + fmtBytes(b.xdelta_size).replace(" (xdelta)", "")));
   head.appendChild(el("span", "build-status" + (b.verification_status === "valid" ? " ready" : ""), verificationLabel(b.verification_status)));
   entry.appendChild(head);
   entry.appendChild(el("div", "build-date", fmtDate(b.built_at)));
@@ -199,19 +175,13 @@ function detailBlock(p) {
   var det = el("details", "checksum detail-stats");
   det.appendChild(el("summary", null, "Statistik & riwayat"));
   var dl = el("dl");
-  var health = (s.health_score == null || p.slug === "brandish-the-dark-revenant") ? "—" : String(s.health_score);
-  var readiness = (s.readiness_score == null || p.slug === "brandish-the-dark-revenant") ? "—" : String(s.readiness_score);
   var rows = [
-    ["Cakupan terjemahan", (s.coverage_pct == null ? "—" : s.coverage_pct + "%") + " · " + fmt(s.translated) + "/" + fmt(s.total_in_scope)],
+    ["Baris diterjemahkan", (s.coverage_pct == null ? "—" : s.coverage_pct + "%") + " · " + fmt(s.translated) + "/" + fmt(s.total_in_scope)],
     ["Baris Final", (s.final_pct == null ? "—" : s.final_pct + "%") + " · " + fmt(s.final_count) + " baris"],
-    ["Draf / Peninjauan / Belum diterjemahkan", fmt(s.draft_count) + " / " + fmt(s.review_count) + " / " + fmt(s.untranslated)],
-    ["Di luar cakupan", fmt(s.held_count) + " baris"],
-    ["Total seluruh baris", fmt(s.total_raw) + " baris"],
-    ["Kesehatan / Kesiapan rilis", health + " / " + readiness],
-    ["Pemeriksaan distribusi", s.distribution_ready ? "Lolos" : "Belum lolos"]
+    ["Draf / Peninjauan / Belum", fmt(s.draft_count) + " / " + fmt(s.review_count) + " / " + fmt(s.untranslated)]
   ];
   if (p.slug === "mystic-chronicles") {
-    rows.unshift(["Cakupan teks patch v4", "100% · 18.230/18.230"]);
+    rows.unshift(["Teks patch v4 diterjemahkan", "100% · 18.230/18.230"]);
   }
   rows.forEach(function (r) {
     dl.appendChild(el("dt", null, r[0]));
@@ -224,26 +194,10 @@ function detailBlock(p) {
     det.appendChild(el("p", "small detail-note", "Angka Patch ID di atas mencerminkan sinkronisasi data yang dijeda."));
   }
 
-  var hist = state.history[p.id] || [];
-  if (hist.length) {
-    det.appendChild(el("h4", null, "Riwayat progres"));
-    det.appendChild(sparkline(hist));
-    var last = hist[hist.length - 1];
-    det.appendChild(el("p", "small detail-note", "Data terakhir: " + last.coverage_pct + "% cakupan · " + last.final_pct + "% Final · " + fmtDate(last.recorded_at)));
-  }
-
   var builds = state.builds[p.id] || [];
   if (builds.length) {
-    det.appendChild(el("h4", null, "Riwayat build"));
+    det.appendChild(el("h4", null, "Build terbaru"));
     det.appendChild(buildEntry(builds[0], true));
-    if (builds.length > 1) {
-      var previous = el("details", "nested-details build-previous");
-      previous.appendChild(el("summary", null, "Build sebelumnya (" + (builds.length - 1) + ")"));
-      builds.slice(1).forEach(function (b) {
-        previous.appendChild(buildEntry(b, false));
-      });
-      det.appendChild(previous);
-    }
   }
   return det;
 }
