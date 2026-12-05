@@ -79,7 +79,7 @@ function fmtDate(iso) {
 function badge(status, label) {
   var b = el("span", "badge " + status);
   b.appendChild(el("span", "pulse"));
-  var text = status === "ready" ? "Sudah Rilis" : "Belum Rilis";
+  var text = status === "ready" ? "Petualangan Dimulai" : "Petualangan Disiapkan";
   b.appendChild(document.createTextNode(text));
   return b;
 }
