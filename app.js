@@ -13,11 +13,11 @@ var CACHE_KEY = "patchid-live-cache-v1";
    tabel releases tidak terjangkau. */
 var DOWNLOADS_FALLBACK = {
   "star-ocean-second-evolution": {
-    version: "v1", size: "7,47 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/star-ocean-v1/StarOcean_Indonesia_v1.xdelta",
-    md5Patch: "ccf5adca0880fc1a4951560f71cbcdef", crc32: "9e8c0db6",
+    version: "v8", size: "35,62 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/star-ocean-v8/StarOceanSE_ID_v8.xdelta",
+    md5Patch: "c79c75d60a785807932a3b9e1eac28e9", crc32: "5f1b4abe",
     md5Iso: "b5a7e82a0d01786b905a870a8d512b64",
-    extraNote: "Catatan: teks yang menyatu di gambar (25 gambar kecil) dan subtitle film masih bahasa Inggris pada v1."
+    extraNote: "Catatan: judul “Select a character.” dan menu Movie Gallery tetap bahasa Inggris."
   },
   "persona-3-portable": {
     version: "v3", size: "10,35 MB (xdelta)",
@@ -51,7 +51,7 @@ var TEST_INFO = {
   "persona-3-portable": "Uji main v3 lolos 6/6 modul.",
   "mystic-chronicles": "Uji main v4 di PPSSPP belum tercatat.",
   "brandish-the-dark-revenant": "Uji boot v7 di PPSSPP belum tercatat.",
-  "star-ocean-second-evolution": "Uji main v1 lolos 6/6 modul · gerbang distribusi 7/7.",
+  "star-ocean-second-evolution": "Uji main v8 lolos 6/6 modul.",
   "lunar-silver-star-harmony": "Uji main v3 lolos 6/6 modul.",
   "brave-story-new-traveler": "Uji main v4 lolos 6/6 modul · 5 Desember 2026."
 };
