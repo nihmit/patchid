@@ -494,7 +494,22 @@ function shortEvidence(summary) {
   s = s.replace(/\s*\((?:v\d+ )?CRC32 [0-9a-f]+\)/gi, "");
   s = s.replace(/\s*\(uji main v\d+ CRC32 [0-9a-f]+\)/gi, "");
   s = s.replace(/\s*pada uji main v\d+/i, "");
-  /* Catatan uji ditampilkan utuh; CSS membungkus teks panjang di kotaknya. */
+  /* Data lama dapat berakhir di tengah kata karena evidence pernah
+     dipotong sebelum masuk feed. Tampilkan hanya kalimat utuh terakhir
+     yang tersedia; jangan menebak kelanjutan atau hash yang terpotong. */
+  if (s && !/[.!?…]["'”’)]?$/.test(s)) {
+    var lastSentence = Math.max(s.lastIndexOf(". "), s.lastIndexOf("! "), s.lastIndexOf("? "));
+    if (lastSentence >= 0) s = s.slice(0, lastSentence + 1);
+    else {
+      var openParen = s.lastIndexOf(" (");
+      if (openParen > 0 && s.indexOf(")", openParen) === -1) s = s.slice(0, openParen).trim();
+      if (!/[.!?…]["'”’)]?$/.test(s)) {
+        var clause = Math.max(s.lastIndexOf("; "), s.lastIndexOf(" — "), s.lastIndexOf(", "));
+        if (clause > 40) s = s.slice(0, clause).trim();
+      }
+      if (s && !/[.!?…]["'”’)]?$/.test(s)) s += ".";
+    }
+  }
   return s;
 }
 function countOf(summary) {
@@ -506,10 +521,15 @@ function groupEvents(events) {
   var groups = [];
   var byKey = {};
   var histFinalDays = {};
+  var scopeDayCounts = {};
   var releaseCheckKeys = {};
   var passedReleaseChecks = {};
   events.forEach(function (e) {
     if (e.kind === "finalization" && countOf(e.summary) > 0) histFinalDays[e.project_id + "|" + dayKey(e.occurred_at)] = true;
+    if (/^Cakupan Scope/.test(String(e.summary || ""))) {
+      var scopeKey = e.project_id + "|" + dayKey(e.occurred_at);
+      scopeDayCounts[scopeKey] = (scopeDayCounts[scopeKey] || 0) + countOf(e.summary);
+    }
     var rc = String(e.summary || "").match(/^Verifikasi integritas distribusi versi (\S+?):/);
     if (e.kind === "release" && rc) {
       releaseCheckKeys[e.project_id + "|" + e.occurred_at + "|" + rc[1]] = true;
@@ -560,11 +580,31 @@ function groupEvents(events) {
     var proj = state.projects.filter(function (x) { return x.id === e.project_id; })[0];
     var published = !!state.releases[e.project_id] || !!(proj && DOWNLOADS_FALLBACK[proj.slug]);
     if (/^Impor CSV/.test(summary)) {
-      var importCount = summary.match(/:\s*([\d.]+)\s*baris/);
+      var importMatch = summary.match(/:\s*([\d.]+)\s*baris/);
+      var importCount = importMatch ? parseInt(importMatch[1].replace(/\./g, ""), 10) : 0;
+      var stats = state.stats[e.project_id] || {};
+      var held = stats.held_count || 0;
+      var target = stats.total_in_scope || 0;
+      var raw = stats.total_raw || 0;
+      /* Impor khusus baris held dicatat lagi oleh peristiwa cakupan pada
+         hari yang sama; satu entri cakupan cukup dan tidak boleh dibaca
+         sebagai baris terjemahan yang baru dimasukkan. */
+      if (/held_import/i.test(summary) && scopeDayCounts[e.project_id + "|" + day] === importCount) return;
+      var importSub;
+      if (importCount && raw && importCount === raw && held > 0 && target > 0) {
+        importSub = fmt(importCount) + " baris data proyek dimasukkan pada impor awal: " +
+          fmt(target) + " baris target terjemahan dan " + fmt(held) + " baris bukan target terjemahan.";
+      } else if (/held_import/i.test(summary)) {
+        importSub = fmt(importCount) + " baris bukan target terjemahan dimasukkan ke data proyek; bukan baris terjemahan.";
+      } else {
+        importSub = importCount
+          ? fmt(importCount) + " baris data terjemahan dimasukkan atau diperbarui pada impor ini."
+          : "Data terjemahan dimasukkan atau diperbarui pada impor ini.";
+      }
       groups.push({
         cat: "progress", kind: "translation", pid: e.project_id, day: day, at: e.occurred_at,
         title: "Impor terjemahan — " + name,
-        sub: (importCount ? fmt(parseInt(importCount[1].replace(/\./g, ""), 10)) + " baris terjemahan dimasukkan." : "Baris terjemahan dimasukkan.")
+        sub: importSub
       });
       return;
     }
@@ -673,6 +713,10 @@ function groupEvents(events) {
       if (g.kind === "translation") { g.title = "Terjemahan berjalan — " + projectName(g.pid); g.sub = fmt(g.count) + " baris menjadi Draf"; }
       else if (g.kind === "finalization") { g.title = "Finalisasi — " + projectName(g.pid); g.sub = fmt(g.count) + " baris menjadi Final"; }
       else { g.title = "Peninjauan — " + projectName(g.pid); g.sub = fmt(g.count) + " baris ditinjau"; }
+      var currentTarget = (state.stats[g.pid] || {}).total_in_scope || 0;
+      if (currentTarget && g.count > currentTarget) {
+        g.sub += " (catatan historis hari itu; target terjemahan saat ini " + fmt(currentTarget) + " baris)";
+      }
     }
   });
   groups.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
