@@ -853,15 +853,6 @@ function renderEvents() {
     return;
   }
   var allGroups = groupEvents(state.events);
-  var desc = document.getElementById("activity-desc");
-  if (desc && allGroups.length) {
-    var oldest = allGroups[allGroups.length - 1];
-    var present = {};
-    allGroups.forEach(function (g) { present[g.pid] = true; });
-    var absent = state.projects.filter(function (proj) { return !present[proj.id]; }).map(function (proj) { return proj.name; });
-    desc.textContent = "Aktivitas tercatat sejak " + dayLabel(oldest.at) + ". Draf berarti terjemahan belum final; Final berarti selesai ditinjau, belum tentu dirilis. Tanggal entri adalah tanggal pencatatan." +
-      (absent.length ? " Belum ada aktivitas tercatat untuk " + absent.join(", ") + " dalam rentang ini." : "");
-  }
   var counts = { all: allGroups.length, playtest: 0, progress: 0, buildrelease: 0 };
   allGroups.forEach(function (g) {
     if (g.cat === "playtest") counts.playtest++;
@@ -946,7 +937,7 @@ function renderAll() {
   renderEvents();
   settleAnchor();
   var upd = document.getElementById("stats-updated");
-  if (upd) upd.textContent = "Statistik langsung dari Patch ID · data terakhir diperbarui " + fmtDate(state.lastSync) + ".";
+  if (upd) upd.textContent = "Data Patch ID · diperbarui " + fmtDate(state.lastSync) + ".";
 }
 
 function showError(msg) {
