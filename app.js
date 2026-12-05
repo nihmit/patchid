@@ -35,6 +35,16 @@ var DOWNLOADS_FALLBACK = {
   }
 };
 
+/* Halaman game PSP yang cocok dengan versi/serial patch Patch ID. */
+var GAME_LINKS = {
+  "crimson-gem-saga": "https://gamefaqs.gamespot.com/psp/950794-crimson-gem-saga",
+  "persona-3-portable": "https://gamefaqs.gamespot.com/psp/971508-shin-megami-tensei-persona-3-portable",
+  "mystic-chronicles": "https://gamefaqs.gamespot.com/psp/681618-mystic-chronicles",
+  "brandish-the-dark-revenant": "https://gamefaqs.gamespot.com/psp/955153-brandish-the-dark-revenant/data",
+  "star-ocean-second-evolution": "https://gamefaqs.gamespot.com/psp/939440-star-ocean-second-evolution/data",
+  "lunar-silver-star-harmony": "https://gamefaqs.gamespot.com/psp/960180-lunar-silver-star-harmony",
+  "brave-story-new-traveler": "https://gamefaqs.gamespot.com/psp/932265-brave-story-new-traveler"
+};
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
 var TEST_INFO = {
   "crimson-gem-saga": "Uji main v9 belum tercatat: rute taman, warp, dan titik NPC.",
@@ -305,8 +315,17 @@ function gameCard(p, withDownload) {
     var a = el("a", "btn primary", "Unduh patch xdelta");
     a.href = d.url;
     actions.appendChild(a);
-    if (d.extraNote) actions.appendChild(el("p", "small card-footnote", d.extraNote));
     detailGroup.appendChild(checksumBlock(d));
+  }
+  if (GAME_LINKS[p.slug]) {
+    var gameLink = el("a", "btn", "Lihat halaman game ↗");
+    gameLink.href = GAME_LINKS[p.slug];
+    gameLink.target = "_blank";
+    gameLink.rel = "noopener noreferrer";
+    actions.appendChild(gameLink);
+  }
+  if (withDownload && p.status === "ready" && d && d.extraNote) {
+    actions.appendChild(el("p", "small card-footnote", d.extraNote));
   }
   detailGroup.appendChild(detailBlock(p));
   Array.prototype.forEach.call(detailGroup.children, function (panel) {
