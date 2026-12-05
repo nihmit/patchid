@@ -443,7 +443,7 @@ function projectName(pid) {
 }
 function moduleLabel(name) {
   var labels = {
-    "Boot": "Mulai", "Menu": "Menu", "Dialog": "Dialog", "Font": "Huruf",
+    "Boot": "Memulai game", "Pemuatan Adegan": "Pemuatan adegan", "Menu": "Menu", "Dialog": "Dialog", "Font": "Huruf",
     "Text Overflow": "Teks tidak meluber", "Save/Load": "Simpan/Muat"
   };
   return labels[name] || name;
@@ -621,6 +621,12 @@ function groupEvents(events) {
     var version = ver ? ver[1] : "";
     var proj = state.projects.filter(function (x) { return x.id === e.project_id; })[0];
     var published = !!state.releases[e.project_id] || !!(proj && DOWNLOADS_FALLBACK[proj.slug]);
+    if (/^(Impor awal|Pembaruan data terjemahan):/.test(summary)) {
+      groups.push({ cat: "progress", kind: "translation", pid: e.project_id, day: day, at: e.occurred_at,
+        title: (/^Impor awal/.test(summary) ? "Impor awal terjemahan — " : "Pembaruan data terjemahan — ") + name,
+        sub: summary });
+      return;
+    }
     if (/^Impor CSV/.test(summary)) {
       var importMatch = summary.match(/:\s*([\d.]+)\s*baris/);
       var importCount = importMatch ? parseInt(importMatch[1].replace(/\./g, ""), 10) : 0;
@@ -650,6 +656,11 @@ function groupEvents(events) {
       });
       return;
     }
+    if (/baris ditandai bukan target terjemahan/.test(summary)) {
+      groups.push({ cat: "progress", kind: "review", pid: e.project_id, day: day, at: e.occurred_at,
+        title: "Baris bukan target terjemahan — " + name, sub: summary });
+      return;
+    }
     if (/^Cakupan Scope/.test(summary)) {
       var kScope = "scope|" + e.project_id + "|" + day;
       if (!byKey[kScope]) {
@@ -657,6 +668,12 @@ function groupEvents(events) {
         groups.push(byKey[kScope]);
       }
       byKey[kScope].scopeCount += countOf(summary);
+      return;
+    }
+    var publicCheck = summary.match(/^Pemeriksaan kesiapan rilis versi (\S+?):/);
+    if (publicCheck) {
+      groups.push({ cat: "release", kind: "release", pid: e.project_id, day: day, at: e.occurred_at,
+        title: "Pemeriksaan kesiapan rilis " + publicCheck[1] + " — " + name, sub: summary });
       return;
     }
     var distCheck = summary.match(/^Verifikasi (?:integritas )?distribusi versi (\S+?):/);
@@ -669,7 +686,7 @@ function groupEvents(events) {
         var checkCounts = summary.match(/\((\d+) masalah dari (\d+) (?:baris )?pemeriksaan\)/);
         checkSub = "Pemeriksaan kesiapan rilis patch " + version + " lolos" +
           (checkCounts ? " (" + checkCounts[1] + " masalah dari " + checkCounts[2] + " pemeriksaan)" : "") + ".";
-        if (published) checkSub += " Rilis publiknya tercatat pada kartu unduhan.";
+        checkSub += " Lolos pemeriksaan belum berarti patch dirilis untuk umum.";
       } else if (!isReadiness && published && !checkFailed) {
         checkSub = "Patch " + version + " dirilis untuk umum.";
       } else if (checkFailed && passedReleaseChecks[e.project_id + "|" + version]) {
@@ -685,15 +702,7 @@ function groupEvents(events) {
       });
       return;
     }
-    if (/^Manifes file build/.test(summary)) {
-      var fileCount = summary.match(/:\s*(\d+)\s*file/);
-      groups.push({
-        cat: "build", kind: "build", pid: e.project_id, day: day, at: e.occurred_at,
-        title: "Daftar berkas build " + version + " — " + name,
-        sub: (fileCount ? fileCount[1] + " berkas hasil build dicatat." : "Berkas hasil build dicatat.")
-      });
-      return;
-    }
+    if (/^Manifes file build/.test(summary)) return;
     var fallbackTitle = /^Rollback/.test(summary)
       ? "Catatan versi " + version + " — " + name
       : version
@@ -740,11 +749,21 @@ function groupEvents(events) {
   });
   groups.forEach(function (g) {
     if (g.cat === "playtest") {
-      Object.keys(g.modules || {}).forEach(function (m) {
+      var moduleOrder = ["Boot", "Pemuatan Adegan", "Dialog", "Menu", "Font", "Text Overflow", "Save/Load"];
+      var seenEvidence = {};
+      moduleOrder.concat(Object.keys(g.modules || {})).forEach(function (m) {
+        if (!g.modules[m] || seenEvidence["module|" + m]) return;
+        seenEvidence["module|" + m] = true;
         var r = g.modules[m];
         if (r.ok) g.pass++; else g.fail++;
         g.chips.push({ label: moduleLabel(m), ok: r.ok });
-        g.details.push(r.detail);
+        var body = r.detail.replace(/^[^:]+:\s*/, "");
+        var sentences = body.split(/(?<=[.!?])\s+/).filter(function (sentence) {
+          var key = sentence.toLowerCase();
+          if (seenEvidence[key]) return false;
+          seenEvidence[key] = true; return true;
+        });
+        if (sentences.length) g.details.push(moduleLabel(m) + ": " + sentences.join(" "));
       });
       var tested = g.pass + g.fail;
       var notesText = (g.notes || []).join("\n");
@@ -752,8 +771,8 @@ function groupEvents(events) {
       var battlePending = /(?:battle test|uji pertarungan) belum dilakukan/i.test(notesText);
       g.title = (noNewPlaytest ? "Hasil uji " : "Uji main ") + projectName(g.pid) + " " + g.version;
       g.sub = (g.pass === 6 && g.fail === 0 && !battlePending && !noNewPlaytest)
-        ? "6/6 modul lolos"
-        : g.pass + "/" + tested + " modul yang diuji lolos" + (g.fail ? " · " + g.fail + " gagal" : "");
+        ? "6/6 bagian uji lolos"
+        : g.pass + "/" + tested + " bagian uji yang diuji lolos" + (g.fail ? " · " + g.fail + " gagal" : "");
       if (noNewPlaytest) {
         g.sub += "; catatan pemeriksaan berkas menyebut belum ada uji main baru untuk " + g.version +
           " dan hasil versi sebelumnya dipakai sebagai acuan";
@@ -764,15 +783,12 @@ function groupEvents(events) {
       g.sub = fmt(g.scopeCount) + " baris ditandai bukan target terjemahan.";
     } else if (g.cat === "progress" && g.count != null) {
       if (g.kind === "translation") { g.title = "Terjemahan berjalan — " + projectName(g.pid); g.sub = fmt(g.count) + " baris menjadi Draf"; }
-      else if (g.kind === "finalization") { g.title = "Finalisasi — " + projectName(g.pid); g.sub = fmt(g.count) + " baris menjadi Final"; }
+      else if (g.kind === "finalization") { g.title = "Terjemahan Final — " + projectName(g.pid); g.sub = fmt(g.count) + " baris menjadi Final"; }
       else { g.title = "Peninjauan — " + projectName(g.pid); g.sub = fmt(g.count) + " baris ditinjau"; }
       var currentTarget = (state.stats[g.pid] || {}).total_in_scope || 0;
-      if (currentTarget && g.count > currentTarget) {
-        g.sub += " (catatan historis hari itu; target terjemahan saat ini " + fmt(currentTarget) + " baris)";
-      } else if (currentTarget && progressTotals[g.pid + "|" + g.kind] > currentTarget) {
-        g.sub += " (catatan historis per hari; jumlah antarhari dapat menghitung ulang baris yang direvisi, target saat ini " +
-          fmt(currentTarget) + " baris)";
-      }
+      g.sub += ". Catatan harian: baris yang sama dapat tercatat lagi pada hari lain bila direvisi";
+      if (currentTarget && g.count > currentTarget) g.sub += "; target terjemahan saat ini " + fmt(currentTarget) + " baris";
+      g.sub += ".";
     }
   });
   groups.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
@@ -806,6 +822,8 @@ function tlStartAutoScroll(box) {
   box.addEventListener("wheel", pause, { passive: true });
   box.addEventListener("touchstart", pause, { passive: true });
   box.addEventListener("mouseenter", pause);
+  box.addEventListener("focusin", pause);
+  box.addEventListener("toggle", pause, true);
 }
 function renderEvents() {
   var list = document.getElementById("activity-list");
@@ -815,15 +833,31 @@ function renderEvents() {
     list.appendChild(el("p", "small", "Belum ada aktivitas tercatat."));
     return;
   }
+  var allGroups = groupEvents(state.events);
+  var desc = document.getElementById("activity-desc");
+  if (desc && allGroups.length) {
+    var oldest = allGroups[allGroups.length - 1];
+    var present = {};
+    allGroups.forEach(function (g) { present[g.pid] = true; });
+    var absent = state.projects.filter(function (proj) { return !present[proj.id]; }).map(function (proj) { return proj.name; });
+    desc.textContent = "Aktivitas tercatat sejak " + dayLabel(oldest.at) + ". Draf berarti terjemahan belum final; Final berarti selesai ditinjau, belum tentu dirilis. Tanggal entri adalah tanggal pencatatan." +
+      (absent.length ? " Belum ada aktivitas tercatat untuk " + absent.join(", ") + " dalam rentang ini." : "");
+  }
+  var counts = { all: allGroups.length, playtest: 0, progress: 0, buildrelease: 0 };
+  allGroups.forEach(function (g) {
+    if (g.cat === "playtest") counts.playtest++;
+    else if (g.cat === "progress") counts.progress++;
+    else counts.buildrelease++;
+  });
   var filters = el("div", "activity-filters");
   [["all", "Semua"], ["playtest", "Uji main"], ["progress", "Terjemahan"], ["buildrelease", "Build & rilis"]].forEach(function (f) {
-    var b = el("button", "chip" + (activityFilter === f[0] ? " active" : ""), f[1]);
+    var b = el("button", "chip" + (activityFilter === f[0] ? " active" : ""), f[1] + " (" + counts[f[0]] + ")");
     b.type = "button";
     b.addEventListener("click", function () { activityFilter = f[0]; renderEvents(); });
     filters.appendChild(b);
   });
   list.appendChild(filters);
-  var groups = groupEvents(state.events).filter(function (g) {
+  var groups = allGroups.filter(function (g) {
     if (activityFilter === "all") return true;
     if (activityFilter === "buildrelease") return g.cat === "build" || g.cat === "release";
     return g.cat === activityFilter;
