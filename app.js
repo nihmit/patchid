@@ -419,7 +419,7 @@ function projectName(pid) {
 function moduleLabel(name) {
   var labels = {
     "Boot": "Mulai", "Menu": "Menu", "Dialog": "Dialog", "Font": "Huruf",
-    "Text Overflow": "Teks meluber", "Save/Load": "Simpan/Muat"
+    "Text Overflow": "Teks tidak meluber", "Save/Load": "Simpan/Muat"
   };
   return labels[name] || name;
 }
@@ -429,6 +429,19 @@ function cleanActivityText(text) {
   s = s.replace(/\b(?:xdelta\s+)?Drive id\s+[A-Za-z0-9_-]+/gi, "file patch");
   s = s.replace(/"[^"]+\.csv"/gi, "berkas terjemahan");
   s = s.replace(/\b[\w.-]+\.csv\b/gi, "berkas terjemahan");
+  /* Istilah internal catatan uji diterjemahkan ke bahasa publik. */
+  s = s.replace(/\bapply_check\b/gi, "pemeriksaan pemasangan patch");
+  s = s.replace(/\bstring ID\b/gi, "teks");
+  s = s.replace(/\bbattle test\b/gi, "uji pertarungan");
+  s = s.replace(/\bTOC\s*\/\s*INDEX\b/gi, "daftar isi berkas game");
+  s = s.replace(/\bTOC FileSize\b/gi, "ukuran daftar isi berkas game");
+  s = s.replace(/\bTOC\b/gi, "daftar isi berkas game");
+  s = s.replace(/\bINDEX\b/gi, "daftar isi berkas game");
+  s = s.replace(/\bISO USA bersih\b/gi, "ISO USA asli");
+  s = s.replace(/\bMD5 cocok katalog\b/gi, "MD5 cocok dengan data acuan");
+  /* Persona v1 gagal mulai; catatan lama yang menyebutnya dirilis
+     tidak boleh dibaca sebagai rilis publik yang berhasil. */
+  s = s.replace(/Patch Persona 3 Portable v1 dirilis(?: \d{1,2} [A-Za-z]+ \d{4})?/gi, "Patch Persona 3 Portable v1");
   /* Nilai 8 heksadesimal adalah CRC32, bukan MD5 (32 heksadesimal). */
   s = s.replace(/\bMD5\s+([0-9a-f]{8})(?![0-9a-f])/gi, "CRC32 hasil patch $1");
   s = s.replace(/\s*•\s*SHA-256\s+[0-9a-f]+…/gi, "");
@@ -481,7 +494,7 @@ function shortEvidence(summary) {
   s = s.replace(/\s*\((?:v\d+ )?CRC32 [0-9a-f]+\)/gi, "");
   s = s.replace(/\s*\(uji main v\d+ CRC32 [0-9a-f]+\)/gi, "");
   s = s.replace(/\s*pada uji main v\d+/i, "");
-  if (s.length > 150) s = s.slice(0, 147) + "…";
+  /* Catatan uji ditampilkan utuh; CSS membungkus teks panjang di kotaknya. */
   return s;
 }
 function countOf(summary) {
@@ -494,10 +507,14 @@ function groupEvents(events) {
   var byKey = {};
   var histFinalDays = {};
   var releaseCheckKeys = {};
+  var passedReleaseChecks = {};
   events.forEach(function (e) {
     if (e.kind === "finalization" && countOf(e.summary) > 0) histFinalDays[e.project_id + "|" + dayKey(e.occurred_at)] = true;
     var rc = String(e.summary || "").match(/^Verifikasi integritas distribusi versi (\S+?):/);
-    if (e.kind === "release" && rc) releaseCheckKeys[e.project_id + "|" + e.occurred_at + "|" + rc[1]] = true;
+    if (e.kind === "release" && rc) {
+      releaseCheckKeys[e.project_id + "|" + e.occurred_at + "|" + rc[1]] = true;
+      if (!/BERMASALAH/.test(String(e.summary || ""))) passedReleaseChecks[e.project_id + "|" + rc[1]] = true;
+    }
   });
   events.forEach(function (e) {
     var summary = String(e.summary || "");
@@ -506,16 +523,20 @@ function groupEvents(events) {
     /* Sampul adalah perubahan tampilan situs, bukan aktivitas patch. */
     if (/^Cover otomatis/.test(summary)) return;
     if (/^Persetujuan manual:/.test(summary)) return;
+    /* Penanda rollback hanya catatan internal; sumbernya menyatakan
+       penerapan manual dan tidak ada versi yang diubah. */
+    if (/^Rollback ditandai/.test(summary)) return;
     /* Finalisasi tanpa perubahan tidak memberi informasi ke pengunjung. */
     if ((e.kind === "finalization" || /Finalisasi/.test(summary)) && countOf(summary) === 0) return;
     var pt = summary.match(/^Playtest (.+?) Test versi (\S+?): (PASS|FAIL)/);
     if (pt) {
       var k1 = "pt|" + e.project_id + "|" + pt[2] + "|" + day;
       if (!byKey[k1]) {
-        byKey[k1] = { cat: "playtest", kind: "verification", pid: e.project_id, day: day, at: e.occurred_at, version: pt[2], pass: 0, fail: 0, chips: [], details: [], modules: {} };
+        byKey[k1] = { cat: "playtest", kind: "verification", pid: e.project_id, day: day, at: e.occurred_at, version: pt[2], pass: 0, fail: 0, chips: [], details: [], modules: {}, notes: [] };
         groups.push(byKey[k1]);
       }
       var g1 = byKey[k1];
+      g1.notes.push(summary);
       var prev = g1.modules[pt[1]];
       if (!prev || String(e.occurred_at) >= String(prev.at)) {
         g1.modules[pt[1]] = { ok: pt[3] === "PASS", at: e.occurred_at, detail: moduleLabel(pt[1]) + ": " + shortEvidence(summary) };
@@ -559,11 +580,19 @@ function groupEvents(events) {
     var distCheck = summary.match(/^Verifikasi (?:integritas )?distribusi versi (\S+?):/);
     if (distCheck && e.kind === "verification" && releaseCheckKeys[e.project_id + "|" + e.occurred_at + "|" + distCheck[1]]) return;
     if (e.kind === "release" || distCheck) {
+      var checkFailed = /BERMASALAH/.test(summary);
       var checkSub = cleanActivityText(summary.split(". ")[0].replace(/\.+$/, "")) + ".";
+      if (published && !checkFailed) {
+        var checkCounts = summary.match(/\((\d+) masalah dari (\d+) (?:baris )?pemeriksaan\)/);
+        checkSub = "Patch " + version + " dirilis untuk umum setelah pemeriksaan kesiapan rilis lolos" +
+          (checkCounts ? " (" + checkCounts[1] + " masalah dari " + checkCounts[2] + " pemeriksaan)" : "") + ".";
+      } else if (checkFailed && passedReleaseChecks[e.project_id + "|" + version]) {
+        checkSub += " Pemeriksaan berikutnya lolos.";
+      }
       if (!published) checkSub += " Belum dirilis untuk umum.";
       groups.push({
         cat: "release", kind: "release", pid: e.project_id, day: day, at: e.occurred_at,
-        title: (published && !/BERMASALAH/.test(summary))
+        title: (published && !checkFailed)
           ? "Rilis patch " + version + " — " + name
           : "Pemeriksaan kesiapan rilis " + version + " — " + name,
         sub: checkSub
@@ -593,6 +622,29 @@ function groupEvents(events) {
       sub: cleanActivityText(summary.split(". ")[0].replace(/\.+$/, "")) + "."
     });
   });
+  /* Rilis publik yang belum mempunyai peristiwa aktivitas diturunkan
+     dari data releases yang sama dengan kartu unduhan. Tanggal hanya
+     dipakai bila releases menyediakannya; entri sumber yang muncul
+     kemudian tidak digandakan. */
+  Object.keys(state.releases || {}).forEach(function (pidKey) {
+    var rel = state.releases[pidKey];
+    if (!rel || !rel.version_label || !rel.released_at) return;
+    var pid = rel.project_id != null ? rel.project_id : Number(pidKey);
+    var already = groups.some(function (g) {
+      return g.pid === pid && g.cat === "release" &&
+        g.title === "Rilis patch " + rel.version_label + " — " + projectName(pid);
+    });
+    if (already) return;
+    groups.push({
+      cat: "release", kind: "release", pid: pid,
+      day: dayKey(rel.released_at), at: rel.released_at,
+      /* publishedAt lama hanya menyimpan tanggal (tengah malam UTC);
+         jangan tampilkan jam yang tidak terbukti. */
+      timeLabel: /T00:00:00(?:\.000)?Z$/.test(String(rel.released_at)) ? "" : null,
+      title: "Rilis patch " + rel.version_label + " — " + projectName(pid),
+      sub: "Patch " + rel.version_label + " dirilis untuk umum."
+    });
+  });
   groups.forEach(function (g) {
     if (g.cat === "playtest") {
       Object.keys(g.modules || {}).forEach(function (m) {
@@ -602,10 +654,18 @@ function groupEvents(events) {
         g.details.push(r.detail);
       });
       var tested = g.pass + g.fail;
-      g.title = "Uji main " + projectName(g.pid) + " " + g.version;
-      g.sub = (g.pass === 6 && g.fail === 0)
+      var notesText = (g.notes || []).join("\n");
+      var noNewPlaytest = /belum ada uji main baru/i.test(notesText);
+      var battlePending = /(?:battle test|uji pertarungan) belum dilakukan/i.test(notesText);
+      g.title = (noNewPlaytest ? "Hasil uji " : "Uji main ") + projectName(g.pid) + " " + g.version;
+      g.sub = (g.pass === 6 && g.fail === 0 && !battlePending && !noNewPlaytest)
         ? "6/6 modul lolos"
         : g.pass + "/" + tested + " modul yang diuji lolos" + (g.fail ? " · " + g.fail + " gagal" : "");
+      if (noNewPlaytest) {
+        g.sub += "; catatan pemeriksaan berkas menyebut belum ada uji main baru untuk " + g.version +
+          " dan hasil versi sebelumnya dipakai sebagai acuan";
+      }
+      if (battlePending) g.sub += "; uji pertarungan belum dilakukan";
     } else if (g.scopeCount != null) {
       g.title = "Baris bukan target terjemahan — " + projectName(g.pid);
       g.sub = fmt(g.scopeCount) + " baris ditandai bukan target terjemahan.";
@@ -615,6 +675,7 @@ function groupEvents(events) {
       else { g.title = "Peninjauan — " + projectName(g.pid); g.sub = fmt(g.count) + " baris ditinjau"; }
     }
   });
+  groups.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
   return groups;
 }
 var activityFilter = "all";
@@ -687,7 +748,7 @@ function renderEvents() {
     var main = el("div", "tl-main");
     var head = el("div", "tl-head");
     head.appendChild(el("span", "tl-title", g.title));
-    head.appendChild(el("span", "tl-time", timeLabel(g.at)));
+    head.appendChild(el("span", "tl-time", g.timeLabel != null ? g.timeLabel : timeLabel(g.at)));
     main.appendChild(head);
     main.appendChild(el("div", "tl-sub", g.sub));
     if (g.chips && g.chips.length) {
