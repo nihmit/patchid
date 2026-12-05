@@ -17,33 +17,33 @@ var DOWNLOADS_FALLBACK = {
     url: "https://github.com/nihmit/patchid/releases/download/star-ocean-v1/StarOcean_Indonesia_v1.xdelta",
     md5Patch: "ccf5adca0880fc1a4951560f71cbcdef", crc32: "9e8c0db6",
     md5Iso: "b5a7e82a0d01786b905a870a8d512b64",
-    extraNote: "Catatan jujur: teks yang menyatu di gambar (25 gambar kecil) dan subtitle film masih bahasa Inggris pada v1."
+    extraNote: "Catatan: teks yang menyatu di gambar (25 gambar kecil) dan subtitle film masih bahasa Inggris pada v1."
   },
   "persona-3-portable": {
     version: "v3", size: "10,35 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/persona3-v3/Persona3Portable_Indonesia_v3.xdelta",
     md5Patch: "7eb6441facdd771eaca65707bfc732cf", crc32: "eba1cdda",
     md5Iso: "72c194c04fbd2657acb418413c0de873",
-    extraNote: "Catatan jujur: dirilis apa adanya sesudah uji main 6/6 modul lolos; sebagian tanda tanya dialog dipertahankan sesuai batas byte game."
+    extraNote: "Catatan: sebagian tanda tanya dialog dipertahankan sesuai batas byte game."
   },
   "lunar-silver-star-harmony": {
     version: "v3", size: "5,34 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta",
     md5Patch: "7c1d8ecc5daa06b4cd877543022e8c21", crc32: "d612e3fe",
     md5Iso: "8060253a45b50acc5bc088eba69b86d7",
-    extraNote: "Catatan jujur: logo judul dan ikon universal dipertahankan; video tanpa subtitle tidak diubah."
+    extraNote: "Catatan: logo judul dan ikon universal tetap asli; video tanpa subtitle tidak diubah."
   }
 };
 
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
 var TEST_INFO = {
   "crimson-gem-saga": "Uji main v9 belum tercatat: rute taman, warp, dan titik NPC.",
-  "persona-3-portable": "Lolos uji main 6/6 modul (boot, menu, dialog, font, overflow, save/load).",
+  "persona-3-portable": "Uji main v3 lolos 6/6 modul.",
   "mystic-chronicles": "Uji main v4 di PPSSPP belum tercatat.",
   "brandish-the-dark-revenant": "Uji boot v7 di PPSSPP belum tercatat.",
-  "star-ocean-second-evolution": "Lolos uji main 6/6 modul; gerbang distribusi 7/7.",
-  "lunar-silver-star-harmony": "Uji main v3 6/6 modul PASS (4 Desember 2026).",
-  "brave-story-new-traveler": "Uji main v4 6/6 modul PASS (5 Desember 2026)."
+  "star-ocean-second-evolution": "Uji main v1 lolos 6/6 modul · gerbang distribusi 7/7.",
+  "lunar-silver-star-harmony": "Uji main v3 lolos 6/6 modul · 4 Desember 2026.",
+  "brave-story-new-traveler": "Uji main v4 lolos 6/6 modul · 5 Desember 2026."
 };
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
@@ -115,7 +115,7 @@ function latestBuild(p) {
 
 function checksumBlock(d) {
   var det = el("details", "checksum");
-  det.appendChild(el("summary", null, "Detail checksum & kompatibilitas"));
+  det.appendChild(el("summary", null, "Checksum & kompatibilitas"));
   var dl = el("dl");
   var rows = [
     ["Ukuran patch", d.size, false],
@@ -171,7 +171,7 @@ function sparkline(points) {
 function detailBlock(p) {
   var s = statsOf(p);
   var det = el("details", "checksum detail-stats");
-  det.appendChild(el("summary", null, "Statistik langsung & riwayat"));
+  det.appendChild(el("summary", null, "Statistik & riwayat"));
   var dl = el("dl");
   var rows = [
     ["Cakupan terjemahan (coverage)", (s.coverage_pct == null ? "—" : s.coverage_pct + "%") + " · " + fmt(s.translated) + " dari " + fmt(s.total_in_scope) + " baris dalam cakupan"],
@@ -257,13 +257,13 @@ function gameCard(p, withDownload) {
   var vtext = "Patch " + vlabel;
   if (rel && rel.released_at) {
     var rd = witDate(rel.released_at);
-    vtext += " · rilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear();
+    vtext += " · dirilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear();
   }
-  ml.appendChild(el("span", "dot", vtext));
+  ml.appendChild(el("span", null, vtext));
   body.appendChild(ml);
 
   var pr = el("div", "progress-row");
-  pr.appendChild(el("span", null, "Kemajuan terjemahan"));
+  pr.appendChild(el("span", null, "Progres terjemahan"));
   pr.appendChild(el("span", "pct", pct + "%"));
   body.appendChild(pr);
 
@@ -280,25 +280,29 @@ function gameCard(p, withDownload) {
     requestAnimationFrame(function () { fill.style.width = pct + "%"; });
   });
 
-  var counts = fmt(displayTranslated(p)) + " dari " + fmt(displayTotal(p)) + " baris terjemah";
+  var counts = fmt(displayTranslated(p)) + "/" + fmt(displayTotal(p)) + " baris";
   if (s.final_count != null) counts += " · Final " + fmt(s.final_count);
   body.appendChild(el("div", "counts", counts));
-  if (TEST_INFO[p.slug]) body.appendChild(el("div", "note", "Pengujian: " + TEST_INFO[p.slug]));
-  if (p.note) {
+  if (TEST_INFO[p.slug]) body.appendChild(el("div", "note", TEST_INFO[p.slug]));
+  if (p.note && !(withDownload && TEST_INFO[p.slug])) {
     var noteText = withDownload ? p.note.replace(/;\s*unduh di kartu atas\.?$/i, ".") : p.note;
     body.appendChild(el("div", "note", noteText));
   }
 
   var actions = el("div", "card-actions");
   var d = downloadData(p);
+  var detailGroup = el("div", "detail-group");
   if (withDownload && p.status === "ready" && d) {
     var a = el("a", "btn primary", "Unduh patch xdelta");
     a.href = d.url;
     actions.appendChild(a);
-    actions.appendChild(checksumBlock(d));
-    if (d.extraNote) actions.appendChild(el("p", "small", d.extraNote));
+    detailGroup.appendChild(checksumBlock(d));
   }
-  actions.appendChild(detailBlock(p));
+  detailGroup.appendChild(detailBlock(p));
+  actions.appendChild(detailGroup);
+  if (withDownload && p.status === "ready" && d && d.extraNote) {
+    actions.appendChild(el("p", "small card-footnote", d.extraNote));
+  }
   body.appendChild(actions);
   card.appendChild(body);
   return card;
