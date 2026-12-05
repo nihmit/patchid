@@ -168,25 +168,50 @@ function sparkline(points) {
   return svg;
 }
 
+function verificationLabel(status) {
+  var labels = {
+    valid: "Terverifikasi",
+    unverified: "Belum terverifikasi",
+    invalid: "Tidak valid",
+    pending: "Menunggu verifikasi"
+  };
+  return labels[status] || status || "—";
+}
+
+function buildEntry(b, latest) {
+  var entry = el("div", "build-entry" + (latest ? " latest" : ""));
+  var head = el("div", "build-head");
+  head.appendChild(el("strong", null, b.version_label + " · " + fmtBytes(b.xdelta_size)));
+  head.appendChild(el("span", "build-status" + (b.verification_status === "valid" ? " ready" : ""), verificationLabel(b.verification_status)));
+  entry.appendChild(head);
+  entry.appendChild(el("div", "build-date", fmtDate(b.built_at)));
+  if (b.changelog) {
+    var notes = el("details", "nested-details");
+    notes.appendChild(el("summary", null, "Catatan perubahan " + b.version_label));
+    notes.appendChild(el("p", "small build-changelog", b.changelog));
+    entry.appendChild(notes);
+  }
+  return entry;
+}
+
 function detailBlock(p) {
   var s = statsOf(p);
   var det = el("details", "checksum detail-stats");
   det.appendChild(el("summary", null, "Statistik & riwayat"));
   var dl = el("dl");
+  var health = (s.health_score == null || p.slug === "brandish-the-dark-revenant") ? "—" : String(s.health_score);
+  var readiness = (s.readiness_score == null || p.slug === "brandish-the-dark-revenant") ? "—" : String(s.readiness_score);
   var rows = [
-    ["Cakupan terjemahan (coverage)", (s.coverage_pct == null ? "—" : s.coverage_pct + "%") + " · " + fmt(s.translated) + " dari " + fmt(s.total_in_scope) + " baris dalam cakupan"],
-    ["Final (finalisasi)", (s.final_pct == null ? "—" : s.final_pct + "%") + " · " + fmt(s.final_count) + " baris"],
-    ["Draft", fmt(s.draft_count) + " baris"],
-    ["Review", fmt(s.review_count) + " baris"],
-    ["Belum diterjemahkan", fmt(s.untranslated) + " baris"],
-    ["Ditahan di luar cakupan", fmt(s.held_count) + " baris"],
-    ["Total mentah", fmt(s.total_raw) + " baris"],
-    ["Skor kesehatan", (s.health_score == null || p.slug === "brandish-the-dark-revenant") ? "—" : String(s.health_score)],
-    ["Skor kesiapan", (s.readiness_score == null || p.slug === "brandish-the-dark-revenant") ? "—" : String(s.readiness_score)],
-    ["Gerbang distribusi", s.distribution_ready ? "Lolos (siap distribusi)" : "Belum lolos"]
+    ["Cakupan terjemahan", (s.coverage_pct == null ? "—" : s.coverage_pct + "%") + " · " + fmt(s.translated) + "/" + fmt(s.total_in_scope)],
+    ["Baris Final", (s.final_pct == null ? "—" : s.final_pct + "%") + " · " + fmt(s.final_count) + " baris"],
+    ["Draf / Peninjauan / Belum diterjemahkan", fmt(s.draft_count) + " / " + fmt(s.review_count) + " / " + fmt(s.untranslated)],
+    ["Di luar cakupan", fmt(s.held_count) + " baris"],
+    ["Total seluruh baris", fmt(s.total_raw) + " baris"],
+    ["Kesehatan / Kesiapan rilis", health + " / " + readiness],
+    ["Pemeriksaan distribusi", s.distribution_ready ? "Lolos" : "Belum lolos"]
   ];
   if (p.slug === "mystic-chronicles") {
-    rows.unshift(["Cakupan teks patch v4", "100% · 18.230 dari 18.230 baris (angka aplikasi di bawah mencerminkan sinkronisasi data yang dijeda)"]);
+    rows.unshift(["Cakupan teks patch v4", "100% · 18.230/18.230"]);
   }
   rows.forEach(function (r) {
     dl.appendChild(el("dt", null, r[0]));
@@ -195,27 +220,30 @@ function detailBlock(p) {
     dl.appendChild(dd);
   });
   det.appendChild(dl);
+  if (p.slug === "mystic-chronicles") {
+    det.appendChild(el("p", "small detail-note", "Angka Patch ID di atas mencerminkan sinkronisasi data yang dijeda."));
+  }
 
   var hist = state.history[p.id] || [];
   if (hist.length) {
-    det.appendChild(el("h4", null, "Riwayat cakupan"));
+    det.appendChild(el("h4", null, "Riwayat progres"));
     det.appendChild(sparkline(hist));
     var last = hist[hist.length - 1];
-    det.appendChild(el("p", "small", "Titik terakhir: " + last.coverage_pct + "% cakupan · " + last.final_pct + "% Final · " + fmtDate(last.recorded_at)));
+    det.appendChild(el("p", "small detail-note", "Data terakhir: " + last.coverage_pct + "% cakupan · " + last.final_pct + "% Final · " + fmtDate(last.recorded_at)));
   }
 
   var builds = state.builds[p.id] || [];
   if (builds.length) {
-    det.appendChild(el("h4", null, "Build patch"));
-    var ul = el("ul", "build-list");
-    builds.forEach(function (b) {
-      var li = el("li");
-      li.appendChild(el("strong", null, b.version_label));
-      li.appendChild(document.createTextNode(" · " + fmtBytes(b.xdelta_size) + " · verifikasi " + (b.verification_status || "—") + " · " + fmtDate(b.built_at)));
-      if (b.changelog) li.appendChild(el("div", "small", b.changelog));
-      ul.appendChild(li);
-    });
-    det.appendChild(ul);
+    det.appendChild(el("h4", null, "Riwayat build"));
+    det.appendChild(buildEntry(builds[0], true));
+    if (builds.length > 1) {
+      var previous = el("details", "nested-details build-previous");
+      previous.appendChild(el("summary", null, "Build sebelumnya (" + (builds.length - 1) + ")"));
+      builds.slice(1).forEach(function (b) {
+        previous.appendChild(buildEntry(b, false));
+      });
+      det.appendChild(previous);
+    }
   }
   return det;
 }
@@ -296,13 +324,19 @@ function gameCard(p, withDownload) {
     var a = el("a", "btn primary", "Unduh patch xdelta");
     a.href = d.url;
     actions.appendChild(a);
+    if (d.extraNote) actions.appendChild(el("p", "small card-footnote", d.extraNote));
     detailGroup.appendChild(checksumBlock(d));
   }
   detailGroup.appendChild(detailBlock(p));
+  Array.prototype.forEach.call(detailGroup.children, function (panel) {
+    panel.addEventListener("toggle", function (event) {
+      if (event.target !== panel || !panel.open) return;
+      Array.prototype.forEach.call(detailGroup.children, function (other) {
+        if (other !== panel) other.open = false;
+      });
+    });
+  });
   actions.appendChild(detailGroup);
-  if (withDownload && p.status === "ready" && d && d.extraNote) {
-    actions.appendChild(el("p", "small card-footnote", d.extraNote));
-  }
   body.appendChild(actions);
   card.appendChild(body);
   return card;
