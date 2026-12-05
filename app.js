@@ -412,12 +412,74 @@ function timeLabel(iso) {
   var mm = ("0" + d.getUTCMinutes()).slice(-2);
   return hh + "." + mm + " WIT";
 }
+function projectName(pid) {
+  var proj = state.projects.filter(function (p) { return p.id === pid; })[0];
+  return proj ? proj.name : "Patch ID";
+}
+function moduleLabel(name) {
+  var labels = {
+    "Boot": "Mulai", "Menu": "Menu", "Dialog": "Dialog", "Font": "Huruf",
+    "Text Overflow": "Teks meluber", "Save/Load": "Simpan/Muat"
+  };
+  return labels[name] || name;
+}
+function cleanActivityText(text) {
+  var s = String(text || "");
+  s = s.replace(/https?:\/\/\S+/gi, "");
+  s = s.replace(/\b(?:xdelta\s+)?Drive id\s+[A-Za-z0-9_-]+/gi, "file patch");
+  s = s.replace(/"[^"]+\.csv"/gi, "berkas terjemahan");
+  s = s.replace(/\b[\w.-]+\.csv\b/gi, "berkas terjemahan");
+  /* Nilai 8 heksadesimal adalah CRC32, bukan MD5 (32 heksadesimal). */
+  s = s.replace(/\bMD5\s+([0-9a-f]{8})(?![0-9a-f])/gi, "CRC32 hasil patch $1");
+  s = s.replace(/\s*•\s*SHA-256\s+[0-9a-f]+…/gi, "");
+  s = s.replace(/Verifikasi integritas distribusi/gi, "Pemeriksaan kesiapan rilis");
+  s = s.replace(/Verifikasi distribusi/gi, "Pemeriksaan kesiapan rilis");
+  s = s.replace(/gerbang distribusi/gi, "pemeriksaan kesiapan rilis");
+  s = s.replace(/distribusi konsisten/gi, "pemeriksaan kesiapan rilis lolos");
+  s = s.replace(/:\s*KONSISTEN\b/gi, ": lolos");
+  s = s.replace(/:\s*BERMASALAH\b/gi, ": ditemukan masalah");
+  s = s.replace(/(\d+) baris pemeriksaan/gi, "$1 pemeriksaan");
+  s = s.replace(/verifikasi statis/gi, "pemeriksaan berkas");
+  s = s.replace(/terverifikasi statis/gi, "lolos pemeriksaan berkas");
+  s = s.replace(/Manifes file build eksternal/gi, "Daftar berkas build");
+  s = s.replace(/\bmanifes\b/gi, "daftar berkas");
+  s = s.replace(/\bin-Studio\b/gi, "di Patch ID");
+  s = s.replace(/Cakupan Scope/gi, "Baris bukan target terjemahan");
+  s = s.replace(/DI LUAR cakupan/gi, "di luar target terjemahan");
+  s = s.replace(/\bscope\b/gi, "target terjemahan");
+  s = s.replace(/'[^']*\bkit\b[^']*'/gi, "konfirmasi penguji");
+  s = s.replace(/"[^"]*\bkit\b[^"]*"/gi, "konfirmasi penguji");
+  s = s.replace(/\b(Laporan|Konfirmasi|Screenshot|Video|Playtest|Uji main|Uji) big\b/gi, "$1 penguji");
+  s = s.replace(/\boleh big\b/gi, "oleh penguji");
+  s = s.replace(/\bbig (menyatakan|melaporkan|menyebutkan)\b/gi, "penguji $1");
+  s = s.replace(/\bbuild [0-9a-f]{8}\b/gi, "build ini");
+  s = s.replace(/black screen/gi, "layar hitam");
+  s = s.replace(/\bglyph\b/gi, "huruf");
+  s = s.replace(/\bglif\b/gi, "huruf");
+  s = s.replace(/name entry/gi, "layar nama");
+  s = s.replace(/label tempur/gi, "label pertarungan");
+  s = s.replace(/\bPASS\b/g, "lolos").replace(/\bFAIL\b/g, "gagal");
+  s = s.replace(/\bfont\b/gi, "huruf").replace(/save\/load/gi, "simpan/muat");
+  s = s.replace(/\s*\(FPS [\d.]+\)/gi, "");
+  s = s.replace(/Invalid Memory Access Write Word(?: [0-9a-f]+)?/gi, "game berhenti");
+  s = s.replace(/Write Word [0-9a-f]+, PC text\+0x[0-9a-f]+/gi, "game berhenti");
+  s = s.replace(/EBOOT re-sign[^.;]*/gi, "patch terpasang");
+  s = s.replace(/\bDraft\b/g, "Draf");
+  s = s.replace(/\bstrings?\b/gi, "baris");
+  s = s.replace(/\s+([,.;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
+  return s;
+}
 function shortEvidence(summary) {
   var s = String(summary || "");
   var i = s.indexOf("— ");
   if (i >= 0) s = s.slice(i + 2);
-  s = s.replace(/^(Laporan|Screenshot) big .*?WIT:\s*/, "");
-  s = s.replace(/\s*\(CRC32 [0-9a-f]+\)/gi, "");
+  s = cleanActivityText(s);
+  s = s.replace(/^(Laporan|Konfirmasi|Screenshot|Video|Playtest|Uji main) penguji .*?WIT(?: \([^)]*CRC32 [0-9a-f]+\))?:\s*/i, "");
+  s = s.replace(/^(Laporan|Konfirmasi|Screenshot|Video|Playtest|Uji main) penguji [^:]*:\s*/i, "");
+  s = s.replace(/^\d{1,2}(?:[.:]\d{2})?(?:–\d{1,2}[.:]\d{2})?\s*WIT(?: di chat utama)?:\s*/i, "");
+  s = s.replace(/^\d{1,2}:\d{2} WIT:\s*/i, "");
+  s = s.replace(/\s*\((?:v\d+ )?CRC32 [0-9a-f]+\)/gi, "");
+  s = s.replace(/\s*\(uji main v\d+ CRC32 [0-9a-f]+\)/gi, "");
   s = s.replace(/\s*pada uji main v\d+/i, "");
   if (s.length > 150) s = s.slice(0, 147) + "…";
   return s;
@@ -431,12 +493,22 @@ function groupEvents(events) {
   var groups = [];
   var byKey = {};
   var histFinalDays = {};
+  var releaseCheckKeys = {};
   events.forEach(function (e) {
     if (e.kind === "finalization" && countOf(e.summary) > 0) histFinalDays[e.project_id + "|" + dayKey(e.occurred_at)] = true;
+    var rc = String(e.summary || "").match(/^Verifikasi integritas distribusi versi (\S+?):/);
+    if (e.kind === "release" && rc) releaseCheckKeys[e.project_id + "|" + e.occurred_at + "|" + rc[1]] = true;
   });
   events.forEach(function (e) {
+    var summary = String(e.summary || "");
     var day = dayKey(e.occurred_at);
-    var pt = String(e.summary || "").match(/^Playtest (.+?) Test versi (\S+?): (PASS|FAIL)/);
+    var name = projectName(e.project_id);
+    /* Sampul adalah perubahan tampilan situs, bukan aktivitas patch. */
+    if (/^Cover otomatis/.test(summary)) return;
+    if (/^Persetujuan manual:/.test(summary)) return;
+    /* Finalisasi tanpa perubahan tidak memberi informasi ke pengunjung. */
+    if ((e.kind === "finalization" || /Finalisasi/.test(summary)) && countOf(summary) === 0) return;
+    var pt = summary.match(/^Playtest (.+?) Test versi (\S+?): (PASS|FAIL)/);
     if (pt) {
       var k1 = "pt|" + e.project_id + "|" + pt[2] + "|" + day;
       if (!byKey[k1]) {
@@ -446,31 +518,79 @@ function groupEvents(events) {
       var g1 = byKey[k1];
       var prev = g1.modules[pt[1]];
       if (!prev || String(e.occurred_at) >= String(prev.at)) {
-        g1.modules[pt[1]] = { ok: pt[3] === "PASS", at: e.occurred_at, detail: pt[1] + ": " + shortEvidence(e.summary) };
+        g1.modules[pt[1]] = { ok: pt[3] === "PASS", at: e.occurred_at, detail: moduleLabel(pt[1]) + ": " + shortEvidence(summary) };
       }
       return;
     }
-    var isCount = ((e.kind === "translation" || e.kind === "finalization") && /baris menjadi (Draft|Final)/.test(String(e.summary || "")) || (e.kind === "review" && /Finalisasi massal/.test(String(e.summary || "")))) && countOf(e.summary) > 0;
-    if (isCount && e.kind === "review" && /Finalisasi/.test(e.summary) && histFinalDays[e.project_id + "|" + day]) return;
+    var isCount = ((e.kind === "translation" || e.kind === "finalization") && /baris menjadi (Draft|Draf|Final)/.test(summary) || (e.kind === "review" && /Finalisasi massal/.test(summary))) && countOf(summary) > 0;
+    if (isCount && e.kind === "review" && /Finalisasi/.test(summary) && histFinalDays[e.project_id + "|" + day]) return;
     if (isCount) {
-      var kind2 = /Finalisasi massal/.test(e.summary) ? "finalization" : e.kind;
+      var kind2 = /Finalisasi massal/.test(summary) ? "finalization" : e.kind;
       var k2 = "cnt|" + kind2 + "|" + e.project_id + "|" + day;
       if (!byKey[k2]) {
         byKey[k2] = { cat: "progress", kind: kind2, pid: e.project_id, day: day, at: e.occurred_at, count: 0 };
         groups.push(byKey[k2]);
       }
-      byKey[k2].count += countOf(e.summary);
+      byKey[k2].count += countOf(summary);
       return;
     }
-    var ver = String(e.summary || "").match(/versi (\S+?)[.:]/);
-    var isImport = /^Impor CSV/.test(String(e.summary || ""));
-    var isScope = /^Cakupan Scope/.test(String(e.summary || ""));
-    var isCover = /^Cover otomatis/.test(String(e.summary || ""));
+    var ver = summary.match(/versi (\S+?)[.:]/);
+    var version = ver ? ver[1] : "";
+    var proj = state.projects.filter(function (x) { return x.id === e.project_id; })[0];
+    var published = !!state.releases[e.project_id] || !!(proj && DOWNLOADS_FALLBACK[proj.slug]);
+    if (/^Impor CSV/.test(summary)) {
+      var importCount = summary.match(/:\s*([\d.]+)\s*baris/);
+      groups.push({
+        cat: "progress", kind: "translation", pid: e.project_id, day: day, at: e.occurred_at,
+        title: "Impor terjemahan — " + name,
+        sub: (importCount ? fmt(parseInt(importCount[1].replace(/\./g, ""), 10)) + " baris terjemahan dimasukkan." : "Baris terjemahan dimasukkan.")
+      });
+      return;
+    }
+    if (/^Cakupan Scope/.test(summary)) {
+      var kScope = "scope|" + e.project_id + "|" + day;
+      if (!byKey[kScope]) {
+        byKey[kScope] = { cat: "progress", kind: "review", pid: e.project_id, day: day, at: e.occurred_at, scopeCount: 0 };
+        groups.push(byKey[kScope]);
+      }
+      byKey[kScope].scopeCount += countOf(summary);
+      return;
+    }
+    var distCheck = summary.match(/^Verifikasi (?:integritas )?distribusi versi (\S+?):/);
+    if (distCheck && e.kind === "verification" && releaseCheckKeys[e.project_id + "|" + e.occurred_at + "|" + distCheck[1]]) return;
+    if (e.kind === "release" || distCheck) {
+      var checkSub = cleanActivityText(summary.split(". ")[0].replace(/\.+$/, "")) + ".";
+      if (!published) checkSub += " Belum dirilis untuk umum.";
+      groups.push({
+        cat: "release", kind: "release", pid: e.project_id, day: day, at: e.occurred_at,
+        title: (published && !/BERMASALAH/.test(summary))
+          ? "Rilis patch " + version + " — " + name
+          : "Pemeriksaan kesiapan rilis " + version + " — " + name,
+        sub: checkSub
+      });
+      return;
+    }
+    if (/^Manifes file build/.test(summary)) {
+      var fileCount = summary.match(/:\s*(\d+)\s*file/);
+      groups.push({
+        cat: "build", kind: "build", pid: e.project_id, day: day, at: e.occurred_at,
+        title: "Daftar berkas build " + version + " — " + name,
+        sub: (fileCount ? fileCount[1] + " berkas hasil build dicatat." : "Berkas hasil build dicatat.")
+      });
+      return;
+    }
+    var fallbackTitle = /^Rollback/.test(summary)
+      ? "Catatan versi " + version + " — " + name
+      : version
+      ? "Build " + version + " tercatat — " + name
+      : (e.kind === "translation" ? "Pembaruan terjemahan — " + name
+        : (e.kind === "review" ? "Peninjauan — " + name
+          : (e.kind === "verification" ? "Verifikasi — " + name : "Pembaruan build — " + name)));
     groups.push({
-      cat: e.kind === "release" ? "release" : "build",
+      cat: (/^Rollback/.test(summary) || (e.kind !== "translation" && e.kind !== "review")) ? "build" : "progress",
       kind: e.kind, pid: e.project_id, day: day, at: e.occurred_at,
-      title: e.kind === "release" ? "Rilis & distribusi" : (isImport ? "Impor terjemahan" : (isScope ? "Cakupan scope" : (isCover ? "Cover proyek" : (ver ? "Build " + ver[1] + " tercatat" : "Pembaruan build")))),
-      sub: String(e.summary || "").split(". ")[0].replace(/\.+$/, "") + "."
+      title: fallbackTitle,
+      sub: cleanActivityText(summary.split(". ")[0].replace(/\.+$/, "")) + "."
     });
   });
   groups.forEach(function (g) {
@@ -478,15 +598,21 @@ function groupEvents(events) {
       Object.keys(g.modules || {}).forEach(function (m) {
         var r = g.modules[m];
         if (r.ok) g.pass++; else g.fail++;
-        g.chips.push({ label: m, ok: r.ok });
+        g.chips.push({ label: moduleLabel(m), ok: r.ok });
         g.details.push(r.detail);
       });
-      g.title = "Uji main " + g.version;
-      g.sub = g.pass + " PASS" + (g.fail ? " · " + g.fail + " FAIL" : " · semua modul lolos");
-    } else if (g.cat === "progress") {
-      if (g.kind === "translation") { g.title = "Terjemahan berjalan"; g.sub = fmt(g.count) + " baris Draft baru"; }
-      else if (g.kind === "finalization") { g.title = "Finalisasi"; g.sub = fmt(g.count) + " baris menjadi Final"; }
-      else { g.title = "Peninjauan"; g.sub = fmt(g.count) + " baris ditinjau"; }
+      var tested = g.pass + g.fail;
+      g.title = "Uji main " + projectName(g.pid) + " " + g.version;
+      g.sub = (g.pass === 6 && g.fail === 0)
+        ? "6/6 modul lolos"
+        : g.pass + "/" + tested + " modul yang diuji lolos" + (g.fail ? " · " + g.fail + " gagal" : "");
+    } else if (g.scopeCount != null) {
+      g.title = "Baris bukan target terjemahan — " + projectName(g.pid);
+      g.sub = fmt(g.scopeCount) + " baris ditandai bukan target terjemahan.";
+    } else if (g.cat === "progress" && g.count != null) {
+      if (g.kind === "translation") { g.title = "Terjemahan berjalan — " + projectName(g.pid); g.sub = fmt(g.count) + " baris menjadi Draf"; }
+      else if (g.kind === "finalization") { g.title = "Finalisasi — " + projectName(g.pid); g.sub = fmt(g.count) + " baris menjadi Final"; }
+      else { g.title = "Peninjauan — " + projectName(g.pid); g.sub = fmt(g.count) + " baris ditinjau"; }
     }
   });
   return groups;
@@ -563,7 +689,7 @@ function renderEvents() {
     head.appendChild(el("span", "tl-title", g.title));
     head.appendChild(el("span", "tl-time", timeLabel(g.at)));
     main.appendChild(head);
-    main.appendChild(el("div", "tl-sub", g.sub + (proj ? " · " + proj.name : "")));
+    main.appendChild(el("div", "tl-sub", g.sub));
     if (g.chips && g.chips.length) {
       var chips = el("div", "tl-chips");
       g.chips.forEach(function (c) {
