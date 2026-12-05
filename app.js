@@ -52,7 +52,7 @@ var TEST_INFO = {
   "mystic-chronicles": "Uji main v4 di PPSSPP belum tercatat.",
   "brandish-the-dark-revenant": "Uji boot v7 di PPSSPP belum tercatat.",
   "star-ocean-second-evolution": "Uji main v1 lolos 6/6 modul · gerbang distribusi 7/7.",
-  "lunar-silver-star-harmony": "Uji main v3 lolos 6/6 modul · 4 Desember 2026.",
+  "lunar-silver-star-harmony": "Uji main v3 lolos 6/6 modul.",
   "brave-story-new-traveler": "Uji main v4 lolos 6/6 modul · 5 Desember 2026."
 };
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
