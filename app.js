@@ -176,12 +176,14 @@ function detailBlock(p) {
   det.appendChild(el("summary", null, "Statistik & riwayat"));
   var dl = el("dl");
   var rows = [
-    ["Baris diterjemahkan", (s.coverage_pct == null ? "—" : s.coverage_pct + "%") + " · " + fmt(s.translated) + "/" + fmt(s.total_in_scope)],
-    ["Baris Final", (s.final_pct == null ? "—" : s.final_pct + "%") + " · " + fmt(s.final_count) + " baris"],
-    ["Draf / Peninjauan / Belum", fmt(s.draft_count) + " / " + fmt(s.review_count) + " / " + fmt(s.untranslated)]
+    ["Diterjemahkan", fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris"],
+    ["Final", fmt(s.final_count) + " baris"],
+    ["Draf", fmt(s.draft_count) + " baris"],
+    ["Peninjauan", fmt(s.review_count) + " baris"],
+    ["Belum diterjemahkan", fmt(s.untranslated) + " baris"]
   ];
   if (p.slug === "mystic-chronicles") {
-    rows.unshift(["Teks patch v4 diterjemahkan", "100% · 18.230/18.230"]);
+    rows.unshift(["Patch v4 diterjemahkan", "18.230/18.230 baris"]);
   }
   rows.forEach(function (r) {
     dl.appendChild(el("dt", null, r[0]));
