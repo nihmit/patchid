@@ -77,17 +77,14 @@ function badge(status, label) {
 function statsOf(p) { return state.stats[p.id] || {}; }
 function displayPct(p) {
   var s = statsOf(p);
-  if (p.slug === "mystic-chronicles") return 100; /* teks patch v4 lengkap; angka aplikasi ditampilkan di detail */
   return s.coverage_pct == null ? 0 : s.coverage_pct;
 }
 function displayTranslated(p) {
   var s = statsOf(p);
-  if (p.slug === "mystic-chronicles") return 18230;
   return s.translated;
 }
 function displayTotal(p) {
   var s = statsOf(p);
-  if (p.slug === "mystic-chronicles") return 18230; /* total teks v4; total mentah aplikasi 18.231 termasuk 1 baris hantu */
   return s.total_in_scope;
 }
 function platformLabel(p) {
@@ -191,20 +188,13 @@ function detailBlock(p) {
   var det = el("details", "checksum detail-stats");
   det.appendChild(el("summary", null, "Statistik & riwayat"));
   var dl = el("dl");
-  var mysticSync = p.slug === "mystic-chronicles" && s.translated != null &&
-    s.total_in_scope != null && s.translated < s.total_in_scope;
   var rows = [
-    [mysticSync ? "Tersinkron ke Patch ID" : "Diterjemahkan",
-      fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris" +
-        (mysticSync && s.coverage_pct != null ? " (" + s.coverage_pct + "%)" : "")],
-    [mysticSync ? "Final tercatat di Patch ID" : "Final", fmt(s.final_count) + " baris"],
+    ["Diterjemahkan", fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris"],
+    ["Final", fmt(s.final_count) + " baris"],
     ["Draf", fmt(s.draft_count) + " baris"],
     ["Peninjauan", fmt(s.review_count) + " baris"],
     ["Belum", fmt(s.untranslated) + " baris"]
   ];
-  if (p.slug === "mystic-chronicles") {
-    rows.unshift(["Patch v4 diterjemahkan", "18.230/18.230 baris"]);
-  }
   rows.forEach(function (r) {
     dl.appendChild(el("dt", null, r[0]));
     var dd = el("dd");
@@ -212,13 +202,6 @@ function detailBlock(p) {
     dl.appendChild(dd);
   });
   det.appendChild(dl);
-  if (p.slug === "mystic-chronicles") {
-    det.appendChild(el("p", "small detail-note", mysticSync
-      ? "Teks patch v4 lengkap di luar sinkronisasi ini. Angka Patch ID di atas adalah data tersinkron yang dijeda: " +
-        fmt(s.translated) + " dari " + fmt(s.total_in_scope) + " baris (" + s.coverage_pct +
-        "%); Final tercatat " + fmt(s.final_count) + " baris adalah bagian dari data tersinkron itu."
-      : "Angka Patch ID di atas mencerminkan sinkronisasi data yang dijeda."));
-  }
 
   var d = downloadData(p);
   if (d && d.extraNote) det.appendChild(el("p", "small detail-note", d.extraNote));
@@ -274,7 +257,7 @@ function gameCard(p, withDownload) {
   body.appendChild(ml);
 
   var pr = el("div", "progress-row");
-  pr.appendChild(el("span", null, p.slug === "mystic-chronicles" ? "Teks patch v4 diterjemahkan" : "Progres terjemahan"));
+  pr.appendChild(el("span", null, "Progres terjemahan"));
   pr.appendChild(el("span", "pct", pct + "%"));
   body.appendChild(pr);
 
@@ -292,29 +275,14 @@ function gameCard(p, withDownload) {
   });
 
   var counts = fmt(displayTranslated(p)) + "/" + fmt(displayTotal(p)) + " baris";
-  if (p.slug === "mystic-chronicles") counts += " teks patch v4";
   if (s.final_count != null) {
-    counts += p.slug === "mystic-chronicles"
-      ? " · Final tercatat di Patch ID " + fmt(s.final_count)
-      : " · Final " + fmt(s.final_count);
+    counts += " · Final " + fmt(s.final_count);
   }
   body.appendChild(el("div", "counts", counts));
   var ti = testInfo(p);
   if (ti) body.appendChild(el("div", "note", ti));
   if (p.note && !(withDownload && ti)) {
     var noteText = withDownload ? p.note.replace(/;\s*unduh di kartu atas\.?$/i, ".") : p.note;
-    if (p.slug === "mystic-chronicles") {
-      if (s.translated != null && s.total_in_scope != null && s.translated < s.total_in_scope) {
-        noteText = "Sinkronisasi ke Patch ID dijeda pada " + fmt(s.translated) + "/" +
-          fmt(s.total_in_scope) + " baris (" + s.coverage_pct +
-          "%); angka Final di atas berasal dari data tersinkron itu.";
-      } else {
-        noteText = noteText.replace(
-          "sinkronisasi data Patch ID 59% (dijeda)",
-          "sinkronisasi ke Patch ID dijeda pada 10.739/18.231 baris (59%)"
-        );
-      }
-    }
     body.appendChild(el("div", "note", noteText));
   }
 
