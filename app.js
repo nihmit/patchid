@@ -45,6 +45,28 @@ var GAME_LINKS = {
   "lunar-silver-star-harmony": "https://gamefaqs.gamespot.com/psp/960180-lunar-silver-star-harmony",
   "brave-story-new-traveler": "https://gamefaqs.gamespot.com/psp/932265-brave-story-new-traveler"
 };
+/* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
+var COVER_SLIDESHOWS = {
+  "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"]
+};
+/* Satu pengatur global: majukan semua slideshow yang sedang tampil. */
+setInterval(function () {
+  if (document.hidden) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".cover-slideshow").forEach(function (cw) {
+    if (Number(cw.getAttribute("data-paused-until") || 0) > Date.now()) return;
+    var slides = cw.querySelectorAll(".cover-slide");
+    if (slides.length < 2) return;
+    var cur = Number(cw.getAttribute("data-slide") || 0);
+    var next = (cur + 1) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle("on", i === next); });
+    var dots = cw.querySelectorAll(".cover-dots i");
+    dots.forEach(function (d, i) { d.classList.toggle("on", i === next); });
+    var bgEl = cw.querySelector(".cover-bg");
+    if (bgEl) bgEl.src = slides[next].src;
+    cw.setAttribute("data-slide", String(next));
+  });
+}, 4200);
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
@@ -220,21 +242,48 @@ function gameCard(p, withDownload) {
   var card = el("article", "game-card");
 
   var cw = el("div", "cover-wrap");
-  var img = el("img", "cover-main");
-  img.src = p.cover_url || ("assets/" + p.slug + ".jpg");
-  img.alt = "Sampul " + p.name;
-  img.loading = "lazy";
-  var bg = el("img", "cover-bg");
-  bg.src = img.src;
-  bg.alt = "";
-  bg.setAttribute("aria-hidden", "true");
-  bg.loading = "lazy";
-  img.addEventListener("error", function () {
-    cw.textContent = "";
-    cw.appendChild(el("div", "cover-fallback", p.name));
-  });
-  cw.appendChild(bg);
-  cw.appendChild(img);
+  var shots = COVER_SLIDESHOWS[p.slug];
+  if (shots && shots.length > 1) {
+    cw.classList.add("cover-slideshow");
+    cw.setAttribute("data-slide", "0");
+    var sbg = el("img", "cover-bg");
+    sbg.src = shots[0];
+    sbg.alt = "";
+    sbg.setAttribute("aria-hidden", "true");
+    sbg.loading = "lazy";
+    cw.appendChild(sbg);
+    shots.forEach(function (src, i) {
+      var s = el("img", "cover-slide" + (i === 0 ? " on" : ""));
+      s.src = src;
+      s.alt = "Tangkapan layar " + p.name;
+      s.loading = i === 0 ? "eager" : "lazy";
+      s.addEventListener("error", function () { s.remove(); });
+      cw.appendChild(s);
+    });
+    var dots = el("div", "cover-dots");
+    dots.setAttribute("aria-hidden", "true");
+    shots.forEach(function (_, i) { dots.appendChild(el("i", i === 0 ? "on" : null)); });
+    cw.appendChild(dots);
+    cw.addEventListener("pointerdown", function () {
+      cw.setAttribute("data-paused-until", String(Date.now() + 6000));
+    });
+  } else {
+    var img = el("img", "cover-main");
+    img.src = p.cover_url || ("assets/" + p.slug + ".jpg");
+    img.alt = "Sampul " + p.name;
+    img.loading = "lazy";
+    var bg = el("img", "cover-bg");
+    bg.src = img.src;
+    bg.alt = "";
+    bg.setAttribute("aria-hidden", "true");
+    bg.loading = "lazy";
+    img.addEventListener("error", function () {
+      cw.textContent = "";
+      cw.appendChild(el("div", "cover-fallback", p.name));
+    });
+    cw.appendChild(bg);
+    cw.appendChild(img);
+  }
   card.appendChild(cw);
 
   var body = el("div", "card-body");
