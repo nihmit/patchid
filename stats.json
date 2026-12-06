@@ -21,14 +21,14 @@
       "translated": 116365
     },
     {
-      "final": 18579,
+      "final": 18658,
       "name": "Mystic Chronicles",
-      "note": "Patch v7 terverifikasi statis; uji main belum tercatat.",
+      "note": "Patch v11 terverifikasi statis; uji main belum tercatat.",
       "pct": 100,
       "status": "testing",
       "statusLabel": "Menunggu uji main",
-      "total": 18579,
-      "translated": 18579
+      "total": 18658,
+      "translated": 18658
     },
     {
       "final": 2429,
@@ -63,7 +63,7 @@
     {
       "final": 13556,
       "name": "Brave Story - New Traveler",
-      "note": "Patch v5 terverifikasi statis; uji main belum tercatat.",
+      "note": "Patch v5 selesai dibangun dan terverifikasi statis; menunggu uji main.",
       "pct": 100,
       "status": "testing",
       "statusLabel": "Menunggu uji main",
@@ -72,5 +72,5 @@
     }
   ],
   "source": "Patch ID",
-  "updatedAt": "2026-12-06 19:25 WIT"
+  "updatedAt": "2026-12-07 07:03 WIT"
 }
