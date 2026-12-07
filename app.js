@@ -463,7 +463,7 @@ function glitchText(text) {
   return wrap;
 }
 
-var bugState = { slug: "", title: "", version: "", cat: "teks-inggris", sending: false };
+var bugState = { slug: "", title: "", version: "", cat: "teks-inggris", sending: false, openedAt: 0 };
 
 function openBugModal(p) {
   var modal = document.getElementById("bugModal");
@@ -505,6 +505,7 @@ function openBugModal(p) {
   }
   modal.hidden = false;
   modal.classList.add("open");
+  bugState.openedAt = Date.now();
   document.getElementById("bugMessage").focus();
 }
 
@@ -544,7 +545,14 @@ function sendBugReport() {
   var message = document.getElementById("bugMessage").value.trim();
   function fail(msg) { status.textContent = msg; status.className = "bug-status err"; bugState.sending = false; }
   if (!bugState.slug) { fail("Pilih game dulu ya."); return; }
-  if (message.length < 3) { fail("Ceritakan masalahnya dulu ya (minimal beberapa kata)."); return; }
+  if (message.length < 10) { fail("Ceritakan masalahnya sedikit lebih rinci ya (minimal 10 huruf)."); return; }
+  var honeypot = document.getElementById("bugWebsite");
+  if ((honeypot && honeypot.value) || (bugState.openedAt && Date.now() - bugState.openedAt < 2000)) {
+    status.textContent = "Terima kasih! Laporanmu sudah terkirim dan akan diperiksa.";
+    status.className = "bug-status ok";
+    setTimeout(closeBugModal, 1800);
+    return;
+  }
   bugState.sending = true;
   status.textContent = "Mengirim…"; status.className = "bug-status";
   var fileInput = document.getElementById("bugFile");
@@ -569,7 +577,13 @@ function sendBugReport() {
       fileInput.value = "";
       bugState.sending = false;
       setTimeout(closeBugModal, 1800);
-    }).catch(function () { fail("Gagal mengirim. Periksa koneksimu lalu coba lagi ya."); });
+    }).catch(function (err) {
+      if (err && /^http (400|401|403|409|429)/.test(err.message)) {
+        fail("Laporanmu belum bisa dikirim. Periksa isi laporanmu (tanpa tautan ya), lalu coba lagi nanti.");
+      } else {
+        fail("Gagal mengirim. Periksa koneksimu lalu coba lagi ya.");
+      }
+    });
   }
   if (file) {
     if (file.size > 5 * 1024 * 1024) { fail("Tangkapan layarnya terlalu besar (maksimal 5 MB)."); return; }
