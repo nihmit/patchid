@@ -394,3 +394,41 @@ body { overflow-x: clip; }
 .faq-item[open] summary::after { content: "⌃"; }
 .faq-item p { margin: 0; padding: 0 14px 13px; font-size: .86rem; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
 .faq-item p strong { color: var(--text); }
+
+/* Tombol Lapor Bug + animasi glitch berkala (disetujui 2026-12-07) */
+.btn.bug { border: 1.5px solid #F59E0B; background: #1A1408; color: #FBBF24; font-weight: 700; }
+.btn.bug:hover { border-color: #FBBF24; box-shadow: 0 8px 22px rgba(245,158,11,.35); }
+.glitch { position: relative; display: inline-block; }
+.glitch .g-main { animation: g-jitter 3.2s steps(1) infinite; }
+.glitch .g-layer { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.glitch .g-red { color: #FF3B30; animation: g-shift 3.2s steps(1) infinite; }
+.glitch .g-cyan { color: #00E5FF; animation: g-shift2 3.2s steps(1) infinite; }
+@keyframes g-shift { 0%,86% { transform: translate(0,0); opacity: 0; } 87% { transform: translate(2px,-1px); opacity: .85; } 90% { transform: translate(-3px,1px); opacity: .85; } 93% { transform: translate(1px,0); opacity: .6; } 96%,100% { transform: translate(0,0); opacity: 0; } }
+@keyframes g-shift2 { 0%,86% { transform: translate(0,0); opacity: 0; } 88% { transform: translate(-2px,1px); opacity: .85; } 91% { transform: translate(3px,-1px); opacity: .85; } 94% { transform: translate(-1px,0); opacity: .6; } 97%,100% { transform: translate(0,0); opacity: 0; } }
+@keyframes g-jitter { 0%,86% { transform: translate(0,0); } 87% { transform: translate(1.5px,0); } 89% { transform: translate(-1.5px,0); } 91% { transform: translate(1px,.5px); } 93%,100% { transform: translate(0,0); } }
+@media (prefers-reduced-motion: reduce) {
+  .glitch .g-main, .glitch .g-red, .glitch .g-cyan { animation: none; }
+  .glitch .g-layer { display: none; }
+}
+
+/* Panel Lapor Bug */
+.bug-modal { position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-end; justify-content: center; background: rgba(4,6,12,.72); }
+.bug-modal.open { display: flex; }
+.bug-sheet { width: min(520px, 100%); max-height: 92vh; overflow-y: auto; background: var(--card); border: 1.5px solid var(--primary); border-radius: 18px 18px 0 0; padding: 16px; }
+@media (min-width: 640px) { .bug-modal { align-items: center; } .bug-sheet { border-radius: 18px; margin: 16px; } }
+.bug-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.bug-head h3 { margin: 0; font-size: 1.05rem; }
+.bug-close { background: none; border: none; color: var(--muted); font-size: 1.25rem; cursor: pointer; padding: 4px 8px; }
+.bug-game { color: var(--muted); font-size: .88rem; margin: 4px 0 12px; overflow-wrap: anywhere; }
+.bug-game strong { color: var(--text); }
+.bug-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.bug-cat { font-size: .82rem; padding: 6px 11px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; }
+.bug-cat.sel { background: var(--primary); border-color: var(--primary); color: #fff; }
+.bug-sheet textarea { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: .9rem; resize: vertical; margin-bottom: 10px; }
+.bug-file { display: block; border: 1.5px dashed var(--border); border-radius: 10px; padding: 10px; text-align: center; font-size: .85rem; color: var(--muted); cursor: pointer; margin-bottom: 12px; overflow-wrap: anywhere; }
+.bug-file input { display: none; }
+.bug-send { width: 100%; justify-content: center; }
+.bug-status { font-size: .86rem; margin-top: 10px; min-height: 1.2em; overflow-wrap: anywhere; }
+.bug-status.ok { color: var(--success, #22C55E); }
+.bug-status.err { color: #F87171; }
+.faq-bug-link { background: none; border: none; padding: 0; color: var(--primary); font: inherit; text-decoration: underline; cursor: pointer; }
