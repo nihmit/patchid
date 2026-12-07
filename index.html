@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://nihmit.github.io/patchid/assets/og-image.png">
 <meta property="og:url" content="https://nihmit.github.io/patchid/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
 
@@ -120,7 +120,7 @@
         </details>
         <details class="faq-item">
           <summary>Patch-nya gagal dipasang, kenapa?</summary>
-          <p>Penyebab tersering: ISO-nya bukan versi USA yang cocok, atau patch dipasang ke ISO yang sudah terpatch. Pasang selalu ke <strong>ISO asli yang bersih</strong>, lalu cocokkan CRC32 hasil patch dengan yang tertulis di kartu game.</p>
+          <p>Penyebab tersering: ISO-nya bukan versi USA yang cocok, atau patch dipasang ke ISO yang sudah terpatch. Pasang selalu ke <strong>ISO asli yang bersih</strong>, lalu cocokkan CRC32 hasil patch dengan yang tertulis di kartu game. Masih gagal? <button type="button" class="faq-bug-link" id="faqBugLink">Laporkan masalahmu di sini</button>.</p>
         </details>
       </div>
     </section>
@@ -149,7 +149,29 @@
   </div>
 </footer>
 
+<div class="bug-modal" id="bugModal" role="dialog" aria-modal="true" aria-labelledby="bugTitle" hidden>
+  <div class="bug-sheet">
+    <div class="bug-head">
+      <h3 id="bugTitle">Lapor Bug</h3>
+      <button type="button" class="bug-close" id="bugClose" aria-label="Tutup">✕</button>
+    </div>
+    <p class="bug-game" id="bugGameLine"></p>
+    <div class="bug-cats" id="bugCats">
+      <button type="button" class="bug-cat sel" data-cat="teks-inggris">Teks Inggris tersisa</button>
+      <button type="button" class="bug-cat" data-cat="teks-luber">Teks luber</button>
+      <button type="button" class="bug-cat" data-cat="crash">Crash / macet</button>
+      <button type="button" class="bug-cat" data-cat="lainnya">Lainnya</button>
+    </div>
+    <textarea id="bugMessage" rows="4" maxlength="2000" placeholder="Di adegan atau menu mana? Ceritakan masalahnya…"></textarea>
+    <label class="bug-file" id="bugFileLabel">Lampirkan tangkapan layar (opsional)
+      <input type="file" id="bugFile" accept="image/png,image/jpeg,image/webp">
+    </label>
+    <button type="button" class="btn primary bug-send" id="bugSend">Kirim laporan</button>
+    <p class="bug-status" id="bugStatus" role="status"></p>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=51"></script>
+<script src="app.js?v=52"></script>
 </body>
 </html>
