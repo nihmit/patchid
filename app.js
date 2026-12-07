@@ -473,7 +473,7 @@ function openBugModal(p) {
   if (p) {
     var d = downloadData(p);
     bugState.slug = p.slug; bugState.title = p.name;
-    bugState.version = d && d.versionLabel ? d.versionLabel : "";
+    bugState.version = d && d.version ? d.version : "";
     line.textContent = "";
     line.appendChild(document.createTextNode("Game: "));
     var strong = el("strong", null, p.name + (bugState.version ? " · " + bugState.version : ""));
@@ -498,7 +498,7 @@ function openBugModal(p) {
       if (!chosen) return;
       var dd = downloadData(chosen);
       bugState.slug = chosen.slug; bugState.title = chosen.name;
-      bugState.version = dd && dd.versionLabel ? dd.versionLabel : "";
+      bugState.version = dd && dd.version ? dd.version : "";
     }
     sel.addEventListener("change", syncSel);
     syncSel();
