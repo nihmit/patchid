@@ -267,9 +267,7 @@ details.checksum[open] summary::after { transform: rotate(90deg); }
 .site-footer { border-top: 1px solid var(--border); margin-top: 2.6rem; padding: 1.6rem 0 2.2rem; background: rgba(11,15,25,.6); }
 .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .footer-inner p { color: var(--muted); font-size: .88rem; margin: .3rem 0; }
-.footer-links { display: flex; gap: 1.1rem; }
-.footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem; }
-.footer-links a:hover { color: var(--text); }
+
 
 /* Responsive */
 @media (max-width: 760px) {
