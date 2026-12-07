@@ -42,7 +42,9 @@ var DOWNLOADS_FALLBACK = {
 var GITHUB_RELEASES_API = "https://api.github.com/repos/nihmit/patchid/releases?per_page=100";
 var DOWNLOAD_COUNT_FALLBACK = {
   "star-ocean-v8/StarOceanSE_ID_v8.xdelta": 7,
-  "persona3-v6/Persona3Portable_Indonesia_v6.xdelta": 0,
+  "star-ocean-v1/StarOcean_Indonesia_v1.xdelta": 14,
+  "persona3-v6/Persona3Portable_Indonesia_v6.xdelta": 1,
+  "persona3-v3/Persona3Portable_Indonesia_v3.xdelta": 15,
   "lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta": 49
 };
 
@@ -82,7 +84,7 @@ setInterval(function () {
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
-var state = { projects: [], stats: {}, releases: {}, builds: {}, history: {}, events: [], downloadCounts: Object.assign({}, DOWNLOAD_COUNT_FALLBACK), lastSync: null, query: "", filter: "all", source: "memuat" };
+var state = { projects: [], stats: {}, releases: {}, releaseKeys: {}, builds: {}, history: {}, events: [], downloadCounts: Object.assign({}, DOWNLOAD_COUNT_FALLBACK), lastSync: null, query: "", filter: "all", source: "memuat" };
 
 function el(tag, cls, text) {
   var n = document.createElement(tag);
@@ -153,16 +155,22 @@ function releaseAssetKey(url) {
     return null;
   }
 }
+function totalDownloadCount(projectId) {
+  var keys = state.releaseKeys[projectId] || [];
+  var total = 0, found = false;
+  keys.forEach(function (key) {
+    var count = validDownloadCount(state.downloadCounts[key]);
+    if (count != null) { total += count; found = true; }
+  });
+  return found && total > 0 ? total : null;
+}
 function downloadCountFor(p) {
   if (!p || p.status !== "ready") return null;
-  var d = downloadData(p);
-  var key = d ? releaseAssetKey(d.url) : null;
-  var count = key ? validDownloadCount(state.downloadCounts[key]) : null;
-  return count != null && count > 0 ? count : null;
+  return totalDownloadCount(p.id);
 }
 function refreshDownloadCountLabels() {
-  document.querySelectorAll("[data-download-count-key]").forEach(function (node) {
-    var count = validDownloadCount(state.downloadCounts[node.getAttribute("data-download-count-key")]);
+  document.querySelectorAll("[data-download-count-project]").forEach(function (node) {
+    var count = totalDownloadCount(node.getAttribute("data-download-count-project"));
     if (count != null) node.textContent = fmt(count) + " kali";
   });
 }
@@ -180,15 +188,12 @@ function fetchDownloadCounts() {
           if (count != null) live[String(release.tag_name) + "/" + String(asset.name)] = count;
         });
       });
-      var needsRender = false;
-      state.projects.forEach(function (p) {
-        var d = downloadData(p);
-        var key = d ? releaseAssetKey(d.url) : null;
-        if (!key || validDownloadCount(live[key]) == null) return;
-        if (downloadCountFor(p) == null) needsRender = true;
-        state.downloadCounts[key] = live[key];
-      });
+      var before = {};
+      state.projects.forEach(function (p) { before[p.id] = downloadCountFor(p); });
       Object.keys(live).forEach(function (key) { state.downloadCounts[key] = live[key]; });
+      var needsRender = state.projects.some(function (p) {
+        return before[p.id] == null && downloadCountFor(p) != null;
+      });
       refreshDownloadCountLabels();
       if (needsRender) {
         renderDownloads();
@@ -287,17 +292,14 @@ function detailBlock(p) {
   if (Number(s.review_count) > 0) rows.push(["Peninjauan", fmt(s.review_count) + " baris"]);
   if (Number(s.untranslated) > 0) rows.push(["Belum", fmt(s.untranslated) + " baris"]);
   var downloadCount = downloadCountFor(p);
-  var downloadKey = null;
   if (downloadCount != null) {
-    var download = downloadData(p);
-    downloadKey = download ? releaseAssetKey(download.url) : null;
     rows.push(["Diunduh", fmt(downloadCount) + " kali"]);
   }
   rows.forEach(function (r) {
     dl.appendChild(el("dt", null, r[0]));
     var dd = el("dd");
     var value = el("span", null, r[1]);
-    if (r[0] === "Diunduh" && downloadKey) value.setAttribute("data-download-count-key", downloadKey);
+    if (r[0] === "Diunduh") value.setAttribute("data-download-count-project", String(p.id));
     dd.appendChild(value);
     dl.appendChild(dd);
   });
@@ -1066,10 +1068,16 @@ function applyData(data, source) {
   state.stats = {};
   (data.stats || []).forEach(function (s) { state.stats[s.project_id] = s; });
   state.releases = {};
+  state.releaseKeys = {};
   (data.releases || []).forEach(function (r) {
     if (!r.published) return;
     var cur = state.releases[r.project_id];
     if (!cur || String(r.released_at || "") >= String(cur.released_at || "")) state.releases[r.project_id] = r;
+    var key = releaseAssetKey(r.download_url || "");
+    if (key) {
+      if (!state.releaseKeys[r.project_id]) state.releaseKeys[r.project_id] = [];
+      if (state.releaseKeys[r.project_id].indexOf(key) === -1) state.releaseKeys[r.project_id].push(key);
+    }
   });
   state.builds = {};
   (data.builds || []).forEach(function (b) {
