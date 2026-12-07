@@ -396,8 +396,8 @@ body { overflow-x: clip; }
 .faq-item p strong { color: var(--text); }
 
 /* Tombol Lapor Bug + animasi glitch berkala (disetujui 2026-12-07) */
-.btn.bug { border: 1.5px solid #F59E0B; background: #1A1408; color: #FBBF24; font-weight: 700; }
-.btn.bug:hover { border-color: #FBBF24; box-shadow: 0 8px 22px rgba(245,158,11,.35); }
+.btn.bug { font-weight: 700; }
+.btn.bug:hover { border-color: var(--primary); }
 .glitch { position: relative; display: inline-block; }
 .glitch .g-main { animation: g-jitter 3.2s steps(1) infinite; }
 .glitch .g-layer { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
