@@ -35,6 +35,17 @@ var DOWNLOADS_FALLBACK = {
   }
 };
 
+/* Jumlah unduhan GitHub Releases. Nilai cadangan ini terverifikasi dari
+   GitHub API pada 7 Desember 2026 pukul 15.41 WIT dan hanya dipakai bila
+   API tidak terjangkau; kunci tag/aset memastikan angka tidak berpindah
+   ke rilis lain. */
+var GITHUB_RELEASES_API = "https://api.github.com/repos/nihmit/patchid/releases?per_page=100";
+var DOWNLOAD_COUNT_FALLBACK = {
+  "star-ocean-v8/StarOceanSE_ID_v8.xdelta": 7,
+  "persona3-v3/Persona3Portable_Indonesia_v3.xdelta": 15,
+  "lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta": 49
+};
+
 /* Halaman game PSP yang cocok dengan versi/serial patch Patch ID. */
 var GAME_LINKS = {
   "crimson-gem-saga": "https://gamefaqs.gamespot.com/psp/950794-crimson-gem-saga",
@@ -71,7 +82,7 @@ setInterval(function () {
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
 var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
-var state = { projects: [], stats: {}, releases: {}, builds: {}, history: {}, events: [], lastSync: null, query: "", filter: "all", source: "memuat" };
+var state = { projects: [], stats: {}, releases: {}, builds: {}, history: {}, events: [], downloadCounts: Object.assign({}, DOWNLOAD_COUNT_FALLBACK), lastSync: null, query: "", filter: "all", source: "memuat" };
 
 function el(tag, cls, text) {
   var n = document.createElement(tag);
@@ -128,6 +139,62 @@ function downloadData(p) {
     };
   }
   return DOWNLOADS_FALLBACK[p.slug] || null;
+}
+function validDownloadCount(value) {
+  var n = Number(value);
+  return Number.isInteger(n) && n >= 0 ? n : null;
+}
+function releaseAssetKey(url) {
+  try {
+    var parsed = new URL(url);
+    var match = parsed.pathname.match(/\/releases\/download\/([^/]+)\/(.+)$/);
+    return match ? decodeURIComponent(match[1]) + "/" + decodeURIComponent(match[2]) : null;
+  } catch (e) {
+    return null;
+  }
+}
+function downloadCountFor(p) {
+  if (!p || p.status !== "ready") return null;
+  var d = downloadData(p);
+  var key = d ? releaseAssetKey(d.url) : null;
+  return key ? validDownloadCount(state.downloadCounts[key]) : null;
+}
+function refreshDownloadCountLabels() {
+  document.querySelectorAll("[data-download-count-key]").forEach(function (node) {
+    var count = validDownloadCount(state.downloadCounts[node.getAttribute("data-download-count-key")]);
+    if (count != null) node.textContent = fmt(count) + " kali";
+  });
+}
+function fetchDownloadCounts() {
+  return fetch(GITHUB_RELEASES_API, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (releases) {
+      if (!Array.isArray(releases)) throw new Error("Respons GitHub tidak valid");
+      var live = {};
+      releases.forEach(function (release) {
+        if (!release || !release.tag_name || !Array.isArray(release.assets)) return;
+        release.assets.forEach(function (asset) {
+          if (!asset || !asset.name) return;
+          var count = validDownloadCount(asset.download_count);
+          if (count != null) live[String(release.tag_name) + "/" + String(asset.name)] = count;
+        });
+      });
+      var needsRender = false;
+      state.projects.forEach(function (p) {
+        var d = downloadData(p);
+        var key = d ? releaseAssetKey(d.url) : null;
+        if (!key || validDownloadCount(live[key]) == null) return;
+        if (downloadCountFor(p) == null) needsRender = true;
+        state.downloadCounts[key] = live[key];
+      });
+      Object.keys(live).forEach(function (key) { state.downloadCounts[key] = live[key]; });
+      refreshDownloadCountLabels();
+      if (needsRender) {
+        renderDownloads();
+        renderProgress();
+      }
+    })
+    .catch(function () { /* angka cadangan terverifikasi tetap ditampilkan */ });
 }
 function latestBuild(p) {
   var list = state.builds[p.id] || [];
@@ -213,15 +280,24 @@ function detailBlock(p) {
   var dl = el("dl");
   var rows = [
     ["Diterjemahkan", fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris"],
-    ["Final", fmt(s.final_count) + " baris"],
-    ["Draf", fmt(s.draft_count) + " baris"],
-    ["Peninjauan", fmt(s.review_count) + " baris"],
-    ["Belum", fmt(s.untranslated) + " baris"]
+    ["Final", fmt(s.final_count) + " baris"]
   ];
+  if (Number(s.draft_count) > 0) rows.push(["Draf", fmt(s.draft_count) + " baris"]);
+  if (Number(s.review_count) > 0) rows.push(["Peninjauan", fmt(s.review_count) + " baris"]);
+  if (Number(s.untranslated) > 0) rows.push(["Belum", fmt(s.untranslated) + " baris"]);
+  var downloadCount = downloadCountFor(p);
+  var downloadKey = null;
+  if (downloadCount != null) {
+    var download = downloadData(p);
+    downloadKey = download ? releaseAssetKey(download.url) : null;
+    rows.push(["Diunduh", fmt(downloadCount) + " kali"]);
+  }
   rows.forEach(function (r) {
     dl.appendChild(el("dt", null, r[0]));
     var dd = el("dd");
-    dd.appendChild(el("span", null, r[1]));
+    var value = el("span", null, r[1]);
+    if (r[0] === "Diunduh" && downloadKey) value.setAttribute("data-download-count-key", downloadKey);
+    dd.appendChild(value);
     dl.appendChild(dd);
   });
   det.appendChild(dl);
@@ -1134,6 +1210,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   initData();
+  fetchDownloadCounts();
   initRealtime();
   setInterval(function () { fetchLive().catch(function () { /* diam */ }); }, 120000);
 });
