@@ -47,7 +47,8 @@ var GAME_LINKS = {
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var COVER_SLIDESHOWS = {
-  "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"]
+  "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
+  "persona-3-portable": ["assets/persona-3-portable-shot-1.jpg", "assets/persona-3-portable-shot-2.jpg", "assets/persona-3-portable-shot-3.jpg"]
 };
 /* Satu pengatur global: majukan semua slideshow yang sedang tampil. */
 setInterval(function () {
