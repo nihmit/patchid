@@ -426,7 +426,7 @@ function gameCard(p, withDownload) {
     detailGroup.appendChild(checksumBlock(d));
   }
   if (GAME_LINKS[p.slug]) {
-    var gameLink = el("a", "btn", "Link Game");
+    var gameLink = el("a", "btn", "Link game");
     gameLink.href = GAME_LINKS[p.slug];
     gameLink.target = "_blank";
     gameLink.rel = "noopener noreferrer";
@@ -435,7 +435,7 @@ function gameCard(p, withDownload) {
   if (withDownload && p.status === "ready" && d) {
     var bugBtn = el("button", "btn bug");
     bugBtn.type = "button";
-    bugBtn.appendChild(glitchText("Lapor Bug"));
+    bugBtn.appendChild(glitchText("Lapor bug"));
     bugBtn.addEventListener("click", function () { openBugModal(p); });
     actions.appendChild(bugBtn);
   }
