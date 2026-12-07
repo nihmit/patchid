@@ -11,14 +11,14 @@
       "translated": 6083
     },
     {
-      "final": 116365,
+      "final": 129229,
       "name": "Persona 3 Portable",
-      "note": "Patch v3 lolos uji main; unduh di kartu atas.",
+      "note": "Patch v6 lolos uji main; unduh di kartu atas.",
       "pct": 100,
       "status": "ready",
       "statusLabel": "Siap unduh",
-      "total": 116365,
-      "translated": 116365
+      "total": 129231,
+      "translated": 129229
     },
     {
       "final": 18658,
@@ -31,14 +31,14 @@
       "translated": 18658
     },
     {
-      "final": 2429,
+      "final": 2653,
       "name": "Brandish - The Dark Revenant",
-      "note": "Patch v7: 2.429 string terverifikasi; menunggu uji boot.",
+      "note": "Patch v11: 2.653 string terverifikasi; menunggu uji boot.",
       "pct": 100,
       "status": "testing",
       "statusLabel": "Menunggu uji main",
-      "total": 2429,
-      "translated": 2429
+      "total": 2653,
+      "translated": 2653
     },
     {
       "final": 131545,
@@ -51,14 +51,14 @@
       "translated": 131545
     },
     {
-      "final": 13614,
+      "final": 13663,
       "name": "Lunar - Silver Star Harmony",
-      "note": "Patch v3 lolos uji main; unduh di kartu atas.",
+      "note": "Patch v4 lolos uji main; unduh di kartu atas.",
       "pct": 100,
       "status": "ready",
       "statusLabel": "Siap unduh",
-      "total": 13614,
-      "translated": 13614
+      "total": 13663,
+      "translated": 13663
     },
     {
       "final": 13556,
@@ -72,5 +72,5 @@
     }
   ],
   "source": "Patch ID",
-  "updatedAt": "2026-12-07 07:03 WIT"
+  "updatedAt": "2026-12-08 07:03 WIT"
 }
