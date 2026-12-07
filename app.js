@@ -20,9 +20,9 @@ var DOWNLOADS_FALLBACK = {
     extraNote: "Catatan: judul “Select a character.” dan menu Movie Gallery tetap bahasa Inggris."
   },
   "persona-3-portable": {
-    version: "v3", size: "10,35 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/persona3-v3/Persona3Portable_Indonesia_v3.xdelta",
-    md5Patch: "7eb6441facdd771eaca65707bfc732cf", crc32: "eba1cdda",
+    version: "v6", size: "15,56 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/persona3-v6/Persona3Portable_Indonesia_v6.xdelta",
+    md5Patch: "d5fa2493495d20a201a2589552fb7303", crc32: "42b72989",
     md5Iso: "72c194c04fbd2657acb418413c0de873",
     extraNote: "Catatan: sebagian tanda tanya dialog dipertahankan sesuai batas byte game."
   },
@@ -42,7 +42,7 @@ var DOWNLOADS_FALLBACK = {
 var GITHUB_RELEASES_API = "https://api.github.com/repos/nihmit/patchid/releases?per_page=100";
 var DOWNLOAD_COUNT_FALLBACK = {
   "star-ocean-v8/StarOceanSE_ID_v8.xdelta": 7,
-  "persona3-v3/Persona3Portable_Indonesia_v3.xdelta": 15,
+  "persona3-v6/Persona3Portable_Indonesia_v6.xdelta": 0,
   "lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta": 49
 };
 
@@ -157,7 +157,8 @@ function downloadCountFor(p) {
   if (!p || p.status !== "ready") return null;
   var d = downloadData(p);
   var key = d ? releaseAssetKey(d.url) : null;
-  return key ? validDownloadCount(state.downloadCounts[key]) : null;
+  var count = key ? validDownloadCount(state.downloadCounts[key]) : null;
+  return count != null && count > 0 ? count : null;
 }
 function refreshDownloadCountLabels() {
   document.querySelectorAll("[data-download-count-key]").forEach(function (node) {
@@ -1065,7 +1066,11 @@ function applyData(data, source) {
   state.stats = {};
   (data.stats || []).forEach(function (s) { state.stats[s.project_id] = s; });
   state.releases = {};
-  (data.releases || []).forEach(function (r) { if (r.published) state.releases[r.project_id] = r; });
+  (data.releases || []).forEach(function (r) {
+    if (!r.published) return;
+    var cur = state.releases[r.project_id];
+    if (!cur || String(r.released_at || "") >= String(cur.released_at || "")) state.releases[r.project_id] = r;
+  });
   state.builds = {};
   (data.builds || []).forEach(function (b) {
     if (!state.builds[b.project_id]) state.builds[b.project_id] = [];
