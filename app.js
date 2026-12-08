@@ -63,24 +63,27 @@ var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
   "persona-3-portable": ["assets/persona-3-portable-shot-1.jpg", "assets/persona-3-portable-shot-2.jpg", "assets/persona-3-portable-shot-3.jpg"],
   "lunar-silver-star-harmony": ["assets/lunar-shot-1.jpg", "assets/lunar-shot-2.jpg", "assets/lunar-shot-3.jpg"],
-   "brandish-the-dark-revenant": ["assets/brandish-shot-1.jpg", "assets/brandish-shot-2.jpg", "assets/brandish-shot-3.jpg"]
+  "brandish-the-dark-revenant": ["assets/brandish-shot-1.jpg", "assets/brandish-shot-2.jpg", "assets/brandish-shot-3.jpg"]
 };
+/* Tampilkan slide tertentu pada satu slideshow. */
+function showSlide(cw, idx) {
+  var slides = cw.querySelectorAll(".cover-slide");
+  if (slides.length < 2) return;
+  var next = ((idx % slides.length) + slides.length) % slides.length;
+  slides.forEach(function (s, i) { s.classList.toggle("on", i === next); });
+  var dots = cw.querySelectorAll(".cover-dots i");
+  dots.forEach(function (d, i) { d.classList.toggle("on", i === next); });
+  var bgEl = cw.querySelector(".cover-bg");
+  if (bgEl) bgEl.src = slides[next].src;
+  cw.setAttribute("data-slide", String(next));
+}
 /* Satu pengatur global: majukan semua slideshow yang sedang tampil. */
 setInterval(function () {
   if (document.hidden) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".cover-slideshow").forEach(function (cw) {
     if (Number(cw.getAttribute("data-paused-until") || 0) > Date.now()) return;
-    var slides = cw.querySelectorAll(".cover-slide");
-    if (slides.length < 2) return;
-    var cur = Number(cw.getAttribute("data-slide") || 0);
-    var next = (cur + 1) % slides.length;
-    slides.forEach(function (s, i) { s.classList.toggle("on", i === next); });
-    var dots = cw.querySelectorAll(".cover-dots i");
-    dots.forEach(function (d, i) { d.classList.toggle("on", i === next); });
-    var bgEl = cw.querySelector(".cover-bg");
-    if (bgEl) bgEl.src = slides[next].src;
-    cw.setAttribute("data-slide", String(next));
+    showSlide(cw, Number(cw.getAttribute("data-slide") || 0) + 1);
   });
 }, 4200);
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
@@ -312,12 +315,12 @@ function detailBlock(p) {
 
   var builds = state.builds[p.id] || [];
   if (builds.length) {
-     var shown = builds[0];
-     var heading = "Build terbaru";
-     if (d && d.version) {
-        var released = builds.filter(function (b) { return b.version_label === d.version; })[0];
-        if (released) { shown = released; heading = "Build rilis"; }
-     }
+    var shown = builds[0];
+    var heading = "Build terbaru";
+    if (d && d.version) {
+      var released = builds.filter(function (b) { return b.version_label === d.version; })[0];
+      if (released) { shown = released; heading = "Build rilis"; }
+    }
     det.appendChild(el("h4", null, heading));
     det.appendChild(buildEntry(shown, true));
   }
@@ -352,8 +355,28 @@ function gameCard(p, withDownload) {
     dots.setAttribute("aria-hidden", "true");
     shots.forEach(function (_, i) { dots.appendChild(el("i", i === 0 ? "on" : null)); });
     cw.appendChild(dots);
-    cw.addEventListener("pointerdown", function () {
-      cw.setAttribute("data-paused-until", String(Date.now() + 6000));
+    /* Geser (sentuh/seret) untuk berpindah gambar; otomatis tetap berjalan sesudah jeda. */
+    var swipeStartX = null;
+    cw.addEventListener("pointerdown", function (e) {
+      swipeStartX = e.clientX;
+      cw.setAttribute("data-paused-until", String(Date.now() + 8000));
+    });
+    cw.addEventListener("pointerup", function (e) {
+      if (swipeStartX == null) return;
+      var dx = e.clientX - swipeStartX;
+      swipeStartX = null;
+      if (Math.abs(dx) < 40) return;
+      var cur = Number(cw.getAttribute("data-slide") || 0);
+      showSlide(cw, cur + (dx < 0 ? 1 : -1));
+      cw.setAttribute("data-paused-until", String(Date.now() + 8000));
+    });
+    cw.addEventListener("pointercancel", function () { swipeStartX = null; });
+    /* Titik indikator bisa diketuk untuk melompat ke gambar tertentu. */
+    dots.addEventListener("click", function (e) {
+      var idx = Array.prototype.indexOf.call(dots.children, e.target);
+      if (idx < 0) return;
+      showSlide(cw, idx);
+      cw.setAttribute("data-paused-until", String(Date.now() + 8000));
     });
   } else {
     var img = el("img", "cover-main");
