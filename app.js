@@ -966,13 +966,13 @@ function groupEvents(events) {
         var checkCounts = summary.match(/\((\d+) masalah dari (\d+) (?:baris )?pemeriksaan\)/);
         checkSub = "Pemeriksaan kesiapan rilis patch " + version + " lolos" +
           (checkCounts ? " (" + checkCounts[1] + " masalah dari " + checkCounts[2] + " pemeriksaan)" : "") + ".";
-        checkSub += " Lolos pemeriksaan belum berarti patch dirilis untuk umum.";
+        checkSub += " Lolos pemeriksaan belum berarti patch sudah rilis.";
       } else if (!isReadiness && published && !checkFailed) {
-        checkSub = "Patch " + version + " dirilis untuk umum.";
+        checkSub = "Patch " + version + " sudah rilis.";
       } else if (checkFailed && passedReleaseChecks[e.project_id + "|" + version]) {
         checkSub += " Pemeriksaan berikutnya lolos.";
       }
-      if (!published) checkSub += " Belum dirilis untuk umum.";
+      if (!published) checkSub += " Belum rilis.";
       groups.push({
         cat: "release", kind: "release", pid: e.project_id, day: day, at: e.occurred_at,
         title: (!isReadiness && published && !checkFailed)
@@ -1017,7 +1017,7 @@ function groupEvents(events) {
          jangan tampilkan jam yang tidak terbukti. */
       timeLabel: /T00:00:00(?:\.000)?Z$/.test(String(rel.released_at)) ? "" : null,
       title: "Rilis patch " + rel.version_label + " — " + projectName(pid),
-      sub: "Patch " + rel.version_label + " dirilis untuk umum."
+      sub: "Patch " + rel.version_label + " sudah rilis."
     });
   });
   var progressTotals = {};
@@ -1113,15 +1113,14 @@ function renderEvents() {
     list.appendChild(el("p", "small", "Belum ada aktivitas tercatat."));
     return;
   }
-  var allGroups = groupEvents(state.events);
-  var counts = { all: allGroups.length, playtest: 0, progress: 0, buildrelease: 0 };
+  var allGroups = groupEvents(state.events).filter(function (g) { return g.cat !== "playtest"; });
+  var counts = { all: allGroups.length, progress: 0, buildrelease: 0 };
   allGroups.forEach(function (g) {
-    if (g.cat === "playtest") counts.playtest++;
-    else if (g.cat === "progress") counts.progress++;
+    if (g.cat === "progress") counts.progress++;
     else counts.buildrelease++;
   });
   var filters = el("div", "activity-filters");
-  [["all", "Semua"], ["playtest", "Uji main"], ["progress", "Terjemahan"], ["buildrelease", "Build & rilis"]].forEach(function (f) {
+  [["all", "Semua"], ["progress", "Terjemahan"], ["buildrelease", "Build & rilis"]].forEach(function (f) {
     var b = el("button", "chip" + (activityFilter === f[0] ? " active" : ""), f[1] + " (" + counts[f[0]] + ")");
     b.type = "button";
     b.addEventListener("click", function () { activityFilter = f[0]; renderEvents(); });
