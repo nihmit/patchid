@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://nihmit.github.io/patchid/assets/og-image.png">
 <meta property="og:url" content="https://nihmit.github.io/patchid/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
 </head>
 <body>
 
@@ -116,7 +116,7 @@
         </details>
         <details class="faq-item">
           <summary>Patch-nya gagal dipasang, kenapa?</summary>
-          <p>Penyebab tersering: ISO-nya bukan versi USA yang cocok, atau patch dipasang ke ISO yang sudah terpatch. Pasang selalu ke <strong>ISO asli yang bersih</strong>, lalu cocokkan CRC32 hasil patch dengan yang tertulis di kartu game. Masih gagal? <button type="button" class="faq-bug-link" id="faqBugLink">Laporkan masalahmu di sini</button>.</p>
+          <p>Penyebab tersering: ISO-nya bukan versi USA yang cocok, atau patch dipasang ke ISO yang sudah terpatch. Pasang selalu ke <strong>ISO asli yang bersih</strong>, lalu cocokkan CRC32 hasil patch dengan yang tertulis di kartu game.</p>
         </details>
       </div>
     </section>
@@ -167,8 +167,25 @@
     <p class="bug-status" id="bugStatus" role="status"></p>
   </div>
 </div>
+<div class="bug-modal" id="reqModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle" hidden>
+  <div class="bug-sheet">
+    <div class="bug-head">
+      <h3 id="reqTitle">Request game</h3>
+      <button type="button" class="bug-close" id="reqClose" aria-label="Tutup">✕</button>
+    </div>
+    <p class="bug-game">Game PSP apa yang ingin kamu mainkan dalam bahasa Indonesia?</p>
+    <input type="text" id="reqGame" maxlength="120" placeholder="Nama game… (mis. Ys: The Oath in Felghana)" style="width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:15px;margin-top:4px;">
+    <textarea id="reqReason" rows="2" maxlength="500" placeholder="Alasan singkat (opsional)…" style="margin-top:10px;"></textarea>
+    <input type="text" id="reqWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;">
+    <button type="button" class="btn primary bug-send" id="reqSend">Kirim request</button>
+    <p class="bug-status" id="reqStatus" role="status"></p>
+    <h4 class="req-top-title">Paling banyak diminta</h4>
+    <ul class="req-top" id="reqTopList"></ul>
+  </div>
+</div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=61"></script>
+<script src="app.js?v=62"></script>
 </body>
 </html>
