@@ -151,10 +151,11 @@ section.block { padding: 2rem 0 .6rem; }
 .cover-wrap { position: relative; aspect-ratio: 16/10; background: #0d1322; overflow: hidden; }
 .cover-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(26px) brightness(.55) saturate(1.2); transform: scale(1.25); display: block; }
 .cover-main { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+.cover-slideshow { touch-action: pan-y; cursor: grab; }
 .cover-slideshow .cover-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; opacity: 0; transition: opacity 1.6s ease; }
 .cover-slideshow .cover-slide.on { opacity: 1; }
 .cover-dots { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 5px; z-index: 2; }
-.cover-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.4); transition: all .4s ease; }
+.cover-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.4); transition: all .4s ease; cursor: pointer; }
 .cover-dots i.on { background: #fff; width: 16px; border-radius: 99px; }
 @media (prefers-reduced-motion: reduce) {
   .cover-slideshow .cover-slide { transition: none; }
