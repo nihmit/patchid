@@ -312,8 +312,14 @@ function detailBlock(p) {
 
   var builds = state.builds[p.id] || [];
   if (builds.length) {
-    det.appendChild(el("h4", null, "Build terbaru"));
-    det.appendChild(buildEntry(builds[0], true));
+     var shown = builds[0];
+     var heading = "Build terbaru";
+     if (d && d.version) {
+        var released = builds.filter(function (b) { return b.version_label === d.version; })[0];
+        if (released) { shown = released; heading = "Build rilis"; }
+     }
+    det.appendChild(el("h4", null, heading));
+    det.appendChild(buildEntry(shown, true));
   }
   return det;
 }
