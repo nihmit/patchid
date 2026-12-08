@@ -21,22 +21,22 @@
       "translated": 129229
     },
     {
-      "final": 18658,
+      "final": 18660,
       "name": "Mystic Chronicles",
-      "note": "Patch v11 terverifikasi statis; uji main belum tercatat.",
+      "note": "Patch v11 sudah rilis (uji main 5/6 modul lolos); unduh di kartu atas.",
       "pct": 100,
-      "status": "testing",
-      "statusLabel": "Menunggu uji main",
-      "total": 18658,
-      "translated": 18658
+      "status": "ready",
+      "statusLabel": "Siap unduh",
+      "total": 18660,
+      "translated": 18660
     },
     {
       "final": 2653,
       "name": "Brandish - The Dark Revenant",
-      "note": "Patch v11: 2.653 string terverifikasi; menunggu uji boot.",
+      "note": "Patch v8 lolos uji main; unduh di kartu atas.",
       "pct": 100,
-      "status": "testing",
-      "statusLabel": "Menunggu uji main",
+      "status": "ready",
+      "statusLabel": "Siap unduh",
       "total": 2653,
       "translated": 2653
     },
@@ -72,5 +72,5 @@
     }
   ],
   "source": "Patch ID",
-  "updatedAt": "2026-12-08 07:03 WIT"
+  "updatedAt": "2026-12-09 07:04 WIT"
 }
