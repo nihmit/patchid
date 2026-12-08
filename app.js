@@ -347,6 +347,7 @@ function gameCard(p, withDownload) {
       var s = el("img", "cover-slide" + (i === 0 ? " on" : ""));
       s.src = src;
       s.alt = "Tangkapan layar " + p.name;
+      s.draggable = false;
       s.loading = i === 0 ? "eager" : "lazy";
       s.addEventListener("error", function () { s.remove(); });
       cw.appendChild(s);
