@@ -53,7 +53,7 @@ var GAME_LINKS = {
   "crimson-gem-saga": "https://gamefaqs.gamespot.com/psp/950794-crimson-gem-saga",
   "persona-3-portable": "https://gamefaqs.gamespot.com/psp/971508-shin-megami-tensei-persona-3-portable",
   "mystic-chronicles": "https://drive.google.com/file/d/1M5CsWadTAQHRdVRoY1HJeYjC3qFRpHfv/view",
-  "brandish-the-dark-revenant": "https://gamefaqs.gamespot.com/psp/955153-brandish-the-dark-revenant/data",
+  "brandish-the-dark-revenant": "https://www.blueroms.ws/game/psp/brandish_the_dark_revenant",
   "star-ocean-second-evolution": "https://gamefaqs.gamespot.com/psp/939440-star-ocean-second-evolution/data",
   "lunar-silver-star-harmony": "https://gamefaqs.gamespot.com/psp/960180-lunar-silver-star-harmony",
   "brave-story-new-traveler": "https://gamefaqs.gamespot.com/psp/932265-brave-story-new-traveler"
