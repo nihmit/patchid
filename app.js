@@ -111,7 +111,7 @@ function fmtDate(iso) {
 function badge(status, label) {
   var b = el("span", "badge " + status);
   b.appendChild(el("span", "pulse"));
-  var text = status === "ready" ? "Petualangan Dimulai" : "Petualangan Disiapkan";
+  var text = status === "ready" ? "Sudah Rilis" : "Belum Rilis";
   b.appendChild(document.createTextNode(text));
   return b;
 }
@@ -119,6 +119,15 @@ function statsOf(p) { return state.stats[p.id] || {}; }
 function displayPct(p) {
   var s = statsOf(p);
   return s.coverage_pct == null ? 0 : s.coverage_pct;
+}
+function displayPctText(p) {
+  var s = statsOf(p);
+  var t = Number(s.translated), tot = Number(s.total_in_scope);
+  if (tot > 0 && t < tot) {
+    var floored = Math.floor((t / tot) * 10000) / 100;
+    return floored.toFixed(2).replace(".", ",") + "%";
+  }
+  return displayPct(p) + "%";
 }
 function displayTranslated(p) {
   var s = statsOf(p);
@@ -310,6 +319,8 @@ function detailBlock(p) {
   });
   det.appendChild(dl);
 
+  var ti = releaseOf(p) ? testInfo(p) : null;
+  if (ti) det.appendChild(el("p", "small detail-note", ti));
   var d = downloadData(p);
   if (d && d.extraNote) det.appendChild(el("p", "small detail-note", d.extraNote));
 
@@ -399,52 +410,55 @@ function gameCard(p, withDownload) {
   card.appendChild(cw);
 
   var body = el("div", "card-body");
+  var coverBadge = badge(p.status, p.status_label);
+  coverBadge.classList.add("oncover");
+  cw.appendChild(coverBadge);
   var titleRow = el("div", "title-row");
   titleRow.appendChild(el("h3", null, p.name));
-  titleRow.appendChild(badge(p.status, p.status_label));
   body.appendChild(titleRow);
 
-  var ml = el("div", "meta-line");
-  ml.appendChild(el("span", null, platformLabel(p)));
-  var b = latestBuild(p);
-  var rel = releaseOf(p);
-  var vlabel = rel ? rel.version_label : (b ? b.version_label : (p.slug === "brandish-the-dark-revenant" ? "v7" : "—"));
-  var vtext = "Patch " + vlabel;
-  if (rel && rel.released_at) {
-    var rd = witDate(rel.released_at);
-    vtext += " · dirilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear();
-  }
-  ml.appendChild(el("span", null, vtext));
-  body.appendChild(ml);
+  if (!withDownload) {
+    var ml = el("div", "meta-line");
+    ml.appendChild(el("span", null, platformLabel(p)));
+    var b = latestBuild(p);
+    var rel = releaseOf(p);
+    var vlabel = rel ? rel.version_label : (b ? b.version_label : (p.slug === "brandish-the-dark-revenant" ? "v7" : "—"));
+    var vtext = "Patch " + vlabel;
+    if (rel && rel.released_at) {
+      var rd = witDate(rel.released_at);
+      vtext += " · dirilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear();
+    }
+    ml.appendChild(el("span", null, vtext));
+    body.appendChild(ml);
 
-  var pr = el("div", "progress-row");
-  pr.appendChild(el("span", null, "Progres terjemahan"));
-  pr.appendChild(el("span", "pct", pct + "%"));
-  body.appendChild(pr);
+    var pr = el("div", "progress-row");
+    pr.appendChild(el("span", null, "Progres terjemahan"));
+    pr.appendChild(el("span", "pct", displayPctText(p)));
+    body.appendChild(pr);
 
-  var bar = el("div", "bar");
-  bar.setAttribute("role", "progressbar");
-  bar.setAttribute("aria-valuenow", String(pct));
-  bar.setAttribute("aria-valuemin", "0");
-  bar.setAttribute("aria-valuemax", "100");
-  bar.setAttribute("aria-label", "Kemajuan " + p.name);
-  var fill = el("div", "bar-fill " + p.status);
-  bar.appendChild(fill);
-  body.appendChild(bar);
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { fill.style.width = pct + "%"; });
-  });
+    var bar = el("div", "bar");
+    bar.setAttribute("role", "progressbar");
+    bar.setAttribute("aria-valuenow", String(pct));
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", "100");
+    bar.setAttribute("aria-label", "Kemajuan " + p.name);
+    var fill = el("div", "bar-fill " + p.status);
+    bar.appendChild(fill);
+    body.appendChild(bar);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { fill.style.width = pct + "%"; });
+    });
 
-  var counts = fmt(displayTranslated(p)) + "/" + fmt(displayTotal(p)) + " baris";
-  if (s.final_count != null) {
-    counts += " · Final " + fmt(s.final_count);
-  }
-  body.appendChild(el("div", "counts", counts));
-  var ti = testInfo(p);
-  if (ti) body.appendChild(el("div", "note", ti));
-  if (p.note && !(withDownload && ti)) {
-    var noteText = withDownload ? p.note.replace(/;\s*unduh di kartu atas\.?$/i, ".") : p.note;
-    body.appendChild(el("div", "note", noteText));
+    var counts = fmt(displayTranslated(p)) + "/" + fmt(displayTotal(p)) + " baris";
+    if (s.final_count != null) {
+      counts += " · Final " + fmt(s.final_count);
+    }
+    body.appendChild(el("div", "counts", counts));
+    var ti = testInfo(p);
+    if (ti) body.appendChild(el("div", "note", ti));
+    if (p.note && !ti) {
+      body.appendChild(el("div", "note", p.note));
+    }
   }
 
   var actions = el("div", "card-actions");
@@ -456,18 +470,23 @@ function gameCard(p, withDownload) {
     actions.appendChild(a);
     detailGroup.appendChild(checksumBlock(d));
   }
+  var duo = null;
+  if (withDownload && p.status === "ready" && d) {
+    duo = el("div", "btn-duo");
+    actions.appendChild(duo);
+  }
   if (GAME_LINKS[p.slug]) {
     var gameLink = el("a", "btn", "Link game");
     gameLink.href = GAME_LINKS[p.slug];
     gameLink.target = "_blank";
     gameLink.rel = "noopener noreferrer";
-    actions.appendChild(gameLink);
+    (duo || actions).appendChild(gameLink);
   }
   if (withDownload && p.status === "ready" && d) {
-    var reqBtn = el("button", "btn request", "Request game");
+    var reqBtn = el("button", "btn", "Request game");
     reqBtn.type = "button";
     reqBtn.addEventListener("click", function () { openRequestModal(); });
-    actions.appendChild(reqBtn);
+    duo.appendChild(reqBtn);
     var bugLinkWrap = el("div", "bug-link-wrap");
     var bugLink = el("button", "bug-link", "Lapor bug");
     bugLink.type = "button";
