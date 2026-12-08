@@ -464,11 +464,16 @@ function gameCard(p, withDownload) {
     actions.appendChild(gameLink);
   }
   if (withDownload && p.status === "ready" && d) {
-    var bugBtn = el("button", "btn bug");
-    bugBtn.type = "button";
-    bugBtn.appendChild(glitchText("Lapor bug"));
-    bugBtn.addEventListener("click", function () { openBugModal(p); });
-    actions.appendChild(bugBtn);
+    var reqBtn = el("button", "btn request", "Request game");
+    reqBtn.type = "button";
+    reqBtn.addEventListener("click", function () { openRequestModal(); });
+    actions.appendChild(reqBtn);
+    var bugLinkWrap = el("div", "bug-link-wrap");
+    var bugLink = el("button", "bug-link", "Lapor bug");
+    bugLink.type = "button";
+    bugLink.addEventListener("click", function () { openBugModal(p); });
+    bugLinkWrap.appendChild(bugLink);
+    actions.appendChild(bugLinkWrap);
   }
   detailGroup.appendChild(detailBlock(p));
   Array.prototype.forEach.call(detailGroup.children, function (panel) {
@@ -631,6 +636,101 @@ function sendBugReport() {
   } else {
     submit(null);
   }
+}
+
+var reqState = { sending: false, openedAt: 0 };
+
+function openRequestModal() {
+  var modal = document.getElementById("reqModal");
+  if (!modal) return;
+  var status = document.getElementById("reqStatus");
+  status.textContent = ""; status.className = "bug-status";
+  modal.hidden = false;
+  modal.classList.add("open");
+  reqState.openedAt = Date.now();
+  loadRequestCounts();
+  document.getElementById("reqGame").focus();
+}
+
+function closeRequestModal() {
+  var modal = document.getElementById("reqModal");
+  modal.classList.remove("open");
+  modal.hidden = true;
+}
+
+function loadRequestCounts() {
+  var list = document.getElementById("reqTopList");
+  if (!list) return;
+  list.textContent = "";
+  list.appendChild(el("li", "req-empty", "Memuat…"));
+  fetch(SUPABASE_URL + "/rest/v1/game_request_counts?select=game_name,total&order=total.desc,game_name.asc&limit=5", {
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
+  }).then(function (res) {
+    if (!res.ok) throw new Error("http " + res.status);
+    return res.json();
+  }).then(function (rows) {
+    list.textContent = "";
+    if (!rows || !rows.length) {
+      list.appendChild(el("li", "req-empty", "Belum ada request. Jadilah yang pertama!"));
+      return;
+    }
+    rows.forEach(function (r) {
+      var li = el("li", "req-row");
+      li.appendChild(el("span", "req-name", r.game_name));
+      li.appendChild(el("span", "req-heart", "♥ " + r.total));
+      list.appendChild(li);
+    });
+  }).catch(function () {
+    list.textContent = "";
+    list.appendChild(el("li", "req-empty", "Daftar request belum bisa dimuat."));
+  });
+}
+
+function sendGameRequest() {
+  if (reqState.sending) return;
+  var status = document.getElementById("reqStatus");
+  var game = document.getElementById("reqGame").value.trim();
+  var reason = document.getElementById("reqReason").value.trim();
+  function fail(msg) { status.textContent = msg; status.className = "bug-status err"; reqState.sending = false; }
+  if (game.length < 2) { fail("Tulis nama game-nya dulu ya."); return; }
+  var honeypot = document.getElementById("reqWebsite");
+  if ((honeypot && honeypot.value) || (reqState.openedAt && Date.now() - reqState.openedAt < 2000)) {
+    status.textContent = "Terima kasih! Request-mu sudah terkirim.";
+    status.className = "bug-status ok";
+    setTimeout(closeRequestModal, 1800);
+    return;
+  }
+  reqState.sending = true;
+  status.textContent = "Mengirim…"; status.className = "bug-status";
+  fetch(SUPABASE_URL + "/rest/v1/game_requests", {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ game_name: game, reason: reason || null })
+  }).then(function (res) {
+    if (!res.ok) throw new Error("http " + res.status);
+    status.textContent = "Terima kasih! Request-mu sudah terkirim.";
+    status.className = "bug-status ok";
+    document.getElementById("reqGame").value = "";
+    document.getElementById("reqReason").value = "";
+    reqState.sending = false;
+    loadRequestCounts();
+    setTimeout(closeRequestModal, 2200);
+  }).catch(function (err) {
+    if (err && /^http (400|401|403|409|429)/.test(err.message)) {
+      fail("Request-mu belum bisa dikirim. Periksa nama game-nya (tanpa tautan ya), lalu coba lagi nanti.");
+    } else {
+      fail("Gagal mengirim. Periksa koneksimu lalu coba lagi ya.");
+    }
+  });
+}
+
+function initRequestModal() {
+  var modal = document.getElementById("reqModal");
+  if (!modal) return;
+  document.getElementById("reqClose").addEventListener("click", closeRequestModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeRequestModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeRequestModal(); });
+  document.getElementById("reqSend").addEventListener("click", sendGameRequest);
 }
 
 function inProgress(p) {
@@ -1410,6 +1510,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   initData();
   initBugModal();
+  initRequestModal();
   fetchDownloadCounts();
   initRealtime();
   setInterval(function () { fetchLive().catch(function () { /* diam */ }); }, 120000);

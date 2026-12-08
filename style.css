@@ -434,3 +434,15 @@ body { overflow-x: clip; }
 .bug-status.ok { color: var(--success, #22C55E); }
 .bug-status.err { color: #F87171; }
 .faq-bug-link { background: none; border: none; padding: 0; color: var(--primary); font: inherit; text-decoration: underline; cursor: pointer; }
+
+.btn.request { border-color: rgba(139,92,246,.55); color: #c4b5fd; background: rgba(139,92,246,.10); }
+.btn.request:hover { background: rgba(139,92,246,.18); }
+.bug-link-wrap { text-align: center; margin-top: 4px; }
+.bug-link { background: none; border: none; color: #c4b5fd; text-decoration: underline; font-size: 13.5px; font-weight: 600; cursor: pointer; padding: 6px 10px; }
+.req-top-title { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #9aa7bd); }
+.req-top { list-style: none; margin: 0; padding: 0; }
+.req-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--border, #252D3D); font-size: 14.5px; }
+.req-row:last-child { border-bottom: none; }
+.req-name { overflow-wrap: anywhere; }
+.req-heart { color: #f472b6; font-weight: 700; white-space: nowrap; }
+.req-empty { padding: 8px 2px; color: var(--muted, #9aa7bd); font-size: 14px; }
