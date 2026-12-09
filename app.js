@@ -488,12 +488,6 @@ function gameCard(p, withDownload) {
     reqBtn.type = "button";
     reqBtn.addEventListener("click", function () { openRequestModal(); });
     duo.appendChild(reqBtn);
-    var bugLinkWrap = el("div", "bug-link-wrap");
-    var bugLink = el("button", "bug-link", "Lapor bug");
-    bugLink.type = "button";
-    bugLink.addEventListener("click", function () { openBugModal(p); });
-    bugLinkWrap.appendChild(bugLink);
-    actions.appendChild(bugLinkWrap);
   }
   detailGroup.appendChild(detailBlock(p));
   Array.prototype.forEach.call(detailGroup.children, function (panel) {
@@ -517,145 +511,6 @@ function glitchText(text) {
   var cyan = el("span", "g-layer g-cyan", text); cyan.setAttribute("aria-hidden", "true");
   wrap.appendChild(red); wrap.appendChild(cyan);
   return wrap;
-}
-
-var bugState = { slug: "", title: "", version: "", cat: "teks-inggris", sending: false, openedAt: 0 };
-
-function openBugModal(p) {
-  var modal = document.getElementById("bugModal");
-  var line = document.getElementById("bugGameLine");
-  var status = document.getElementById("bugStatus");
-  status.textContent = ""; status.className = "bug-status";
-  if (p) {
-    var d = downloadData(p);
-    bugState.slug = p.slug; bugState.title = p.name;
-    bugState.version = d && d.version ? d.version : "";
-    line.textContent = "";
-    line.appendChild(document.createTextNode("Game: "));
-    var strong = el("strong", null, p.name + (bugState.version ? " · " + bugState.version : ""));
-    line.appendChild(strong);
-    line.appendChild(document.createTextNode(" (terisi otomatis)"));
-  } else {
-    var released = state.projects.filter(function (x) { return x.status === "ready" && releaseOf(x); });
-    bugState.slug = ""; bugState.title = ""; bugState.version = "";
-    line.textContent = "";
-    line.appendChild(document.createTextNode("Game: "));
-    var sel = document.createElement("select");
-    sel.id = "bugGameSelect";
-    sel.style.cssText = "background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px;max-width:100%;";
-    released.forEach(function (x) {
-      var opt = document.createElement("option");
-      opt.value = x.slug; opt.textContent = x.name;
-      sel.appendChild(opt);
-    });
-    line.appendChild(sel);
-    function syncSel() {
-      var chosen = released.filter(function (x) { return x.slug === sel.value; })[0];
-      if (!chosen) return;
-      var dd = downloadData(chosen);
-      bugState.slug = chosen.slug; bugState.title = chosen.name;
-      bugState.version = dd && dd.version ? dd.version : "";
-    }
-    sel.addEventListener("change", syncSel);
-    syncSel();
-  }
-  modal.hidden = false;
-  modal.classList.add("open");
-  bugState.openedAt = Date.now();
-  document.getElementById("bugMessage").focus();
-}
-
-function closeBugModal() {
-  var modal = document.getElementById("bugModal");
-  modal.classList.remove("open");
-  modal.hidden = true;
-}
-
-function initBugModal() {
-  var modal = document.getElementById("bugModal");
-  if (!modal) return;
-  document.getElementById("bugClose").addEventListener("click", closeBugModal);
-  modal.addEventListener("click", function (e) { if (e.target === modal) closeBugModal(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeBugModal(); });
-  var faqLink = document.getElementById("faqBugLink");
-  if (faqLink) faqLink.addEventListener("click", function () { openBugModal(null); });
-  Array.prototype.forEach.call(document.querySelectorAll(".bug-cat"), function (btn) {
-    btn.addEventListener("click", function () {
-      bugState.cat = btn.getAttribute("data-cat");
-      Array.prototype.forEach.call(document.querySelectorAll(".bug-cat"), function (b) { b.classList.toggle("sel", b === btn); });
-    });
-  });
-  var fileInput = document.getElementById("bugFile");
-  fileInput.addEventListener("change", function () {
-    var label = document.getElementById("bugFileLabel");
-    if (fileInput.files && fileInput.files[0]) {
-      label.firstChild.textContent = "Tangkapan layar: " + fileInput.files[0].name + " ";
-    }
-  });
-  document.getElementById("bugSend").addEventListener("click", sendBugReport);
-}
-
-function sendBugReport() {
-  if (bugState.sending) return;
-  var status = document.getElementById("bugStatus");
-  var message = document.getElementById("bugMessage").value.trim();
-  function fail(msg) { status.textContent = msg; status.className = "bug-status err"; bugState.sending = false; }
-  if (!bugState.slug) { fail("Pilih game dulu ya."); return; }
-  if (message.length < 10) { fail("Ceritakan masalahnya sedikit lebih rinci ya (minimal 10 huruf)."); return; }
-  var honeypot = document.getElementById("bugWebsite");
-  if ((honeypot && honeypot.value) || (bugState.openedAt && Date.now() - bugState.openedAt < 2000)) {
-    status.textContent = "Terima kasih! Laporanmu sudah terkirim dan akan diperiksa.";
-    status.className = "bug-status ok";
-    setTimeout(closeBugModal, 1800);
-    return;
-  }
-  bugState.sending = true;
-  status.textContent = "Mengirim…"; status.className = "bug-status";
-  var fileInput = document.getElementById("bugFile");
-  var file = fileInput.files && fileInput.files[0];
-  function submit(screenshotPath) {
-    fetch(SUPABASE_URL + "/rest/v1/bug_reports", {
-      method: "POST",
-      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-      body: JSON.stringify({
-        project_slug: bugState.slug,
-        project_title: bugState.title,
-        version_label: bugState.version || null,
-        category: bugState.cat,
-        message: message,
-        screenshot_path: screenshotPath || null
-      })
-    }).then(function (res) {
-      if (!res.ok) throw new Error("http " + res.status);
-      status.textContent = "Terima kasih! Laporanmu sudah terkirim dan akan diperiksa.";
-      status.className = "bug-status ok";
-      document.getElementById("bugMessage").value = "";
-      fileInput.value = "";
-      bugState.sending = false;
-      setTimeout(closeBugModal, 1800);
-    }).catch(function (err) {
-      if (err && /^http (400|401|403|409|429)/.test(err.message)) {
-        fail("Laporanmu belum bisa dikirim. Periksa isi laporanmu (tanpa tautan ya), lalu coba lagi nanti.");
-      } else {
-        fail("Gagal mengirim. Periksa koneksimu lalu coba lagi ya.");
-      }
-    });
-  }
-  if (file) {
-    if (file.size > 5 * 1024 * 1024) { fail("Tangkapan layarnya terlalu besar (maksimal 5 MB)."); return; }
-    var ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
-    var path = bugState.slug + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 10) + "." + ext;
-    fetch(SUPABASE_URL + "/storage/v1/object/bug-screenshots/" + path, {
-      method: "POST",
-      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": file.type || "application/octet-stream" },
-      body: file
-    }).then(function (res) {
-      if (!res.ok) throw new Error("http " + res.status);
-      submit(path);
-    }).catch(function () { fail("Gagal mengunggah tangkapan layar. Coba lagi, atau kirim tanpa lampiran."); });
-  } else {
-    submit(null);
-  }
 }
 
 var reqState = { sending: false, openedAt: 0 };
@@ -1531,7 +1386,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   initData();
-  initBugModal();
   initRequestModal();
   fetchDownloadCounts();
   initRealtime();
