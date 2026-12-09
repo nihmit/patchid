@@ -453,4 +453,4 @@ body { overflow-x: clip; }
 .badge.oncover.ready { top: 7px; left: 7px; padding: 3px; }
 .badge.oncover.ready .pulse { width: 6px; height: 6px; }
 .btn-duo { display: flex; gap: 10px; }
-.btn-duo .btn { flex: 1 1 0; margin-top: 0; }
+.btn-duo .btn { flex: 1 1 0; margin-top: 0; white-space: nowrap; font-size: 13px; padding-left: 2px; padding-right: 2px; }
