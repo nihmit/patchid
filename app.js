@@ -232,14 +232,20 @@ function testInfo(p) {
   var b = latestBuild(p);
   var version = rel ? rel.version_label : (b ? b.version_label : (p.slug === "brandish-the-dark-revenant" ? "v7" : ""));
   if (!version) return "";
-  if (rel) return "Uji main " + version + " lolos 6/6 modul.";
+  var recorded = rel && rel.playtest_pass_count != null ? rel.playtest_pass_count
+    : (b && b.playtest_pass_count != null ? b.playtest_pass_count : null);
+  if (recorded != null) {
+    if (recorded >= 6) return "Uji main " + version + " lolos 6/6 modul.";
+    if (recorded > 0) return "Uji main " + version + " lolos " + recorded + " dari 6 modul.";
+    return "Uji main " + version + " belum tercatat.";
+  }
   var groups = groupEvents(state.events).filter(function (g) {
     return g.cat === "playtest" && g.pid === p.id && g.version === version;
   });
   var pass = groups.reduce(function (n, g) { return n + g.pass; }, 0);
   var fail = groups.reduce(function (n, g) { return n + g.fail; }, 0);
   if (pass >= 6 && !fail) return "Uji main " + version + " lolos 6/6 modul.";
-  if (pass || fail) return "Uji main " + version + ": " + pass + " lolos" + (fail ? ", " + fail + " gagal" : "") + ".";
+  if (pass || fail) return "Uji main " + version + " lolos " + pass + " dari 6 modul" + (fail ? ", " + fail + " gagal" : "") + ".";
   return "Uji main " + version + " belum tercatat.";
 }
 function checksumBlock(d) {
