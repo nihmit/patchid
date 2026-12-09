@@ -169,28 +169,6 @@
   </div>
 </footer>
 
-<div class="bug-modal" id="bugModal" role="dialog" aria-modal="true" aria-labelledby="bugTitle" hidden>
-  <div class="bug-sheet">
-    <div class="bug-head">
-      <h3 id="bugTitle">Lapor bug</h3>
-      <button type="button" class="bug-close" id="bugClose" aria-label="Tutup">✕</button>
-    </div>
-    <p class="bug-game" id="bugGameLine"></p>
-    <div class="bug-cats" id="bugCats">
-      <button type="button" class="bug-cat sel" data-cat="teks-inggris">Teks Inggris tersisa</button>
-      <button type="button" class="bug-cat" data-cat="teks-luber">Teks luber</button>
-      <button type="button" class="bug-cat" data-cat="crash">Crash / macet</button>
-      <button type="button" class="bug-cat" data-cat="lainnya">Lainnya</button>
-    </div>
-    <textarea id="bugMessage" rows="4" maxlength="2000" placeholder="Di adegan atau menu mana? Ceritakan masalahnya…"></textarea>
-    <input type="text" id="bugWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;">
-    <label class="bug-file" id="bugFileLabel">Lampirkan tangkapan layar (opsional)
-      <input type="file" id="bugFile" accept="image/png,image/jpeg,image/webp">
-    </label>
-    <button type="button" class="btn primary bug-send" id="bugSend">Kirim laporan</button>
-    <p class="bug-status" id="bugStatus" role="status"></p>
-  </div>
-</div>
 <div class="bug-modal" id="reqModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle" hidden>
   <div class="bug-sheet">
     <div class="bug-head">
@@ -210,6 +188,6 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=72"></script>
+<script src="app.js?v=73"></script>
 </body>
 </html>
