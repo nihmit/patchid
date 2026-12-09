@@ -140,7 +140,7 @@ function displayTotal(p) {
 }
 function platformLabel(p) {
   var base = p.platform || "PSP";
-  var bits = ["USA"];
+  var bits = [p.region || "USA"];
   if (p.game_code) bits.push(p.game_code);
   return base + " (" + bits.join(", ") + ")";
 }
@@ -423,8 +423,8 @@ function gameCard(p, withDownload) {
     ml.appendChild(el("span", null, platformLabel(p)));
     var b = latestBuild(p);
     var rel = releaseOf(p);
-    var vlabel = rel ? rel.version_label : (b ? b.version_label : (p.slug === "brandish-the-dark-revenant" ? "v7" : "—"));
-    var vtext = "Patch " + vlabel;
+    var vlabel = rel ? rel.version_label : (b ? b.version_label : (p.slug === "brandish-the-dark-revenant" ? "v7" : ""));
+    var vtext = vlabel ? "Patch " + vlabel : "Patch belum dibangun";
     if (rel && rel.released_at) {
       var rd = witDate(rel.released_at);
       vtext += " · dirilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear();
@@ -1437,12 +1437,14 @@ function fromStatsJson() {
         "Crimson Gem Saga": "crimson-gem-saga", "Persona 3 Portable": "persona-3-portable",
         "Mystic Chronicles": "mystic-chronicles", "Brandish - The Dark Revenant": "brandish-the-dark-revenant",
         "Star Ocean - Second Evolution": "star-ocean-second-evolution", "Lunar - Silver Star Harmony": "lunar-silver-star-harmony",
-        "Brave Story - New Traveler": "brave-story-new-traveler"
+        "Brave Story - New Traveler": "brave-story-new-traveler",
+        "7th Dragon 2020": "7th-dragon-2020"
       };
       var slugToCode = {
         "crimson-gem-saga": "ULUS10400", "persona-3-portable": "ULUS10512", "mystic-chronicles": "NPUH10189",
         "brandish-the-dark-revenant": "NPUH10195", "star-ocean-second-evolution": "ULUS10375",
-        "lunar-silver-star-harmony": "ULUS10482", "brave-story-new-traveler": "ULUS10279"
+        "lunar-silver-star-harmony": "ULUS10482", "brave-story-new-traveler": "ULUS10279",
+        "7th-dragon-2020": "NPJH50459"
       };
       var projects = [], stats = [];
       sj.games.forEach(function (g, i) {
