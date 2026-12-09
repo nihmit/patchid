@@ -56,7 +56,8 @@ var GAME_LINKS = {
   "brandish-the-dark-revenant": "https://www.blueroms.ws/game/psp/brandish_the_dark_revenant",
   "star-ocean-second-evolution": "https://www.blueroms.ws/game/psp/star_ocean_second_evolution",
   "lunar-silver-star-harmony": "https://www.blueroms.ws/game/psp/lunar_silver_star_harmony",
-  "brave-story-new-traveler": "https://www.blueroms.ws/game/psp/brave_story_new_traveler"
+  "brave-story-new-traveler": "https://www.blueroms.ws/game/psp/brave_story_new_traveler",
+  "7th-dragon-2020": "https://www.romsgames.net/playstation-portable-rom-7th-dragon-2020/"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var COVER_SLIDESHOWS = {
