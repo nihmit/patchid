@@ -112,8 +112,13 @@ function fmtDate(iso) {
 function badge(status, label) {
   var b = el("span", "badge " + status);
   b.appendChild(el("span", "pulse"));
-  var text = status === "ready" ? "Sudah Rilis" : "Belum Rilis";
-  b.appendChild(document.createTextNode(text));
+  if (status === "ready") {
+    b.setAttribute("role", "img");
+    b.setAttribute("aria-label", "Sudah Rilis");
+    b.title = "Sudah Rilis";
+    return b;
+  }
+  b.appendChild(document.createTextNode("Belum Rilis"));
   return b;
 }
 function statsOf(p) { return state.stats[p.id] || {}; }
