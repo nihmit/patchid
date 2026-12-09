@@ -71,16 +71,16 @@
       "translated": 13556
     },
     {
-      "final": 0,
+      "final": 11721,
       "name": "7th Dragon 2020",
-      "note": "Penerjemahan berjalan: 0 dari 12.779 string diterjemahkan.",
-      "pct": 0,
-      "status": "working",
-      "statusLabel": "Sedang diterjemahkan",
-      "total": 12779,
-      "translated": 0
+      "note": "Patch v2 terverifikasi statis; menunggu uji main.",
+      "pct": 100,
+      "status": "testing",
+      "statusLabel": "Menunggu uji main",
+      "total": 11921,
+      "translated": 11921
     }
   ],
   "source": "Patch ID",
-  "updatedAt": "2026-12-09 12:52 WIT"
+  "updatedAt": "2026-12-10 07:03 WIT"
 }
