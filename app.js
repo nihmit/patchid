@@ -422,10 +422,16 @@ function gameCard(p, withDownload) {
   card.appendChild(cw);
 
   var body = el("div", "card-body");
-  var coverBadge = badge(p.status, p.status_label);
-  coverBadge.classList.add("oncover");
-  cw.appendChild(coverBadge);
   var titleRow = el("div", "title-row");
+  if (p.status === "ready") {
+    var nameDot = badge(p.status, p.status_label);
+    nameDot.classList.add("inname");
+    titleRow.appendChild(nameDot);
+  } else {
+    var coverBadge = badge(p.status, p.status_label);
+    coverBadge.classList.add("oncover");
+    cw.appendChild(coverBadge);
+  }
   titleRow.appendChild(el("h3", null, p.name));
   body.appendChild(titleRow);
 
