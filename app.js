@@ -483,16 +483,14 @@ function gameCard(p, withDownload) {
   var actions = el("div", "card-actions");
   var d = downloadData(p);
   var detailGroup = el("div", "detail-group");
-  if (withDownload && p.status === "ready" && d) {
-    var a = el("a", "btn primary", "Unduh patch xdelta");
-    a.href = d.url;
-    actions.appendChild(a);
-    detailGroup.appendChild(checksumBlock(d));
-  }
   var duo = null;
   if (withDownload && p.status === "ready" && d) {
     duo = el("div", "btn-duo");
+    var a = el("a", "btn", "Link patch");
+    a.href = d.url;
+    duo.appendChild(a);
     actions.appendChild(duo);
+    detailGroup.appendChild(checksumBlock(d));
   }
   if (GAME_LINKS[p.slug]) {
     var gameLink = el("a", "btn", "Link game");
