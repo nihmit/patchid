@@ -486,7 +486,7 @@ function gameCard(p, withDownload) {
   var duo = null;
   if (withDownload && p.status === "ready" && d) {
     duo = el("div", "btn-duo");
-    var a = el("a", "btn", "Unduh patch");
+    var a = el("a", "btn", "Link patch");
     a.href = d.url;
     duo.appendChild(a);
     actions.appendChild(duo);
