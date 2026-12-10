@@ -16,10 +16,11 @@ Patch ID adalah proyek terjemahan penggemar dan tidak berafiliasi dengan penerbi
 
 Patch yang sudah rilis dan siap diunduh di [website Patch ID](https://nihmit.github.io/patchid/):
 
+- **PoPoLoCrois v4**
 - **Mystic Chronicles v11**
 - **Brandish - The Dark Revenant v8**
 - **Lunar - Silver Star Harmony v4**
 - **Persona 3 Portable v6**
 - **Star Ocean - Second Evolution v8**
 
-Sedang dikerjakan: Brave Story - New Traveler, Crimson Gem Saga, Ys Seven.
+Sedang dikerjakan: 7th Dragon 2020, Crimson Gem Saga, Brave Story - New Traveler.
