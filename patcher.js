@@ -831,27 +831,57 @@ function initPatcher() {
   var busy = false;
   var resultUrl = null;
 
+  var toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "patcher-toggle";
+  toggleBtn.setAttribute("aria-expanded", "false");
+  var toggleName = document.createElement("span");
+  toggleName.className = "patcher-toggle-name";
+  toggleName.textContent = "Pilih game";
+  var toggleVer = document.createElement("span");
+  toggleVer.className = "patcher-ver";
+  toggleVer.hidden = true;
+  var toggleArrow = document.createElement("span");
+  toggleArrow.className = "patcher-arrow";
+  toggleArrow.textContent = "\u25BE";
+  toggleBtn.appendChild(toggleName); toggleBtn.appendChild(toggleVer); toggleBtn.appendChild(toggleArrow);
+  listEl.appendChild(toggleBtn);
+  var rowsWrap = document.createElement("div");
+  rowsWrap.className = "patcher-rows";
+  rowsWrap.hidden = true;
+  listEl.appendChild(rowsWrap);
+
+  function setOpen(open) {
+    rowsWrap.hidden = !open;
+    toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    toggleArrow.textContent = open ? "\u25B4" : "\u25BE";
+  }
+  toggleBtn.addEventListener("click", function () { setOpen(rowsWrap.hidden); });
+
   PATCHER_RELEASES.forEach(function (rel) {
-    var label = document.createElement("label");
-    label.className = "patcher-choice";
-    var radio = document.createElement("input");
-    radio.type = "radio"; radio.name = "patcher-game"; radio.value = rel.slug;
-    var text = document.createElement("span");
-    text.className = "patcher-choice-text";
+    var row = document.createElement("button");
+    row.type = "button";
+    row.className = "patcher-row";
     var name = document.createElement("span");
-    name.className = "patcher-choice-name";
-    name.textContent = rel.name + " " + rel.version;
-    var meta = document.createElement("span");
-    meta.className = "patcher-choice-meta";
-    meta.textContent = "Patch " + patcherFmtBytes(rel.xdeltaSize) + " · ISO asli " + patcherFmtBytes(rel.sourceSize);
-    text.appendChild(name); text.appendChild(meta);
-    label.appendChild(radio); label.appendChild(text);
-    radio.addEventListener("change", function () {
+    name.className = "patcher-row-name";
+    name.textContent = rel.name;
+    var ver = document.createElement("span");
+    ver.className = "patcher-ver";
+    ver.textContent = rel.version;
+    row.appendChild(name); row.appendChild(ver);
+    row.addEventListener("click", function () {
       selected = rel;
+      var rows = rowsWrap.querySelectorAll(".patcher-row");
+      rows.forEach(function (r) { r.classList.remove("selected"); });
+      row.classList.add("selected");
+      toggleName.textContent = rel.name;
+      toggleVer.textContent = rel.version;
+      toggleVer.hidden = false;
+      setOpen(false);
       refreshStart();
-      setStatus("Patch " + rel.name + " " + rel.version + " dipilih. Sekarang pilih ISO asli " + rel.name + " milikmu.", "");
+      setStatus(rel.name + " " + rel.version + " dipilih. Sekarang pilih ISO asli " + rel.name + " milikmu.", "");
     });
-    listEl.appendChild(label);
+    rowsWrap.appendChild(row);
   });
 
   function setStatus(msg, kind) {
