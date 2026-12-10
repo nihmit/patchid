@@ -863,7 +863,9 @@ function initPatcher() {
   }
   toggleBtn.addEventListener("click", function () { setOpen(rowsWrap.hidden); });
 
-  PATCHER_RELEASES.forEach(function (rel) {
+  function renderReleases(list) {
+    rowsWrap.textContent = "";
+    list.forEach(function (rel) {
     var row = document.createElement("button");
     row.type = "button";
     row.className = "patcher-row";
@@ -887,7 +889,47 @@ function initPatcher() {
       setStatus(rel.name + " " + rel.version + " dipilih. Sekarang pilih ISO asli " + rel.name + " milikmu.", "");
     });
     rowsWrap.appendChild(row);
-  });
+    });
+  }
+  renderReleases(PATCHER_RELEASES);
+
+  /* Daftar otomatis: rilis terbaru per game dari data publik yang sama
+     dengan kartu unduhan. Rilis baru otomatis muncul sesudah sinkronisasi;
+     berkas xdelta tetap dilayani dari domain ini (assets/patches/). */
+  (async function () {
+    try {
+      var base = "https://bwjjikmoumacnkybpmvz.supabase.co/rest/v1/";
+      var key = "sb_publishable_zFK9s9Yi2jelI5gMr_XYfw_3Blygmvc";
+      var hdr = { headers: { apikey: key } };
+      var relResp = await fetch(base + "releases?select=project_id,version_label,file_name,file_size,md5_patch,md5_source_iso,crc32_patched_iso,source_iso_size,released_at&published=eq.true&order=released_at.desc", hdr);
+      var projResp = await fetch(base + "projects?select=id,slug,name", hdr);
+      if (!relResp.ok || !projResp.ok) return;
+      var rels = await relResp.json();
+      var projs = await projResp.json();
+      var byId = {};
+      projs.forEach(function (p) { byId[p.id] = p; });
+      var seen = {};
+      var list = [];
+      for (var i = 0; i < rels.length; i++) {
+        var r = rels[i];
+        if (seen[r.project_id]) continue;
+        seen[r.project_id] = true;
+        var p = byId[r.project_id];
+        if (!p || !r.file_name || !r.md5_source_iso || !r.crc32_patched_iso || !r.source_iso_size) continue;
+        var url = "assets/patches/" + r.file_name;
+        var head = await fetch(url, { method: "HEAD" }).catch(function () { return null; });
+        if (!head || !head.ok) continue;
+        list.push({
+          slug: p.slug, name: p.name, version: r.version_label,
+          xdeltaUrl: url, xdeltaSize: r.file_size, xdeltaMd5: r.md5_patch,
+          sourceMd5: r.md5_source_iso, sourceSize: r.source_iso_size,
+          targetCrc32: r.crc32_patched_iso,
+          outputName: p.name.replace(/[^A-Za-z0-9]+/g, "") + "_Indonesia_" + r.version_label + ".iso"
+        });
+      }
+      if (list.length) renderReleases(list);
+    } catch (e) { /* daftar tertanam tetap dipakai */ }
+  })();
 
   function setStatus(msg, kind) {
     statusEl.textContent = msg;
