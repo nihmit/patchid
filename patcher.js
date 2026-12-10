@@ -778,27 +778,27 @@ if (typeof module !== "undefined" && module.exports) {
 /* ================= Antarmuka patcher (browser) ================= */
 var PATCHER_RELEASES = [
   { slug: "mystic-chronicles", name: "Mystic Chronicles", version: "v11",
-    xdeltaUrl: "https://github.com/nihmit/patchid/releases/download/mystic-v11/Mystic_ID_v11.xdelta",
+    xdeltaUrl: "assets/patches/Mystic_ID_v11.xdelta",
     xdeltaSize: 8724834, xdeltaMd5: "7fb15b2329f30d9dd974e5dbae8bdc69",
     sourceMd5: "e5e21ca5bc966878d859c32dee058908", sourceSize: 207257600,
     targetCrc32: "1749619d", outputName: "MysticChronicles_Indonesia_Full_v11.iso" },
   { slug: "brandish-the-dark-revenant", name: "Brandish - The Dark Revenant", version: "v8",
-    xdeltaUrl: "https://github.com/nihmit/patchid/releases/download/brandish-v8/Brandish_ID_v8.xdelta",
+    xdeltaUrl: "assets/patches/Brandish_ID_v8.xdelta",
     xdeltaSize: 1955167, xdeltaMd5: "55cc98316b8c7921d0bfbb0e9bf279ff",
     sourceMd5: "e1917af29b9f1bd71dab6a975416ad78", sourceSize: 399835136,
     targetCrc32: "883ac659", outputName: "Brandish_Indonesia_Full_v8.iso" },
   { slug: "lunar-silver-star-harmony", name: "Lunar - Silver Star Harmony", version: "v4",
-    xdeltaUrl: "https://github.com/nihmit/patchid/releases/download/lunar-v4/LunarSilverStarHarmony_Indonesia_v4.xdelta",
+    xdeltaUrl: "assets/patches/LunarSilverStarHarmony_Indonesia_v4.xdelta",
     xdeltaSize: 5594014, xdeltaMd5: "500e90b5ded3c827ac14488c1b989ca3",
     sourceMd5: "8060253a45b50acc5bc088eba69b86d7", sourceSize: 978845696,
     targetCrc32: "6a9149b1", outputName: "Lunar_SilverStarHarmony_ID_v4.iso" },
   { slug: "persona-3-portable", name: "Persona 3 Portable", version: "v6",
-    xdeltaUrl: "https://github.com/nihmit/patchid/releases/download/persona3-v6/Persona3Portable_Indonesia_v6.xdelta",
+    xdeltaUrl: "assets/patches/Persona3Portable_Indonesia_v6.xdelta",
     xdeltaSize: 16314019, xdeltaMd5: "d5fa2493495d20a201a2589552fb7303",
     sourceMd5: "72c194c04fbd2657acb418413c0de873", sourceSize: 1321861120,
     targetCrc32: "42b72989", outputName: "Persona3Portable_Indonesia_Full_v6.iso" },
   { slug: "star-ocean-second-evolution", name: "Star Ocean - Second Evolution", version: "v8",
-    xdeltaUrl: "https://github.com/nihmit/patchid/releases/download/star-ocean-v8/StarOceanSE_ID_v8.xdelta",
+    xdeltaUrl: "assets/patches/StarOceanSE_ID_v8.xdelta",
     xdeltaSize: 35618495, xdeltaMd5: "c79c75d60a785807932a3b9e1eac28e9",
     sourceMd5: "b5a7e82a0d01786b905a870a8d512b64", sourceSize: 1439825920,
     targetCrc32: "5f1b4abe", outputName: "StarOcean_Indonesia_v8.iso" }
@@ -885,7 +885,9 @@ function initPatcher() {
       /* 1. Unduh xdelta resmi (satu-satunya unduhan; ISO tidak dikirim ke mana pun). */
       setStatus("Mengunduh patch " + rel.name + " " + rel.version + "…", "");
       setProgress(0);
-      var resp = await fetch(rel.xdeltaUrl);
+      var resp;
+      try { resp = await fetch(rel.xdeltaUrl); }
+      catch (e) { throw new Error("Patch gagal diunduh. Periksa koneksimu lalu coba lagi."); }
       if (!resp.ok) throw new Error("Gagal mengunduh patch (HTTP " + resp.status + "). Periksa koneksimu lalu coba lagi.");
       var deltaBuf = await resp.arrayBuffer();
       var delta = new Uint8Array(deltaBuf);
