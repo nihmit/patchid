@@ -483,9 +483,9 @@ body { overflow-x: clip; }
 .patcher-row.selected { background: rgba(139,92,246,.14); box-shadow: inset 3px 0 0 var(--primary); }
 .patcher-row.selected .patcher-ver { background: var(--primary); color: #fff; }
 .patcher-row-name { min-width: 0; overflow-wrap: anywhere; }
-.patcher-file-btn { cursor: pointer; }
+.patcher-file-btn { cursor: pointer; width: 100%; padding: .8rem 1rem; }
 .patcher-file-name { color: var(--muted); font-size: .9rem; margin: .45rem 0 0; overflow-wrap: anywhere; }
-.patcher-start { margin-top: .2rem; }
+.patcher-start { margin-top: .2rem; width: 100%; padding: .8rem 1rem; font-size: 1rem; }
 .patcher-start:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
 .patcher-bar {
   height: 10px; border-radius: 999px; background: var(--card-2);
