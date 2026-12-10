@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://nihmit.github.io/patchid/assets/og-image.png">
 <meta property="og:url" content="https://nihmit.github.io/patchid/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=60">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -123,6 +123,32 @@
       </div>
     </section>
 
+    <section class="block" id="patcher">
+      <div class="section-head">
+        <div>
+          <h2>Pasang Patch di Browser</h2>
+        </div>
+      </div>
+      <div class="info-card patcher-card">
+        <p class="patcher-intro">Pasang patch langsung di halaman ini, tanpa memasang UniPatcher. ISO-mu <strong>tetap di perangkatmu</strong> — tidak diunggah ke mana pun. Yang diunduh hanya berkas patch resminya. Cara UniPatcher di atas tetap bisa dipakai.</p>
+        <p class="patcher-step-label">1. Pilih patch</p>
+        <div class="patcher-list" id="patcher-list" role="radiogroup" aria-label="Pilih patch"></div>
+        <p class="patcher-step-label">2. Pilih ISO asli milikmu</p>
+        <label class="btn patcher-file-btn" for="patcher-file">Pilih berkas ISO</label>
+        <input type="file" id="patcher-file" accept=".iso" hidden>
+        <p class="patcher-file-name" id="patcher-file-name">Belum ada ISO dipilih</p>
+        <p class="patcher-step-label">3. Pasang patch</p>
+        <button type="button" class="btn primary patcher-start" id="patcher-start" disabled>Pasang Patch</button>
+        <div class="patcher-bar" id="patcher-bar" hidden><div class="patcher-bar-fill" id="patcher-bar-fill"></div></div>
+        <p class="patcher-status" id="patcher-status" role="status">Pilih patch dan ISO-mu untuk mulai.</p>
+        <div class="patcher-result" id="patcher-result" hidden>
+          <p class="patcher-result-info" id="patcher-result-info"></p>
+          <a class="btn primary patcher-download" id="patcher-download" href="#" download>Unduh ISO Hasil Patch</a>
+          <p class="patcher-note">Buka berkas hasil itu di PPSSPP dan mulai bermain. Simpan ISO aslimu sebagai cadangan.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="block" id="faq">
       <div class="section-head">
         <div>
@@ -189,5 +215,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="app.js?v=79"></script>
+<script src="patcher.js?v=1"></script>
 </body>
 </html>
