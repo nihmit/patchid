@@ -1,86 +1,96 @@
 {
-  "games": [
-    {
-      "final": 6083,
-      "name": "Crimson Gem Saga",
-      "note": "Patch v9 terverifikasi statis; uji main belum tercatat.",
-      "pct": 100,
-      "status": "testing",
-      "statusLabel": "Menunggu uji main",
-      "total": 6083,
-      "translated": 6083
-    },
-    {
-      "final": 129229,
-      "name": "Persona 3 Portable",
-      "note": "Patch v6 lolos uji main; unduh di kartu atas.",
-      "pct": 100,
-      "status": "ready",
-      "statusLabel": "Siap unduh",
-      "total": 129231,
-      "translated": 129229
-    },
-    {
-      "final": 18660,
-      "name": "Mystic Chronicles",
-      "note": "Patch v11 sudah rilis (uji main 5/6 modul lolos); unduh di kartu atas.",
-      "pct": 100,
-      "status": "ready",
-      "statusLabel": "Siap unduh",
-      "total": 18660,
-      "translated": 18660
-    },
-    {
-      "final": 2653,
-      "name": "Brandish - The Dark Revenant",
-      "note": "Patch v8 lolos uji main; unduh di kartu atas.",
-      "pct": 100,
-      "status": "ready",
-      "statusLabel": "Siap unduh",
-      "total": 2653,
-      "translated": 2653
-    },
-    {
-      "final": 131545,
-      "name": "Star Ocean - Second Evolution",
-      "note": "Patch v8 lolos uji main; unduh di kartu atas.",
-      "pct": 100,
-      "status": "ready",
-      "statusLabel": "Siap unduh",
-      "total": 131545,
-      "translated": 131545
-    },
-    {
-      "final": 13663,
-      "name": "Lunar - Silver Star Harmony",
-      "note": "Patch v4 lolos uji main; unduh di kartu atas.",
-      "pct": 100,
-      "status": "ready",
-      "statusLabel": "Siap unduh",
-      "total": 13663,
-      "translated": 13663
-    },
-    {
-      "final": 13556,
-      "name": "Brave Story - New Traveler",
-      "note": "Patch v5 selesai dibangun dan terverifikasi statis; menunggu uji main.",
-      "pct": 100,
-      "status": "testing",
-      "statusLabel": "Menunggu uji main",
-      "total": 13556,
-      "translated": 13556
-    },
-    {
-      "final": 11721,
-      "name": "7th Dragon 2020",
-      "note": "Patch v2 terverifikasi statis; menunggu uji main.",
-      "pct": 100,
-      "status": "testing",
-      "statusLabel": "Menunggu uji main",
-      "total": 11921,
-      "translated": 11921
-    }
-  ],
-  "source": "Patch ID",
-  "updatedAt": "2026-12-10 07:03 WIT"
+ "games": [
+  {
+   "name": "Crimson Gem Saga",
+   "pct": 100,
+   "translated": 6083,
+   "total": 6083,
+   "final": 6083,
+   "status": "testing",
+   "statusLabel": "Menunggu uji main",
+   "note": "Patch v9 terverifikasi statis; uji main belum tercatat."
+  },
+  {
+   "name": "Persona 3 Portable",
+   "pct": 100,
+   "translated": 129229,
+   "total": 129231,
+   "final": 129229,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v6 lolos uji main; unduh di kartu atas."
+  },
+  {
+   "name": "Mystic Chronicles",
+   "pct": 100,
+   "translated": 18660,
+   "total": 18660,
+   "final": 18660,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v11 sudah rilis (uji main 5/6 modul lolos); unduh di kartu atas. Patch v13 belum lolos uji boot (masih berhenti di dialog Memory Stick sebelum layar judul); audit akar masalah dan perbaikan berjalan. Patch ID mencatat 18.660/18.660 baris diterjemahkan (Final 18.660 dan Draf 0); 0 baris belum diterjemahkan."
+  },
+  {
+   "name": "Brandish - The Dark Revenant",
+   "pct": 100,
+   "translated": 2653,
+   "total": 2653,
+   "final": 2653,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v8 lolos uji main; unduh di kartu atas. Patch v14: uji main tercatat 1/6 modul PASS; modul tersisa menunggu perbaikan dan uji ulang."
+  },
+  {
+   "name": "Star Ocean - Second Evolution",
+   "pct": 100,
+   "translated": 131545,
+   "total": 131545,
+   "final": 131545,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v8 lolos uji main; unduh di kartu atas."
+  },
+  {
+   "name": "Lunar - Silver Star Harmony",
+   "pct": 100,
+   "translated": 13663,
+   "total": 13663,
+   "final": 13663,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v4 lolos uji main; unduh di kartu atas."
+  },
+  {
+   "name": "Brave Story - New Traveler",
+   "pct": 100,
+   "translated": 13556,
+   "total": 13556,
+   "final": 13556,
+   "status": "testing",
+   "statusLabel": "Menunggu uji main",
+   "note": "Patch v5 menunggu uji main terfokus; patch v4 sebelumnya lolos uji main 6/6 modul. Belum rilis."
+  },
+  {
+   "name": "7th Dragon 2020",
+   "pct": 100,
+   "translated": 11921,
+   "total": 11921,
+   "final": 11721,
+   "status": "testing",
+   "statusLabel": "Uji main sebagian",
+   "note": "Patch v2: uji main tercatat 5/6 modul PASS; menunggu modul tersisa."
+  },
+  {
+   "name": "PoPoLoCrois",
+   "pct": 100,
+   "translated": 39413,
+   "total": 39413,
+   "final": 38247,
+   "status": "testing",
+   "statusLabel": "Menunggu uji main",
+   "note": "Penerjemahan berjalan: 39.413 dari 39.413 string diterjemahkan."
+  }
+ ],
+ "source": "Patch ID (salinan uji Phase 7)",
+ "updatedAt": "2026-12-10T19:30:00+09:00"
 }

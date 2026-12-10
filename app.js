@@ -13,7 +13,7 @@ var CACHE_KEY = "patchid-live-cache-v1";
    tabel releases tidak terjangkau. */
 var DOWNLOADS_FALLBACK = {
   "star-ocean-second-evolution": {
-    version: "v8", size: "35,62 MB (xdelta)",
+    version: "v8", size: "33,97 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/star-ocean-v8/StarOceanSE_ID_v8.xdelta",
     md5Patch: "c79c75d60a785807932a3b9e1eac28e9", crc32: "5f1b4abe",
     md5Iso: "b5a7e82a0d01786b905a870a8d512b64",
@@ -27,25 +27,40 @@ var DOWNLOADS_FALLBACK = {
     extraNote: "Catatan: sebagian tanda tanya dialog dipertahankan sesuai batas byte game."
   },
   "lunar-silver-star-harmony": {
-    version: "v3", size: "5,34 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta",
-    md5Patch: "7c1d8ecc5daa06b4cd877543022e8c21", crc32: "d612e3fe",
+    version: "v4", size: "5,33 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/lunar-v4/LunarSilverStarHarmony_Indonesia_v4.xdelta",
+    md5Patch: "500e90b5ded3c827ac14488c1b989ca3", crc32: "6a9149b1",
     md5Iso: "8060253a45b50acc5bc088eba69b86d7",
     extraNote: "Catatan: logo judul dan ikon universal tetap asli; video tanpa subtitle tidak diubah."
+  },
+  "brandish-the-dark-revenant": {
+    version: "v8", size: "1,86 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/brandish-v8/Brandish_ID_v8.xdelta",
+    md5Patch: "55cc98316b8c7921d0bfbb0e9bf279ff", crc32: "883ac659",
+    md5Iso: "e1917af29b9f1bd71dab6a975416ad78"
+  },
+  "mystic-chronicles": {
+    version: "v11", size: "8,32 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/mystic-v11/Mystic_ID_v11.xdelta",
+    md5Patch: "7fb15b2329f30d9dd974e5dbae8bdc69", crc32: "1749619d",
+    md5Iso: "e5e21ca5bc966878d859c32dee058908"
   }
 };
 
 /* Jumlah unduhan GitHub Releases. Nilai cadangan ini terverifikasi dari
-   GitHub API pada 7 Desember 2026 pukul 15.41 WIT dan hanya dipakai bila
+   GitHub pada 10 Desember 2026 pukul 19.45 WIT (uji Phase 7) dan hanya dipakai bila
    API tidak terjangkau; kunci tag/aset memastikan angka tidak berpindah
    ke rilis lain. */
 var GITHUB_RELEASES_API = "https://api.github.com/repos/nihmit/patchid/releases?per_page=100";
 var DOWNLOAD_COUNT_FALLBACK = {
-  "star-ocean-v8/StarOceanSE_ID_v8.xdelta": 7,
-  "star-ocean-v1/StarOcean_Indonesia_v1.xdelta": 14,
-  "persona3-v6/Persona3Portable_Indonesia_v6.xdelta": 1,
+  "mystic-v11/Mystic_ID_v11.xdelta": 7,
+  "brandish-v8/Brandish_ID_v8.xdelta": 9,
+  "persona3-v6/Persona3Portable_Indonesia_v6.xdelta": 5,
   "persona3-v3/Persona3Portable_Indonesia_v3.xdelta": 15,
-  "lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta": 49
+  "lunar-v4/LunarSilverStarHarmony_Indonesia_v4.xdelta": 14,
+  "lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta": 49,
+  "star-ocean-v8/StarOceanSE_ID_v8.xdelta": 13,
+  "star-ocean-v1/StarOcean_Indonesia_v1.xdelta": 14
 };
 
 /* Halaman game PSP yang cocok dengan versi/serial patch Patch ID. */
@@ -1219,7 +1234,10 @@ function renderAll() {
   renderEvents();
   settleAnchor();
   var upd = document.getElementById("stats-updated");
-  if (upd) upd.textContent = "Data Patch ID · diperbarui " + fmtDate(state.lastSync) + ".";
+  if (upd) {
+    var staleUpd = state.source !== "supabase" || (state.lastSync && (Date.now() - new Date(state.lastSync).getTime() > 3600000));
+    upd.textContent = "Data Patch ID · diperbarui " + fmtDate(state.lastSync) + (staleUpd ? " (data mungkin basi; data langsung tidak terjangkau atau sinkron terakhir sudah lama)." : ".");
+  }
 }
 
 function showError(msg) {
@@ -1310,13 +1328,13 @@ function fromStatsJson() {
         "Mystic Chronicles": "mystic-chronicles", "Brandish - The Dark Revenant": "brandish-the-dark-revenant",
         "Star Ocean - Second Evolution": "star-ocean-second-evolution", "Lunar - Silver Star Harmony": "lunar-silver-star-harmony",
         "Brave Story - New Traveler": "brave-story-new-traveler",
-        "7th Dragon 2020": "7th-dragon-2020"
+        "7th Dragon 2020": "7th-dragon-2020", "PoPoLoCrois": "popolocrois"
       };
       var slugToCode = {
         "crimson-gem-saga": "ULUS10400", "persona-3-portable": "ULUS10512", "mystic-chronicles": "NPUH10189",
         "brandish-the-dark-revenant": "NPUH10195", "star-ocean-second-evolution": "ULUS10375",
         "lunar-silver-star-harmony": "ULUS10482", "brave-story-new-traveler": "ULUS10279",
-        "7th-dragon-2020": "NPJH50459"
+        "7th-dragon-2020": "NPJH50459", "popolocrois": "ULUS10018"
       };
       var projects = [], stats = [];
       sj.games.forEach(function (g, i) {
