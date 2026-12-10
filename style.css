@@ -44,7 +44,9 @@ a { color: #C4B5FD; }
   font-weight: 800; font-size: .8rem; letter-spacing: .02em; color: #fff;
   box-shadow: 0 6px 16px rgba(139,92,246,.4);
 }
-.logo-text { font-weight: 800; letter-spacing: .06em; font-size: 1.05rem; }
+.logo-text { font-weight: 800; letter-spacing: .06em; font-size: 1.05rem; color: #fff; text-shadow: 0 0 6px rgba(139,92,246,.9), 0 0 18px rgba(139,92,246,.6), 0 0 34px rgba(139,92,246,.35); animation: logo-neon 3s linear infinite; }
+@keyframes logo-neon { 0%,100% { opacity: 1; } 92% { opacity: 1; } 93% { opacity: .55; } 94% { opacity: 1; } 96% { opacity: .7; } 97% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .logo-text { animation: none; } }
 .logo-text span { color: var(--primary); }
 .main-nav { display: flex; gap: 1.4rem; }
 .main-nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; }
