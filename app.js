@@ -1113,107 +1113,6 @@ function groupEvents(events) {
   groups.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
   return groups;
 }
-var activityFilter = "all";
-var tlAuto = { timer: null, resumeTimer: null, paused: false };
-function tlStartAutoScroll(box) {
-  if (!box) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  if (tlAuto.timer) clearInterval(tlAuto.timer);
-  tlAuto.paused = false;
-  tlAuto.timer = setInterval(function () {
-    if (tlAuto.paused) return;
-    if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) {
-      tlAuto.paused = true;
-      tlAuto.resumeTimer = setTimeout(function () {
-        box.scrollTo({ top: 0, behavior: "smooth" });
-        setTimeout(function () { tlAuto.paused = false; }, 900);
-      }, 1400);
-      return;
-    }
-    box.scrollTop += 1;
-  }, 30);
-  function pause() {
-    tlAuto.paused = true;
-    if (tlAuto.resumeTimer) clearTimeout(tlAuto.resumeTimer);
-    tlAuto.resumeTimer = setTimeout(function () { tlAuto.paused = false; }, 3000);
-  }
-  box.addEventListener("pointerdown", pause);
-  box.addEventListener("wheel", pause, { passive: true });
-  box.addEventListener("touchstart", pause, { passive: true });
-  box.addEventListener("mouseenter", pause);
-  box.addEventListener("focusin", pause);
-  box.addEventListener("toggle", pause, true);
-}
-function renderEvents() {
-  var list = document.getElementById("activity-list");
-  if (!list) return;
-  list.textContent = "";
-  if (!state.events.length) {
-    list.appendChild(el("p", "small", "Belum ada aktivitas tercatat."));
-    return;
-  }
-  var allGroups = groupEvents(state.events).filter(function (g) { return g.cat !== "playtest"; });
-  var counts = { all: allGroups.length, progress: 0, buildrelease: 0 };
-  allGroups.forEach(function (g) {
-    if (g.cat === "progress") counts.progress++;
-    else counts.buildrelease++;
-  });
-  var filters = el("div", "activity-filters");
-  [["all", "Semua"], ["progress", "Terjemahan"], ["buildrelease", "Build & rilis"]].forEach(function (f) {
-    var b = el("button", "chip" + (activityFilter === f[0] ? " active" : ""), f[1] + " (" + counts[f[0]] + ")");
-    b.type = "button";
-    b.addEventListener("click", function () { activityFilter = f[0]; renderEvents(); });
-    filters.appendChild(b);
-  });
-  list.appendChild(filters);
-  var groups = allGroups.filter(function (g) {
-    if (activityFilter === "all") return true;
-    if (activityFilter === "buildrelease") return g.cat === "build" || g.cat === "release";
-    return g.cat === activityFilter;
-  });
-  if (!groups.length) {
-    list.appendChild(el("p", "small", "Tidak ada aktivitas pada kategori ini."));
-    return;
-  }
-  var box = el("div", "tl-scroll");
-  box.setAttribute("tabindex", "0");
-  box.setAttribute("aria-label", "Daftar aktivitas, bergulir otomatis; gulir manual untuk membaca");
-  list.appendChild(box);
-  var lastDay = "";
-  groups.forEach(function (g) {
-    if (g.day !== lastDay) {
-      lastDay = g.day;
-      box.appendChild(el("div", "tl-day", dayLabel(g.at)));
-    }
-    var proj = state.projects.filter(function (p) { return p.id === g.pid; })[0];
-    var row = el("div", "tl-row");
-    row.appendChild(el("span", "tl-dot " + g.kind));
-    var main = el("div", "tl-main");
-    var head = el("div", "tl-head");
-    head.appendChild(el("span", "tl-title", g.title));
-    head.appendChild(el("span", "tl-time", g.timeLabel != null ? g.timeLabel : timeLabel(g.at)));
-    main.appendChild(head);
-    main.appendChild(el("div", "tl-sub", g.sub));
-    if (g.chips && g.chips.length) {
-      var chips = el("div", "tl-chips");
-      g.chips.forEach(function (c) {
-        chips.appendChild(el("span", "tl-chip " + (c.ok ? "ok" : "bad"), c.label + (c.ok ? " ✓" : " ✗")));
-      });
-      main.appendChild(chips);
-    }
-    if (g.details && g.details.length) {
-      var det = el("details", "tl-details");
-      det.appendChild(el("summary", null, "Lihat catatan uji"));
-      g.details.forEach(function (d) { det.appendChild(el("p", null, d)); });
-      main.appendChild(det);
-    }
-    row.appendChild(main);
-    box.appendChild(row);
-  });
-  tlStartAutoScroll(box);
-}
-
-var anchorSettled = false;
 function settleAnchor() {
   if (anchorSettled) return;
   anchorSettled = true;
@@ -1233,7 +1132,6 @@ function renderAll() {
   renderLiveStrip();
   renderDownloads();
   renderProgress();
-  renderEvents();
   settleAnchor();
   var upd = document.getElementById("stats-updated");
   if (upd) {
