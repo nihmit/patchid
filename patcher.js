@@ -777,6 +777,11 @@ if (typeof module !== "undefined" && module.exports) {
 
 /* ================= Antarmuka patcher (browser) ================= */
 var PATCHER_RELEASES = [
+  { slug: "popolocrois", name: "PoPoLoCrois", version: "v4",
+    xdeltaUrl: "assets/patches/PoPoLoCrois_ID_v4.xdelta",
+    xdeltaSize: 3737544, xdeltaMd5: "b38cbe37f8cbe8fc042e25769aff7de9",
+    sourceMd5: "2881ef285d3ad2233237d7aa912155c5", sourceSize: 1259372544,
+    targetCrc32: "6b4c9de3", outputName: "PoPoLoCrois_Indonesia_Full_v4.iso" },
   { slug: "mystic-chronicles", name: "Mystic Chronicles", version: "v11",
     xdeltaUrl: "assets/patches/Mystic_ID_v11.xdelta",
     xdeltaSize: 8724834, xdeltaMd5: "7fb15b2329f30d9dd974e5dbae8bdc69",
