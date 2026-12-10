@@ -72,7 +72,8 @@ var GAME_LINKS = {
   "star-ocean-second-evolution": "https://www.blueroms.ws/game/psp/star_ocean_second_evolution",
   "lunar-silver-star-harmony": "https://www.blueroms.ws/game/psp/lunar_silver_star_harmony",
   "brave-story-new-traveler": "https://www.blueroms.ws/game/psp/brave_story_new_traveler",
-  "7th-dragon-2020": "https://www.romsgames.net/playstation-portable-rom-7th-dragon-2020/"
+  "7th-dragon-2020": "https://www.romsgames.net/playstation-portable-rom-7th-dragon-2020/",
+  "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var COVER_SLIDESHOWS = {
@@ -81,7 +82,8 @@ var COVER_SLIDESHOWS = {
   "lunar-silver-star-harmony": ["assets/lunar-shot-1.jpg", "assets/lunar-shot-2.jpg", "assets/lunar-shot-3.jpg"],
   "brandish-the-dark-revenant": ["assets/brandish-shot-1.jpg", "assets/brandish-shot-2.jpg", "assets/brandish-shot-3.jpg"],
   "mystic-chronicles": ["assets/mystic-shot-1.jpg", "assets/mystic-shot-2.jpg", "assets/mystic-shot-3.jpg"],
-  "7th-dragon-2020": ["assets/7th-dragon-shot-1.jpg", "assets/7th-dragon-shot-2.jpg", "assets/7th-dragon-shot-3.jpg", "assets/7th-dragon-shot-4.jpg", "assets/7th-dragon-shot-5.jpg"]
+  "7th-dragon-2020": ["assets/7th-dragon-shot-1.jpg", "assets/7th-dragon-shot-2.jpg", "assets/7th-dragon-shot-3.jpg", "assets/7th-dragon-shot-4.jpg", "assets/7th-dragon-shot-5.jpg"],
+  "popolocrois": ["assets/popolocrois-shot-1.jpg", "assets/popolocrois-shot-2.jpg", "assets/popolocrois-shot-3.jpg", "assets/popolocrois-shot-4.jpg", "assets/popolocrois-shot-5.jpg"]
 };
 /* Tampilkan slide tertentu pada satu slideshow. */
 function showSlide(cw, idx) {
