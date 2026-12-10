@@ -454,3 +454,43 @@ body { overflow-x: clip; }
 .badge.oncover.ready .pulse { width: 6px; height: 6px; }
 .btn-duo { display: flex; gap: 10px; }
 .btn-duo .btn { flex: 1 1 0; margin-top: 0; white-space: nowrap; font-size: 13px; padding-left: 2px; padding-right: 2px; }
+
+/* Patcher browser */
+.patcher-card { overflow-wrap: anywhere; }
+.patcher-intro { margin-top: 0; color: var(--muted); }
+.patcher-intro strong { color: var(--text); }
+.patcher-step-label { font-weight: 800; margin: 1.1rem 0 .5rem; }
+.patcher-list { display: grid; gap: .5rem; }
+.patcher-choice {
+  display: flex; align-items: center; gap: .7rem;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--card-2); padding: .65rem .8rem; cursor: pointer;
+}
+.patcher-choice:hover { border-color: var(--primary); }
+.patcher-choice:has(input:checked) { border-color: var(--primary); background: rgba(139,92,246,.12); }
+.patcher-choice input { accent-color: var(--primary); width: 1.05rem; height: 1.05rem; flex: 0 0 auto; }
+.patcher-choice-text { display: grid; min-width: 0; }
+.patcher-choice-name { font-weight: 700; overflow-wrap: anywhere; }
+.patcher-choice-meta { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.patcher-file-btn { cursor: pointer; }
+.patcher-file-name { color: var(--muted); font-size: .9rem; margin: .45rem 0 0; overflow-wrap: anywhere; }
+.patcher-start { margin-top: .2rem; }
+.patcher-start:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.patcher-bar {
+  height: 10px; border-radius: 999px; background: var(--card-2);
+  border: 1px solid var(--border); margin-top: .9rem; overflow: hidden;
+}
+.patcher-bar-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width .25s ease;
+}
+.patcher-status { margin: .7rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.patcher-status.ok { color: var(--success); }
+.patcher-status.error { color: #FCA5A5; }
+.patcher-result { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+.patcher-result-info { margin: 0 0 .7rem; overflow-wrap: anywhere; }
+.patcher-note { color: var(--muted); font-size: .9rem; margin: .6rem 0 0; }
+@media (min-width: 640px) {
+  .patcher-list { grid-template-columns: 1fr 1fr; }
+}
