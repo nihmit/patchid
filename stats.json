@@ -8,7 +8,7 @@
    "final": 6083,
    "status": "testing",
    "statusLabel": "Menunggu uji main",
-   "note": "Patch v9 terverifikasi statis; uji main belum tercatat."
+   "note": "Patch v13 terverifikasi statis; uji main belum tercatat."
   },
   {
    "name": "Persona 3 Portable",
@@ -86,11 +86,11 @@
    "translated": 39413,
    "total": 39413,
    "final": 38247,
-   "status": "testing",
-   "statusLabel": "Menunggu uji main",
-   "note": "Penerjemahan berjalan: 39.413 dari 39.413 string diterjemahkan."
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v4 sudah rilis (uji main 5/6 modul lolos); unduh di kartu atas."
   }
  ],
- "source": "Patch ID (salinan uji Phase 7)",
- "updatedAt": "2026-12-10T19:30:00+09:00"
+ "source": "Patch ID",
+ "updatedAt": "2026-12-11 07:03 WIT"
 }
