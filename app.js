@@ -469,9 +469,7 @@ function gameCard(p, withDownload) {
   var nameH = el("h3");
   nameH.appendChild(nameLink);
   titleRow.appendChild(nameH);
-  var nameChev = el("span", "game-chev", "›");
-  nameChev.setAttribute("aria-hidden", "true");
-  titleRow.appendChild(nameChev);
+
   body.appendChild(titleRow);
 
   if (!withDownload) {
