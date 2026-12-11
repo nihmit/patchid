@@ -209,6 +209,9 @@ section.block { padding: 2rem 0 .6rem; }
 .note { color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .card-actions { margin-top: auto; padding-top: .4rem; display: flex; flex-direction: column; gap: .55rem; }
 .card-actions .btn { justify-content: center; }
+.support-line { margin: 0; text-align: center; font-size: .82rem; line-height: 1.5; color: #C7D0E0; }
+.support-link { color: #A78BFA; font-weight: 800; letter-spacing: .4px; text-decoration: none; }
+.support-link:hover, .support-link:focus { text-decoration: underline; text-underline-offset: 3px; }
 .detail-group {
   border: 1px solid var(--border); border-radius: 12px; background: rgba(11,15,25,.45);
   overflow: hidden;
