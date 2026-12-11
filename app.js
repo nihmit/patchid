@@ -145,13 +145,9 @@ function fmtDate(iso) {
 function badge(status, label) {
   var b = el("span", "badge " + status);
   b.appendChild(el("span", "pulse"));
-  if (status === "ready") {
-    b.setAttribute("role", "img");
-    b.setAttribute("aria-label", "Sudah Rilis");
-    b.title = "Sudah Rilis";
-    return b;
-  }
-  b.appendChild(document.createTextNode("Belum Rilis"));
+  b.setAttribute("role", "img");
+  b.setAttribute("aria-label", status === "ready" ? "Sudah Rilis" : "Belum Rilis");
+  b.title = status === "ready" ? "Sudah Rilis" : "Belum Rilis";
   return b;
 }
 function statsOf(p) { return state.stats[p.id] || {}; }
@@ -456,15 +452,9 @@ function gameCard(p, withDownload) {
 
   var body = el("div", "card-body");
   var titleRow = el("div", "title-row");
-  if (p.status === "ready") {
-    var nameDot = badge(p.status, p.status_label);
-    nameDot.classList.add("inname");
-    titleRow.appendChild(nameDot);
-  } else {
-    var coverBadge = badge(p.status, p.status_label);
-    coverBadge.classList.add("oncover");
-    cw.appendChild(coverBadge);
-  }
+  var nameDot = badge(p.status, p.status_label);
+  nameDot.classList.add("inname");
+  titleRow.appendChild(nameDot);
   var nameLink = el("a", "game-link", p.name);
   nameLink.href = GAME_PAGES[p.slug] || "#";
   var nameH = el("h3");
