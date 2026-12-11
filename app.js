@@ -76,6 +76,17 @@ var GAME_LINKS = {
   "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
+var GAME_PAGES = {
+  "star-ocean-second-evolution": "star-ocean/",
+  "persona-3-portable": "persona-3/",
+  "lunar-silver-star-harmony": "lunar/",
+  "brandish-the-dark-revenant": "brandish/",
+  "mystic-chronicles": "mystic/",
+  "crimson-gem-saga": "crimson/",
+  "popolocrois": "popolocrois/",
+  "brave-story-new-traveler": "brave-story/",
+  "7th-dragon-2020": "7th-dragon/"
+};
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
   "persona-3-portable": ["assets/persona-3-portable-shot-1.jpg", "assets/persona-3-portable-shot-2.jpg", "assets/persona-3-portable-shot-3.jpg"],
@@ -453,7 +464,14 @@ function gameCard(p, withDownload) {
     coverBadge.classList.add("oncover");
     cw.appendChild(coverBadge);
   }
-  titleRow.appendChild(el("h3", null, p.name));
+  var nameLink = el("a", "game-link", p.name);
+  nameLink.href = GAME_PAGES[p.slug] || "#";
+  var nameH = el("h3");
+  nameH.appendChild(nameLink);
+  titleRow.appendChild(nameH);
+  var nameChev = el("span", "game-chev", "›");
+  nameChev.setAttribute("aria-hidden", "true");
+  titleRow.appendChild(nameChev);
   body.appendChild(titleRow);
 
   if (!withDownload) {

@@ -214,6 +214,25 @@ section.block { padding: 2rem 0 .6rem; }
 .support-link:hover, .support-link:focus { text-decoration: underline; text-underline-offset: 3px; }
 .more-btn { display: block; width: 100%; margin-top: 1rem; background: #1E2637; border: 1px solid #2E3850; color: #E6EAF2; font-weight: 700; font-size: .9rem; border-radius: 12px; padding: .8rem 0; cursor: pointer; }
 .more-btn:hover, .more-btn:focus { border-color: #8B5CF6; }
+.game-link { color: #C4B5FD; text-decoration: underline; text-underline-offset: 3px; }
+.game-link:hover, .game-link:focus { color: #E9D5FF; }
+.game-chev { margin-left: auto; color: #A78BFA; font-size: 1.1rem; font-weight: 700; }
+.gp-hero { position: relative; border-radius: 16px; overflow: hidden; margin-top: 1rem; }
+.gp-hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+.gp-badge { background: #8B5CF6; color: #fff; font-size: .62rem; font-weight: 800; border-radius: 12px; padding: .2rem .55rem; margin-left: auto; white-space: nowrap; }
+.gp-meta { color: #8b97ad; font-size: .85rem; margin-top: .3rem; }
+.gp-h { font-size: 1.05rem; font-weight: 800; margin: 1.4rem 0 .5rem; }
+.gp-blk { background: #101827; border: 1px solid #252D3D; border-radius: 12px; padding: .8rem; font-size: .9rem; color: #C7D0E0; }
+.gp-row { display: flex; gap: .5rem; } .gp-row > * { flex: 1; min-width: 0; }
+.gp-q { border-left: 3px solid #8B5CF6; font-style: italic; }
+.gp-stats { display: flex; gap: .5rem; }
+.gp-st { flex: 1; background: #151B28; border: 1px solid #252D3D; border-radius: 12px; padding: .7rem; text-align: center; }
+.gp-st b { display: block; font-size: 1.05rem; } .gp-st span { font-size: .68rem; color: #8b97ad; }
+.gp-ver { background: #151B28; border: 1px solid #252D3D; border-radius: 12px; padding: .7rem .8rem; font-size: .88rem; margin-bottom: .4rem; display: flex; justify-content: space-between; gap: .5rem; }
+.gp-ver b { color: #A78BFA; } .gp-ver span { color: #8b97ad; text-align: right; }
+.gp-others { display: flex; gap: .5rem; flex-wrap: wrap; }
+.gp-oc { flex: 1 1 30%; background: #151B28; border: 1px solid #252D3D; border-radius: 12px; padding: .5rem; font-size: .72rem; text-align: center; color: #E6EAF2; text-decoration: none; }
+.gp-oc img { width: 100%; height: 44px; object-fit: cover; border-radius: 7px; display: block; margin-bottom: .35rem; }
 .detail-group {
   border: 1px solid var(--border); border-radius: 12px; background: rgba(11,15,25,.45);
   overflow: hidden;
