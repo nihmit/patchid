@@ -541,15 +541,7 @@ function gameCard(p, withDownload) {
     reqBtn.type = "button";
     reqBtn.addEventListener("click", function () { openRequestModal(); });
     duo.appendChild(reqBtn);
-    var support = el("p", "support-line");
-    support.appendChild(document.createTextNode("patch berikutnya lahir dari dukungan pemain sepertimu. "));
-    var traktir = el("a", "support-link", "TRAKTIR");
-    traktir.href = "https://saweria.co/patchid";
-    traktir.target = "_blank";
-    traktir.rel = "noopener noreferrer";
-    support.appendChild(traktir);
-    support.appendChild(document.createTextNode(" seikhlasnya"));
-    actions.appendChild(support);
+
   }
   detailGroup.appendChild(detailBlock(p));
   Array.prototype.forEach.call(detailGroup.children, function (panel) {
