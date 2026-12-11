@@ -212,6 +212,8 @@ section.block { padding: 2rem 0 .6rem; }
 .support-line { margin: 0; text-align: center; font-size: .82rem; line-height: 1.5; color: #C7D0E0; }
 .support-link { color: #A78BFA; font-weight: 800; letter-spacing: .4px; text-decoration: none; }
 .support-link:hover, .support-link:focus { text-decoration: underline; text-underline-offset: 3px; }
+.more-btn { display: block; width: 100%; margin-top: 1rem; background: #1E2637; border: 1px solid #2E3850; color: #E6EAF2; font-weight: 700; font-size: .9rem; border-radius: 12px; padding: .8rem 0; cursor: pointer; }
+.more-btn:hover, .more-btn:focus { border-color: #8B5CF6; }
 .detail-group {
   border: 1px solid var(--border); border-radius: 12px; background: rgba(11,15,25,.45);
   overflow: hidden;

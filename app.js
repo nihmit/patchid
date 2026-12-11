@@ -679,9 +679,26 @@ function byReleaseRecency(a, b) {
 function renderDownloads() {
   var grid = document.getElementById("download-grid");
   grid.textContent = "";
-  state.projects.filter(function (p) { return p.status === "ready"; })
-    .sort(byReleaseRecency)
-    .forEach(function (p) { grid.appendChild(gameCard(p, true)); });
+  var ready = state.projects.filter(function (p) { return p.status === "ready"; })
+    .sort(byReleaseRecency);
+  var shown = state.showAllDownloads ? ready : ready.slice(0, 5);
+  shown.forEach(function (p) { grid.appendChild(gameCard(p, true)); });
+  var oldBtn = document.getElementById("download-more");
+  if (oldBtn) oldBtn.remove();
+  if (ready.length > 5) {
+    var moreBtn = el("button", "more-btn", state.showAllDownloads ? "Tutup" : "Selanjutnya");
+    moreBtn.id = "download-more";
+    moreBtn.type = "button";
+    moreBtn.addEventListener("click", function () {
+      state.showAllDownloads = !state.showAllDownloads;
+      renderDownloads();
+      if (!state.showAllDownloads) {
+        var sec = document.getElementById("download-grid");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    grid.parentNode.insertBefore(moreBtn, grid.nextSibling);
+  }
 }
 
 function updateFilterChips() {
