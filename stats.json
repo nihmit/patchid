@@ -48,7 +48,7 @@
    "final": 131545,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v8 lolos uji main; unduh di kartu atas."
+   "note": "Patch v12 lolos uji main; unduh di kartu atas."
   },
   {
    "name": "Lunar - Silver Star Harmony",
@@ -66,9 +66,9 @@
    "translated": 13556,
    "total": 13556,
    "final": 13556,
-   "status": "testing",
-   "statusLabel": "Menunggu uji main",
-   "note": "Patch v5 menunggu uji main terfokus; patch v4 sebelumnya lolos uji main 6/6 modul. Belum rilis."
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v6 lolos uji main; unduh di kartu atas."
   },
   {
    "name": "7th Dragon 2020",
@@ -77,8 +77,8 @@
    "total": 11921,
    "final": 11721,
    "status": "testing",
-   "statusLabel": "Uji main sebagian",
-   "note": "Patch v2: uji main tercatat 5/6 modul PASS; menunggu modul tersisa."
+   "statusLabel": "Menunggu uji main",
+   "note": "Patch v4 selesai dibangun; menunggu uji main."
   },
   {
    "name": "PoPoLoCrois",
@@ -89,8 +89,18 @@
    "status": "ready",
    "statusLabel": "Siap unduh",
    "note": "Patch v4 sudah rilis (uji main 5/6 modul lolos); unduh di kartu atas."
+  },
+  {
+   "name": "Ys - The Oath in Felghana",
+   "pct": 0,
+   "translated": 0,
+   "total": 3252,
+   "final": 0,
+   "status": "working",
+   "statusLabel": "Sedang diterjemahkan",
+   "note": "Teks game selesai dipindai dan diimpor ke Patch ID; penerjemahan belum dimulai."
   }
  ],
  "source": "Patch ID",
- "updatedAt": "2026-12-11 07:03 WIT"
+ "updatedAt": "2026-12-12 07:03 WIT"
 }
