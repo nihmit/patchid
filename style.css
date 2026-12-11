@@ -214,8 +214,8 @@ section.block { padding: 2rem 0 .6rem; }
 .support-link:hover, .support-link:focus { text-decoration: underline; text-underline-offset: 3px; }
 .more-btn { display: block; width: 100%; margin-top: 1rem; background: #1E2637; border: 1px solid #2E3850; color: #E6EAF2; font-weight: 700; font-size: .9rem; border-radius: 12px; padding: .8rem 0; cursor: pointer; }
 .more-btn:hover, .more-btn:focus { border-color: #8B5CF6; }
-.game-link { color: #C4B5FD; text-decoration: underline; text-underline-offset: 3px; }
-.game-link:hover, .game-link:focus { color: #E9D5FF; }
+.game-link { color: #FFFFFF; text-decoration: none; }
+.game-link:hover, .game-link:focus { color: #FFFFFF; }
 .game-chev { margin-left: auto; color: #A78BFA; font-size: 1.1rem; font-weight: 700; }
 .gp-hero { position: relative; border-radius: 16px; overflow: hidden; margin-top: 1rem; }
 .gp-hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
