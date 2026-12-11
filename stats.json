@@ -6,9 +6,9 @@
    "translated": 6083,
    "total": 6083,
    "final": 6083,
-   "status": "testing",
-   "statusLabel": "Menunggu uji main",
-   "note": "Patch v13 terverifikasi statis; uji main belum tercatat."
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v14 lolos uji main; unduh di kartu atas."
   },
   {
    "name": "Persona 3 Portable",

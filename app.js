@@ -83,7 +83,8 @@ var COVER_SLIDESHOWS = {
   "brandish-the-dark-revenant": ["assets/brandish-shot-1.jpg", "assets/brandish-shot-2.jpg", "assets/brandish-shot-3.jpg"],
   "mystic-chronicles": ["assets/mystic-shot-1.jpg", "assets/mystic-shot-2.jpg", "assets/mystic-shot-3.jpg"],
   "7th-dragon-2020": ["assets/7th-dragon-shot-1.jpg", "assets/7th-dragon-shot-2.jpg", "assets/7th-dragon-shot-3.jpg", "assets/7th-dragon-shot-4.jpg", "assets/7th-dragon-shot-5.jpg"],
-  "popolocrois": ["assets/popolocrois-shot-1.jpg", "assets/popolocrois-shot-2.jpg", "assets/popolocrois-shot-3.jpg", "assets/popolocrois-shot-4.jpg", "assets/popolocrois-shot-5.jpg"]
+  "popolocrois": ["assets/popolocrois-shot-1.jpg", "assets/popolocrois-shot-2.jpg", "assets/popolocrois-shot-3.jpg", "assets/popolocrois-shot-4.jpg", "assets/popolocrois-shot-5.jpg"],
+  "crimson-gem-saga": ["assets/crimson-shot-1.jpg", "assets/crimson-shot-2.jpg", "assets/crimson-shot-3.jpg", "assets/crimson-shot-4.jpg", "assets/crimson-shot-5.jpg"]
 };
 /* Tampilkan slide tertentu pada satu slideshow. */
 function showSlide(cw, idx) {
