@@ -18,7 +18,8 @@ var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
   "lunar-silver-star-harmony": "lunar/", "brandish-the-dark-revenant": "brandish/",
   "mystic-chronicles": "mystic/", "crimson-gem-saga": "crimson/",
-  "popolocrois": "popolocrois/", "brave-story-new-traveler": "brave-story/", "7th-dragon-2020": "7th-dragon/"
+  "popolocrois": "popolocrois/", "brave-story-new-traveler": "brave-story/", "7th-dragon-2020": "7th-dragon/",
+  "ys-the-oath-in-felghana": "ys-felghana/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [

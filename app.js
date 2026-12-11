@@ -85,7 +85,8 @@ var GAME_PAGES = {
   "crimson-gem-saga": "crimson/",
   "popolocrois": "popolocrois/",
   "brave-story-new-traveler": "brave-story/",
-  "7th-dragon-2020": "7th-dragon/"
+  "7th-dragon-2020": "7th-dragon/",
+  "ys-the-oath-in-felghana": "ys-felghana/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
