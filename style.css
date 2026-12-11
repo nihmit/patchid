@@ -531,3 +531,23 @@ body { overflow-x: clip; }
 @media (min-width: 640px) {
   .patcher-list { grid-template-columns: 1fr 1fr; }
 }
+
+/* Log Aktivitas bergerak perlahan */
+.section-sub { color: var(--muted, #8b97ad); font-size: 12px; margin: 2px 0 0; }
+.activity-view { position: relative; height: 210px; overflow: hidden; background: #151B28; border: 1px solid #252D3D; border-radius: 14px; }
+.activity-view::before, .activity-view::after { content: ""; position: absolute; left: 0; right: 0; height: 28px; z-index: 2; pointer-events: none; }
+.activity-view::before { top: 0; background: linear-gradient(#151B28, transparent); }
+.activity-view::after { bottom: 0; background: linear-gradient(transparent, #151B28); }
+.activity-track { padding: 6px 14px; }
+.activity-track.scrolling { animation: activity-up linear infinite; }
+.activity-view:hover .activity-track.scrolling, .activity-view:active .activity-track.scrolling, .activity-view:focus-within .activity-track.scrolling { animation-play-state: paused; }
+@keyframes activity-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.activity-row { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid #1e2637; }
+.activity-icon { width: 26px; height: 26px; flex: none; border-radius: 8px; background: rgba(139,92,246,.18); color: #C4B5FD; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+.activity-text { font-size: 12.5px; color: #D6DCEA; line-height: 1.45; overflow-wrap: anywhere; }
+.activity-text strong { color: #fff; }
+.activity-time { font-size: 10.5px; color: #5b6a85; margin-top: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .activity-track.scrolling { animation: none; }
+  .activity-view { height: auto; max-height: 320px; overflow-y: auto; }
+}

@@ -1164,11 +1164,47 @@ function settleAnchor() {
   }
 }
 
+function renderActivityLog() {
+  var track = document.getElementById("activity-track");
+  var view = document.getElementById("activity-view");
+  if (!track || !view) return;
+  var titles = {};
+  state.projects.forEach(function (p) { titles[p.id] = p.title; });
+  var rows = (state.events || []).filter(function (e) { return e.kind === "translation"; }).slice(0, 30);
+  track.textContent = "";
+  if (!rows.length) {
+    var empty = el("div", "activity-row");
+    empty.appendChild(el("span", "activity-icon", "文"));
+    var etx = el("div", "activity-text", "Belum ada aktivitas terjemahan tercatat.");
+    empty.appendChild(etx);
+    track.appendChild(empty);
+    track.classList.remove("scrolling");
+    return;
+  }
+  function buildRow(e) {
+    var row = el("div", "activity-row");
+    row.appendChild(el("span", "activity-icon", "文"));
+    var tx = el("div", "activity-text");
+    var name = titles[e.project_id] || "Patch ID";
+    tx.appendChild(el("strong", null, name));
+    tx.appendChild(document.createTextNode(" — " + (e.summary || "")));
+    tx.appendChild(el("div", "activity-time", fmtDate(e.occurred_at)));
+    row.appendChild(tx);
+    return row;
+  }
+  rows.forEach(function (e) { track.appendChild(buildRow(e)); });
+  rows.forEach(function (e) { track.appendChild(buildRow(e)); });
+  var seconds = Math.max(24, rows.length * 3);
+  track.style.animationDuration = seconds + "s";
+  track.classList.add("scrolling");
+}
+
 function renderAll() {
   document.getElementById("stats-loading").hidden = true;
   renderLiveStrip();
   renderDownloads();
   renderProgress();
+  renderActivityLog();
   settleAnchor();
   var upd = document.getElementById("stats-updated");
   if (upd) {
