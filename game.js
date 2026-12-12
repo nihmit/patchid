@@ -12,7 +12,8 @@ var COVER_SLIDESHOWS = {
   "7th-dragon-2020": ["7th-dragon-shot-1.jpg", "7th-dragon-shot-2.jpg", "7th-dragon-shot-3.jpg", "7th-dragon-shot-4.jpg", "7th-dragon-shot-5.jpg"],
   "popolocrois": ["popolocrois-shot-1.jpg", "popolocrois-shot-2.jpg", "popolocrois-shot-3.jpg", "popolocrois-shot-4.jpg", "popolocrois-shot-5.jpg"],
   "crimson-gem-saga": ["crimson-shot-1.jpg", "crimson-shot-2.jpg", "crimson-shot-3.jpg", "crimson-shot-4.jpg", "crimson-shot-5.jpg"],
-  "brave-story-new-traveler": ["brave-shot-1.jpg", "brave-shot-2.jpg", "brave-shot-3.jpg", "brave-shot-4.jpg", "brave-shot-5.jpg"]
+  "brave-story-new-traveler": ["brave-shot-1.jpg", "brave-shot-2.jpg", "brave-shot-3.jpg", "brave-shot-4.jpg", "brave-shot-5.jpg"],
+  "ys-the-oath-in-felghana": ["ys-shot-1.jpg", "ys-shot-2.jpg", "ys-shot-3.jpg", "ys-shot-4.jpg", "ys-shot-5.jpg"]
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
