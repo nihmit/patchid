@@ -78,7 +78,7 @@
    "final": 11721,
    "status": "testing",
    "statusLabel": "Menunggu uji main",
-   "note": "Patch v4 selesai dibangun; menunggu uji main."
+   "note": "Patch v7 terverifikasi statis; menunggu uji main."
   },
   {
    "name": "PoPoLoCrois",
@@ -92,15 +92,15 @@
   },
   {
    "name": "Ys - The Oath in Felghana",
-   "pct": 0,
-   "translated": 0,
+   "pct": 87,
+   "translated": 2813,
    "total": 3252,
-   "final": 0,
+   "final": 2807,
    "status": "working",
    "statusLabel": "Sedang diterjemahkan",
-   "note": "Teks game selesai dipindai dan diimpor ke Patch ID; penerjemahan belum dimulai."
+   "note": "Penerjemahan berjalan: 2.813 dari 3.252 string diterjemahkan."
   }
  ],
  "source": "Patch ID",
- "updatedAt": "2026-12-12 07:03 WIT"
+ "updatedAt": "2026-12-13 07:04 WIT"
 }
