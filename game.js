@@ -121,7 +121,7 @@ function render(p, stats, releases, builds, projects) {
 
 
   var btns = el("div", "btn-row");
-  var gameUrl = p.game_url || (p.slug === "ys-the-oath-in-felghana" ? "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana" : null);
+  var gameUrl = p.game_url || ({ "ys-the-oath-in-felghana": "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana", "trails-in-the-sky": "https://drive.google.com/file/d/1tG27_W_KZ3j_j0alzV-RppSocPOTt_Rr/view?usp=drivesdk" }[p.slug] || null);
   if (gameUrl) {
     var bg = el("a", "btn", "Link game"); bg.href = gameUrl; bg.target = "_blank"; bg.rel = "noopener"; btns.appendChild(bg);
   }
