@@ -187,19 +187,32 @@ function render(p, stats, releases, builds, projects) {
   });
   root.appendChild(bugBox);
 
-  var others = projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug]; }).slice(0, 3);
+  var others = projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug]; });
   if (others.length) {
     root.appendChild(el("h4", "gp-h", "Patch lainnya"));
+    var view = el("div", "gp-others-view");
     var oc = el("div", "gp-others");
-    others.forEach(function (x) {
-      var a = el("a", "gp-oc"); a.href = "../" + GAME_PAGES[x.slug];
-      var im = el("img"); im.src = "../assets/" + x.slug + ".jpg"; im.alt = ""; im.loading = "lazy";
+    others.concat(others).forEach(function (x) {
+      var a = el("a", "gp-oc"); a.href = "../" + GAME_PAGES[x.slug]; a.draggable = false;
+      var im = el("img"); im.src = "../assets/" + x.slug + ".jpg"; im.alt = ""; im.loading = "lazy"; im.draggable = false;
       im.addEventListener("error", function () { im.remove(); });
       a.appendChild(im);
       a.appendChild(document.createTextNode(x.name));
       oc.appendChild(a);
     });
-    root.appendChild(oc);
+    view.appendChild(oc);
+    root.appendChild(view);
+    var mx = 0, half = 0, dragging = false, startX = 0, startPos = 0, moved = 0, resumeAt = 0;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function wrapX() { if (!half) half = oc.scrollWidth / 2; if (half) { if (mx <= -half) mx += half; if (mx > 0) mx -= half; } }
+    function stepX() { wrapX(); if (!reduced && !dragging && Date.now() > resumeAt) mx -= 0.4; oc.style.transform = "translateX(" + mx + "px)"; requestAnimationFrame(stepX); }
+    stepX();
+    view.addEventListener("pointerdown", function (e) { dragging = true; moved = 0; startX = e.clientX; startPos = mx; try { view.setPointerCapture(e.pointerId); } catch (err) {} });
+    view.addEventListener("pointermove", function (e) { if (!dragging) return; var d = e.clientX - startX; moved = Math.max(moved, Math.abs(d)); mx = startPos + d; wrapX(); });
+    function endDrag() { if (!dragging) return; dragging = false; resumeAt = Date.now() + 1500; }
+    view.addEventListener("pointerup", endDrag);
+    view.addEventListener("pointercancel", endDrag);
+    view.addEventListener("click", function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
 }
 Promise.all([
