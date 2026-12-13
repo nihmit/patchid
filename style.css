@@ -572,3 +572,7 @@ body { overflow-x: clip; }
 @media (hover: none) { .game-card:hover { transform: none; } }
 details.checksum { position: relative; background: transparent; }
 .detail-group { position: relative; }
+
+.game-card { -webkit-tap-highlight-color: transparent; }
+details.checksum summary { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { .game-card { transition: none; } }
