@@ -578,6 +578,15 @@ function gameCard(p, withDownload) {
   actions.appendChild(detailGroup);
   body.appendChild(actions);
   card.appendChild(body);
+  card.style.cursor = "pointer";
+  var cardDownX = null, cardDownY = null;
+  card.addEventListener("pointerdown", function (e) { cardDownX = e.clientX; cardDownY = e.clientY; });
+  card.addEventListener("click", function (e) {
+    if (cardDownX != null && (Math.abs(e.clientX - cardDownX) > 8 || Math.abs(e.clientY - cardDownY) > 8)) return;
+    if (e.target.closest("a, button, details, summary, input, textarea, select")) return;
+    var page = GAME_PAGES[p.slug];
+    if (page) window.location.href = page;
+  });
   return card;
 }
 
