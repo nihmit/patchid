@@ -143,7 +143,7 @@ function fmt(n) { return n == null ? "—" : Number(n).toLocaleString("id-ID"); 
 var MONTHS_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 function fmtBytes(b) {
   if (b == null) return "—";
-  return (b / 1048576).toFixed(2).replace(".", ",") + " MB (xdelta)";
+  return (b / 1000000).toFixed(2).replace(".", ",") + " MB (xdelta)";
 }
 function fmtDate(iso) {
   if (!iso) return "—";
