@@ -346,6 +346,7 @@ var GAME_INFO = {
 };
 
 function detailBlock(p) {
+  if (p.status !== "ready") return statsBlock(p);
   var det = el("details", "checksum detail-stats");
   det.appendChild(el("summary", null, "Informasi game"));
   var gi = GAME_INFO[p.slug] || ["RPG", "USA", "—", "—", "—"];
@@ -378,6 +379,33 @@ function detailBlock(p) {
     }
     det.appendChild(el("h4", null, heading));
     det.appendChild(buildEntry(shown, true));
+  }
+  return det;
+}
+
+function statsBlock(p) {
+  var s = statsOf(p);
+  var det = el("details", "checksum detail-stats");
+  det.appendChild(el("summary", null, "Statistik & riwayat"));
+  var dl = el("dl");
+  var rows = [
+    ["Diterjemahkan", fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris"],
+    ["Final", fmt(s.final_count) + " baris"]
+  ];
+  if (Number(s.draft_count) > 0) rows.push(["Draf", fmt(s.draft_count) + " baris"]);
+  if (Number(s.review_count) > 0) rows.push(["Peninjauan", fmt(s.review_count) + " baris"]);
+  if (Number(s.untranslated) > 0) rows.push(["Belum", fmt(s.untranslated) + " baris"]);
+  rows.forEach(function (r) {
+    dl.appendChild(el("dt", null, r[0]));
+    var dd = el("dd");
+    dd.appendChild(el("span", null, r[1]));
+    dl.appendChild(dd);
+  });
+  det.appendChild(dl);
+  var builds = state.builds[p.id] || [];
+  if (builds.length) {
+    det.appendChild(el("h4", null, "Patch terbaru"));
+    det.appendChild(buildEntry(builds[0], true));
   }
   return det;
 }
