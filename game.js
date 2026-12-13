@@ -121,8 +121,9 @@ function render(p, stats, releases, builds, projects) {
 
 
   var btns = el("div", "btn-row");
-  if (p.game_url) {
-    var bg = el("a", "btn", "Link game"); bg.href = p.game_url; bg.target = "_blank"; bg.rel = "noopener"; btns.appendChild(bg);
+  var gameUrl = p.game_url || (p.slug === "ys-the-oath-in-felghana" ? "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana" : null);
+  if (gameUrl) {
+    var bg = el("a", "btn", "Link game"); bg.href = gameUrl; bg.target = "_blank"; bg.rel = "noopener"; btns.appendChild(bg);
   }
   root.appendChild(btns);
 
