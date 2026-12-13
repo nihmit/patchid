@@ -23,7 +23,7 @@ var GAME_PAGES = {
   "lunar-silver-star-harmony": "lunar/", "brandish-the-dark-revenant": "brandish/",
   "mystic-chronicles": "mystic/", "crimson-gem-saga": "crimson/",
   "popolocrois": "popolocrois/", "brave-story-new-traveler": "brave-story/", "7th-dragon-2020": "7th-dragon/",
-  "ys-the-oath-in-felghana": "ys-felghana/"
+  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
