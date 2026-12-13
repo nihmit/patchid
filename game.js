@@ -13,7 +13,8 @@ var COVER_SLIDESHOWS = {
   "popolocrois": ["popolocrois-shot-1.jpg", "popolocrois-shot-2.jpg", "popolocrois-shot-3.jpg", "popolocrois-shot-4.jpg", "popolocrois-shot-5.jpg"],
   "crimson-gem-saga": ["crimson-shot-1.jpg", "crimson-shot-2.jpg", "crimson-shot-3.jpg", "crimson-shot-4.jpg", "crimson-shot-5.jpg"],
   "brave-story-new-traveler": ["brave-shot-1.jpg", "brave-shot-2.jpg", "brave-shot-3.jpg", "brave-shot-4.jpg", "brave-shot-5.jpg"],
-  "ys-the-oath-in-felghana": ["ys-shot-1.jpg", "ys-shot-2.jpg", "ys-shot-3.jpg", "ys-shot-4.jpg", "ys-shot-5.jpg"]
+  "ys-the-oath-in-felghana": ["ys-shot-1.jpg", "ys-shot-2.jpg", "ys-shot-3.jpg", "ys-shot-4.jpg", "ys-shot-5.jpg"],
+  "trails-in-the-sky": ["trails-shot-1.jpg", "trails-shot-2.jpg", "trails-shot-3.jpg", "trails-shot-4.jpg", "trails-shot-5.jpg"]
 };
 var GAME_VIDEOS = {
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" }
