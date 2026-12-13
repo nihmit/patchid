@@ -187,7 +187,7 @@ function render(p, stats, releases, builds, projects) {
   });
   root.appendChild(bugBox);
 
-  var others = projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug]; });
+  var others = projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug] && x.status === "ready"; });
   if (others.length) {
     root.appendChild(el("h4", "gp-h", "Patch lainnya"));
     var view = el("div", "gp-others-view");
