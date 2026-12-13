@@ -23,9 +23,9 @@ var GAME_VIDEOS = {
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
   "lunar-silver-star-harmony": "lunar/", "brandish-the-dark-revenant": "brandish/",
-  "mystic-chronicles": "Lux, pemuda yatim yang dibesarkan neneknya di Desa Selka, bergabung dengan Serikat Holos yang bertugas membasmi kejahatan. Pertemuan tak terduga dengan seorang gadis menyeretnya ke perjalanan besar yang membuka masa lalunya yang misterius — dan kemampuan langkanya memanggil Guardian Beast, makhluk penjaga yang dulu menyelamatkan dunia dari Klan Kegelapan.", "crimson-gem-saga": "Killian von Rohcoff, ksatria muda yang baru lulus akademi dan selalu sial, terseret ke perburuan Wicked Stone — artefak kuno berkekuatan besar yang diam-diam diburu banyak pihak di negeri Latein. Bersama Spinel, pemburu harta karun yang licik, dan kawan-kawan seperjalanan, ia memburu batu itu sambil dikejar gereja dan pihak-pihak yang menginginkannya.",
+  "mystic-chronicles": "mystic/", "crimson-gem-saga": "crimson/",
   "popolocrois": "popolocrois/", "brave-story-new-traveler": "brave-story/", "7th-dragon-2020": "7th-dragon/",
-  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "Estelle Bright yang ceria dan Joshua, saudara angkatnya yang tenang, baru saja lulus jadi bracer — penolong rakyat yang berkeliling Kerajaan Liberl menyelesaikan permintaan warga. Perjalanan pertama mereka terasa seperti petualangan biasa, sampai ayah mereka menghilang dan negeri yang damai itu ternyata menyimpan konspirasi besar."
+  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
