@@ -95,9 +95,9 @@ function render(p, stats, releases, builds, projects) {
   if (vid) {
     var v = el("video");
     v.src = vid.src; v.poster = vid.poster;
-    v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+    v.autoplay = true; v.muted = true; v.loop = false; v.playsInline = true;
     v.setAttribute("aria-label", "Cuplikan permainan " + p.name);
-    v.addEventListener("click", function () { if (v.paused) { v.play(); } else { v.pause(); } });
+    v.addEventListener("click", function () { if (v.ended) { v.currentTime = 0; v.play(); } else if (v.paused) { v.play(); } else { v.pause(); } });
     hero.appendChild(v);
     root.appendChild(hero);
   } else {
@@ -121,13 +121,9 @@ function render(p, stats, releases, builds, projects) {
 
 
   var btns = el("div", "btn-row");
-  if (latest && latest.download_url) {
-    var bp = el("a", "btn", "Link patch"); bp.href = latest.download_url; btns.appendChild(bp);
-  }
   if (p.game_url) {
     var bg = el("a", "btn", "Link game"); bg.href = p.game_url; bg.target = "_blank"; bg.rel = "noopener"; btns.appendChild(bg);
   }
-  var br = el("a", "btn", "Req game"); br.href = "../#unduh"; btns.appendChild(br);
   root.appendChild(btns);
 
   if (ready) {
