@@ -120,8 +120,12 @@ setInterval(function () {
   if (document.hidden) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".cover-slideshow").forEach(function (cw) {
+    if (cw.getAttribute("data-auto-done") === "1") return;
     if (Number(cw.getAttribute("data-paused-until") || 0) > Date.now()) return;
-    showSlide(cw, Number(cw.getAttribute("data-slide") || 0) + 1);
+    var cur = Number(cw.getAttribute("data-slide") || 0);
+    var total = cw.querySelectorAll(".cover-slide").length;
+    showSlide(cw, cur + 1);
+    if (total > 1 && cur + 1 >= total) cw.setAttribute("data-auto-done", "1");
   });
 }, 4200);
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
