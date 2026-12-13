@@ -73,7 +73,8 @@ var GAME_LINKS = {
   "lunar-silver-star-harmony": "https://www.blueroms.ws/game/psp/lunar_silver_star_harmony",
   "brave-story-new-traveler": "https://www.blueroms.ws/game/psp/brave_story_new_traveler",
   "7th-dragon-2020": "https://www.romsgames.net/playstation-portable-rom-7th-dragon-2020/",
-  "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois"
+  "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois",
+  "ys-the-oath-in-felghana": "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var GAME_PAGES = {
