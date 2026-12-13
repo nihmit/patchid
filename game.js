@@ -118,13 +118,6 @@ function render(p, stats, releases, builds, projects) {
   if (pub.length > 1 && latest) nameRow.appendChild(el("span", "gp-badge", "UPDATE " + (latest.version_label || "")));
   root.appendChild(nameRow);
 
-  var meta = [];
-  if (latest) meta.push("Patch " + (latest.version_label || "") + " · " + fmtDate(latest.released_at));
-  if (latest && latest.playtest_pass_count != null) meta.push("Uji main " + latest.playtest_pass_count + "/6");
-  if (latest && latest.download_count != null) meta.push("Diunduh " + fmt(latest.download_count) + "×");
-  if (latest && latest.file_size) meta.push((Math.round(latest.file_size / 104857.6) / 10).toString().replace(".", ",") + " MB");
-  if (!ready) meta.push("Sedang diterjemahkan");
-  root.appendChild(el("p", "gp-meta", meta.join(" · ")));
 
   var btns = el("div", "btn-row");
   if (latest && latest.download_url) {
@@ -138,10 +131,9 @@ function render(p, stats, releases, builds, projects) {
 
   if (ready) {
     var sup = el("p", "support-line");
-    sup.appendChild(document.createTextNode("patch berikutnya lahir dari dukungan pemain sepertimu. "));
     var sa = el("a", "support-link", "TRAKTIR"); sa.href = "https://saweria.co/patchid"; sa.target = "_blank"; sa.rel = "noopener";
     sup.appendChild(sa);
-    sup.appendChild(document.createTextNode(" seikhlasnya"));
+    
     root.appendChild(sup);
   }
 
@@ -161,7 +153,6 @@ function render(p, stats, releases, builds, projects) {
   var bugHoney = el("input", "gp-bug-honey"); bugHoney.type = "text"; bugHoney.tabIndex = -1; bugHoney.autocomplete = "off";
   bugBox.appendChild(bugHoney);
   var bugRow = el("div", "gp-bug-row");
-  bugRow.appendChild(el("span", "gp-bug-ver", "Versi patch: " + (latest ? (latest.version_label || "-") : "belum rilis")));
   var bugBtn = el("button", "gp-bug-btn", "Kirim laporan"); bugBtn.type = "button";
   bugRow.appendChild(bugBtn);
   bugBox.appendChild(bugRow);
@@ -197,7 +188,7 @@ function render(p, stats, releases, builds, projects) {
 
   var others = projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug]; }).slice(0, 3);
   if (others.length) {
-    root.appendChild(el("h4", "gp-h", "Game lain"));
+    root.appendChild(el("h4", "gp-h", "Patch lainnya"));
     var oc = el("div", "gp-others");
     others.forEach(function (x) {
       var a = el("a", "gp-oc"); a.href = "../" + GAME_PAGES[x.slug];
