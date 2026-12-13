@@ -141,7 +141,7 @@ section.block { padding: 2rem 0 .6rem; }
 .chip[aria-pressed="true"] { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff; border-color: transparent; }
 
 /* Game cards */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; align-items: start; }
 .game-card {
   background: linear-gradient(180deg, var(--card-2), var(--card));
   border: 1px solid var(--border); border-radius: var(--radius);
@@ -568,3 +568,7 @@ body { overflow-x: clip; }
 .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1rem; margin: .7rem 0 .2rem; }
 .info-label { color: var(--muted); font-size: .72rem; margin-bottom: .12rem; }
 .info-value { font-weight: 700; font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; }
+
+@media (hover: none) { .game-card:hover { transform: none; } }
+details.checksum { position: relative; background: transparent; }
+.detail-group { position: relative; }
