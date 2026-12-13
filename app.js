@@ -327,53 +327,54 @@ function buildEntry(b, latest) {
   head.appendChild(el("span", "build-status" + (b.verification_status === "valid" ? " ready" : ""), verificationLabel(b.verification_status)));
   entry.appendChild(head);
   entry.appendChild(el("div", "build-date", fmtDate(b.built_at)));
-  if (b.changelog) {
-    var notes = el("details", "nested-details");
-    notes.appendChild(el("summary", null, "Catatan perubahan " + b.version_label));
-    notes.appendChild(el("p", "small build-changelog", b.changelog));
-    entry.appendChild(notes);
-  }
   return entry;
 }
 
+
+var GAME_INFO = {
+  "mystic-chronicles": ["RPG", "USA", "2013", "Hit-Point", "Natsume"],
+  "persona-3-portable": ["RPG", "USA", "2010", "Atlus", "Atlus USA"],
+  "crimson-gem-saga": ["RPG", "USA", "2009", "IronNos", "Atlus USA"],
+  "star-ocean-second-evolution": ["RPG", "USA", "2009", "tri-Ace", "Square Enix"],
+  "lunar-silver-star-harmony": ["RPG", "USA", "2010", "Game Arts", "Xseed Games"],
+  "brave-story-new-traveler": ["RPG", "USA", "2007", "Game Republic", "Xseed Games"],
+  "brandish-the-dark-revenant": ["Action RPG", "USA", "2015", "Nihon Falcom", "Xseed Games"],
+  "7th-dragon-2020": ["RPG", "Japan", "2011", "Imageepoch", "Sega"],
+  "popolocrois": ["RPG", "USA", "2005", "Epics / Sugar & Rockets", "Agetec"],
+  "ys-the-oath-in-felghana": ["Action RPG", "USA", "2010", "Nihon Falcom", "Xseed Games"],
+  "trails-in-the-sky": ["RPG", "USA", "2011", "Nihon Falcom", "Xseed Games"]
+};
+
 function detailBlock(p) {
-  var s = statsOf(p);
   var det = el("details", "checksum detail-stats");
-  det.appendChild(el("summary", null, "Statistik & riwayat"));
-  var dl = el("dl");
-  var rows = [
-    ["Diterjemahkan", fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris"],
-    ["Final", fmt(s.final_count) + " baris"]
-  ];
-  if (Number(s.draft_count) > 0) rows.push(["Draf", fmt(s.draft_count) + " baris"]);
-  if (Number(s.review_count) > 0) rows.push(["Peninjauan", fmt(s.review_count) + " baris"]);
-  if (Number(s.untranslated) > 0) rows.push(["Belum", fmt(s.untranslated) + " baris"]);
+  det.appendChild(el("summary", null, "Informasi game"));
+  var gi = GAME_INFO[p.slug] || ["RPG", "USA", "—", "—", "—"];
   var downloadCount = downloadCountFor(p);
-  if (downloadCount != null) {
-    rows.push(["Diunduh", fmt(downloadCount) + " kali"]);
-  }
+  var rows = [
+    ["Genre", gi[0]], ["Platform", "PSP"],
+    ["Region", gi[1]], ["Tahun rilis", gi[2]],
+    ["Developer", gi[3]], ["Publisher", gi[4]],
+    ["Bahasa", "Indonesia (patch)"],
+    ["Total diunduh", downloadCount != null ? fmt(downloadCount) + " kali" : "—"]
+  ];
+  var grid = el("div", "info-grid");
   rows.forEach(function (r) {
-    dl.appendChild(el("dt", null, r[0]));
-    var dd = el("dd");
-    var value = el("span", null, r[1]);
-    if (r[0] === "Diunduh") value.setAttribute("data-download-count-project", String(p.id));
-    dd.appendChild(value);
-    dl.appendChild(dd);
+    var cell = el("div", "info-cell");
+    cell.appendChild(el("div", "info-label", r[0]));
+    var value = el("div", "info-value", r[1]);
+    if (r[0] === "Total diunduh") value.setAttribute("data-download-count-project", String(p.id));
+    cell.appendChild(value);
+    grid.appendChild(cell);
   });
-  det.appendChild(dl);
-
-  var ti = releaseOf(p) ? testInfo(p) : null;
-  if (ti) det.appendChild(el("p", "small detail-note", ti));
+  det.appendChild(grid);
   var d = downloadData(p);
-  if (d && d.extraNote) det.appendChild(el("p", "small detail-note", d.extraNote));
-
   var builds = state.builds[p.id] || [];
   if (builds.length) {
     var shown = builds[0];
-    var heading = "Build terbaru";
+    var heading = "Patch terbaru";
     if (d && d.version) {
       var released = builds.filter(function (b) { return b.version_label === d.version; })[0];
-      if (released) { shown = released; heading = "Build rilis"; }
+      if (released) { shown = released; heading = "Patch rilis"; }
     }
     det.appendChild(el("h4", null, heading));
     det.appendChild(buildEntry(shown, true));
