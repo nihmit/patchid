@@ -150,28 +150,6 @@ function render(p, stats, releases, builds, projects) {
     root.appendChild(el("div", "gp-blk", latest.changelog));
   }
 
-  var dlg = DIALOGS[p.slug];
-  if (dlg && dlg.length) {
-    root.appendChild(el("h4", "gp-h", "Perbandingan dialog"));
-    dlg.forEach(function (d) {
-      var row = el("div", "gp-row");
-      var en = el("div", "gp-blk"); en.appendChild(el("b", null, "EN")); en.appendChild(el("br")); en.appendChild(document.createTextNode(d.en));
-      var idn = el("div", "gp-blk gp-q"); idn.appendChild(el("b", null, "ID")); idn.appendChild(el("br")); idn.appendChild(document.createTextNode(d.id));
-      row.appendChild(en); row.appendChild(idn);
-      root.appendChild(row);
-    });
-  }
-
-  if (stats) {
-    root.appendChild(el("h4", "gp-h", "Statistik"));
-    var st = el("div", "gp-stats");
-    var s1 = el("span", "gp-st"); s1.appendChild(el("b", null, fmt(stats.final_count))); s1.appendChild(el("span", null, "baris diterjemahkan"));
-    var s2 = el("span", "gp-st"); s2.appendChild(el("b", null, String(Math.floor((stats.final_pct || 0) * 100) / 100).replace(".", ",") + "%")); s2.appendChild(el("span", null, "Final"));
-    var s3 = el("span", "gp-st"); s3.appendChild(el("b", null, latest && latest.file_size ? (Math.round(latest.file_size / 104857.6) / 10).toString().replace(".", ",") + " MB" : "—")); s3.appendChild(el("span", null, "ukuran patch"));
-    st.appendChild(s1); st.appendChild(s2); st.appendChild(s3);
-    root.appendChild(st);
-  }
-
 
   var bugBox = el("div", "gp-bug");
   bugBox.appendChild(el("b", null, "Menemukan bug?"));
@@ -216,19 +194,6 @@ function render(p, stats, releases, builds, projects) {
     });
   });
   root.appendChild(bugBox);
-
-  if (pub.length) {
-    root.appendChild(el("h4", "gp-h", "Riwayat versi"));
-    pub.forEach(function (r, i) {
-      var v = el("div", "gp-ver");
-      v.appendChild(el("b", null, r.version_label || ""));
-      v.appendChild(el("span", null, fmtDate(r.released_at) + (i === 0 ? " · versi terbit" : "")));
-      root.appendChild(v);
-    });
-  } else if (builds.length) {
-    root.appendChild(el("h4", "gp-h", "Progres"));
-    root.appendChild(el("div", "gp-blk", "Patch sedang disiapkan dan menunggu uji main sebelum dirilis."));
-  }
 
   var others = projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug]; }).slice(0, 3);
   if (others.length) {
