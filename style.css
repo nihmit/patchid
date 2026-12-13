@@ -552,3 +552,13 @@ body { overflow-x: clip; }
   .activity-track.scrolling { animation: none; }
   .activity-view { height: auto; max-height: 320px; overflow-y: auto; }
 }
+
+.gp-bug { background: #151B28; border: 1px solid #252D3D; border-radius: 14px; padding: 1rem; margin-top: 1.2rem; }
+.gp-bug-sub { font-size: .82rem; color: #9CA3AF; margin: .35rem 0 .7rem; line-height: 1.5; }
+.gp-bug-text { width: 100%; box-sizing: border-box; background: #0B0F19; border: 1px solid #252D3D; border-radius: 10px; padding: .65rem; color: #E5E7EB; font: inherit; font-size: .88rem; resize: vertical; }
+.gp-bug-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.gp-bug-row { display: flex; gap: .5rem; align-items: center; margin-top: .6rem; }
+.gp-bug-ver { flex: 1; background: #0B0F19; border: 1px solid #252D3D; border-radius: 10px; padding: .6rem .65rem; font-size: .85rem; color: #D1D5DB; }
+.gp-bug-btn { background: #8B5CF6; border: 0; border-radius: 10px; padding: .65rem 1.1rem; font: inherit; font-size: .88rem; font-weight: 700; color: #fff; cursor: pointer; }
+.gp-bug-status { font-size: .82rem; margin: .55rem 0 0; min-height: 1em; }
+.gp-bug-status.ok { color: #22C55E; } .gp-bug-status.err { color: #F87171; }

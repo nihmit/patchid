@@ -122,6 +122,7 @@ function render(p, stats, releases, builds, projects) {
   if (latest) meta.push("Patch " + (latest.version_label || "") + " · " + fmtDate(latest.released_at));
   if (latest && latest.playtest_pass_count != null) meta.push("Uji main " + latest.playtest_pass_count + "/6");
   if (latest && latest.download_count != null) meta.push("Diunduh " + fmt(latest.download_count) + "×");
+  if (latest && latest.file_size) meta.push((Math.round(latest.file_size / 104857.6) / 10).toString().replace(".", ",") + " MB");
   if (!ready) meta.push("Sedang diterjemahkan");
   root.appendChild(el("p", "gp-meta", meta.join(" · ")));
 
@@ -166,10 +167,55 @@ function render(p, stats, releases, builds, projects) {
     var st = el("div", "gp-stats");
     var s1 = el("span", "gp-st"); s1.appendChild(el("b", null, fmt(stats.final_count))); s1.appendChild(el("span", null, "baris diterjemahkan"));
     var s2 = el("span", "gp-st"); s2.appendChild(el("b", null, String(Math.floor((stats.final_pct || 0) * 100) / 100).replace(".", ",") + "%")); s2.appendChild(el("span", null, "Final"));
-    var s3 = el("span", "gp-st"); s3.appendChild(el("b", null, latest && latest.patch_size ? (Math.round(latest.patch_size / 104857.6) / 10).toString().replace(".", ",") + " MB" : "—")); s3.appendChild(el("span", null, "ukuran patch"));
+    var s3 = el("span", "gp-st"); s3.appendChild(el("b", null, latest && latest.file_size ? (Math.round(latest.file_size / 104857.6) / 10).toString().replace(".", ",") + " MB" : "—")); s3.appendChild(el("span", null, "ukuran patch"));
     st.appendChild(s1); st.appendChild(s2); st.appendChild(s3);
     root.appendChild(st);
   }
+
+
+  var bugBox = el("div", "gp-bug");
+  bugBox.appendChild(el("b", null, "Menemukan bug?"));
+  bugBox.appendChild(el("p", "gp-bug-sub", "Ceritakan bug-nya di sini. Laporanmu membantu patch berikutnya jadi lebih baik."));
+  var bugText = el("textarea", "gp-bug-text");
+  bugText.placeholder = "Contoh: dialog di kota membeku sesudah bicara dengan penjaga toko…";
+  bugText.rows = 3; bugText.maxLength = 1000;
+  bugBox.appendChild(bugText);
+  var bugHoney = el("input", "gp-bug-honey"); bugHoney.type = "text"; bugHoney.tabIndex = -1; bugHoney.autocomplete = "off";
+  bugBox.appendChild(bugHoney);
+  var bugRow = el("div", "gp-bug-row");
+  bugRow.appendChild(el("span", "gp-bug-ver", "Versi patch: " + (latest ? (latest.version_label || "-") : "belum rilis")));
+  var bugBtn = el("button", "gp-bug-btn", "Kirim laporan"); bugBtn.type = "button";
+  bugRow.appendChild(bugBtn);
+  bugBox.appendChild(bugRow);
+  var bugStatus = el("p", "gp-bug-status");
+  bugBox.appendChild(bugStatus);
+  var bugOpenedAt = Date.now(); var bugSending = false;
+  bugBtn.addEventListener("click", function () {
+    var message = bugText.value.trim();
+    function fail(msg) { bugStatus.textContent = msg; bugStatus.className = "gp-bug-status err"; bugSending = false; }
+    if (bugSending) return;
+    if (message.length < 10) { fail("Ceritakan masalahnya sedikit lebih rinci ya (minimal 10 huruf)."); return; }
+    if (bugHoney.value || Date.now() - bugOpenedAt < 2000) {
+      bugStatus.textContent = "Terima kasih! Laporanmu sudah terkirim dan akan diperiksa.";
+      bugStatus.className = "gp-bug-status ok"; return;
+    }
+    bugSending = true;
+    bugStatus.textContent = "Mengirim…"; bugStatus.className = "gp-bug-status";
+    fetch(SUPABASE_URL + "/rest/v1/bug_reports", {
+      method: "POST",
+      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ project_slug: p.slug, project_title: p.name, version_label: latest ? (latest.version_label || null) : null, category: "lainnya", message: message, screenshot_path: null })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("http " + res.status);
+      bugStatus.textContent = "Terima kasih! Laporanmu sudah terkirim dan akan diperiksa.";
+      bugStatus.className = "gp-bug-status ok";
+      bugText.value = ""; bugSending = false;
+    }).catch(function (err) {
+      if (err && /^http (400|401|403|409|429)/.test(err.message)) fail("Laporanmu belum bisa dikirim. Periksa isi laporanmu (tanpa tautan ya), lalu coba lagi nanti.");
+      else fail("Gagal mengirim. Periksa koneksimu lalu coba lagi ya.");
+    });
+  });
+  root.appendChild(bugBox);
 
   if (pub.length) {
     root.appendChild(el("h4", "gp-h", "Riwayat versi"));
