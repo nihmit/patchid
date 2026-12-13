@@ -22,9 +22,9 @@ var GAME_VIDEOS = {
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
   "lunar-silver-star-harmony": "lunar/", "brandish-the-dark-revenant": "brandish/",
-  "mystic-chronicles": "mystic/", "crimson-gem-saga": "crimson/",
+  "mystic-chronicles": "Lux, pemuda yatim yang dibesarkan neneknya di Desa Selka, bergabung dengan Serikat Holos yang bertugas membasmi kejahatan. Pertemuan tak terduga dengan seorang gadis menyeretnya ke perjalanan besar yang membuka masa lalunya yang misterius — dan kemampuan langkanya memanggil Guardian Beast, makhluk penjaga yang dulu menyelamatkan dunia dari Klan Kegelapan.", "crimson-gem-saga": "Killian von Rohcoff, ksatria muda yang baru lulus akademi dan selalu sial, terseret ke perburuan Wicked Stone — artefak kuno berkekuatan besar yang diam-diam diburu banyak pihak di negeri Latein. Bersama Spinel, pemburu harta karun yang licik, dan kawan-kawan seperjalanan, ia memburu batu itu sambil dikejar gereja dan pihak-pihak yang menginginkannya.",
   "popolocrois": "popolocrois/", "brave-story-new-traveler": "brave-story/", "7th-dragon-2020": "7th-dragon/",
-  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/"
+  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "Estelle Bright yang ceria dan Joshua, saudara angkatnya yang tenang, baru saja lulus jadi bracer — penolong rakyat yang berkeliling Kerajaan Liberl menyelesaikan permintaan warga. Perjalanan pertama mereka terasa seperti petualangan biasa, sampai ayah mereka menghilang dan negeri yang damai itu ternyata menyimpan konspirasi besar."
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -138,9 +138,23 @@ function render(p, stats, releases, builds, projects) {
     root.appendChild(sup);
   }
 
-  if (latest && latest.changelog) {
-    root.appendChild(el("h4", "gp-h", pub.length > 1 ? "Yang berubah di " + (latest.version_label || "versi ini") : "Tentang patch ini"));
-    root.appendChild(el("div", "gp-blk", latest.changelog));
+
+  var STORIES = {
+    "mystic-chronicles": "Lux, pemuda yatim yang dibesarkan neneknya di Desa Selka, bergabung dengan Serikat Holos yang bertugas membasmi kejahatan. Pertemuan tak terduga dengan seorang gadis menyeretnya ke perjalanan besar yang membuka masa lalunya yang misterius — dan kemampuan langkanya memanggil Guardian Beast, makhluk penjaga yang dulu menyelamatkan dunia dari Klan Kegelapan.",
+    "persona-3-portable": "Kamu pindah ke kota Iwatodai dan bergabung dengan SEES, kelompok siswa yang memburu Bayangan di Jam Gelap — jam tersembunyi di antara hari ini dan besok. Siang hari jalani kehidupan sekolah dan pertemanan, malam hari daki menara Tartarus dan panggil Persona-mu untuk bertarung.",
+    "crimson-gem-saga": "Killian von Rohcoff, ksatria muda yang baru lulus akademi dan selalu sial, terseret ke perburuan Wicked Stone — artefak kuno berkekuatan besar yang diam-diam diburu banyak pihak di negeri Latein. Bersama Spinel, pemburu harta karun yang licik, dan kawan-kawan seperjalanan, ia memburu batu itu sambil dikejar gereja dan pihak-pihak yang menginginkannya.",
+    "star-ocean-second-evolution": "Claude, perwira muda Federasi, terlempar ke planet Expel yang jauh dari rumah. Di sana ia bertemu Rena, gadis desa dengan kekuatan penyembuh misterius, dan bersama-sama mereka menyelidiki Sorcery Globe — meteor yang jatuh dan membuat monster-monster di planet itu menjadi ganas.",
+    "lunar-silver-star-harmony": "Alex, pemuda desa Burg, bermimpi menjadi Dragonmaster seperti pahlawan idolanya, Dyne. Bersama sahabatnya Ramus, peri terbang Nall, dan penyanyi Luna, ia berangkat bertualang melintasi dunia Lunar — dan perlahan terseret ke dalam ancaman yang mengincar Dewi Althena sendiri.",
+    "brave-story-new-traveler": "Tatsuya, bocah biasa dari dunia kita, terseret ke Vision — dunia fantasi tempat keinginan terdalam seseorang bisa dikabulkan oleh Dewi Takdir. Demi mengubah nasib keluarganya yang hancur, ia berkelana sebagai Traveler, ditemani Yuno dan kawan-kawan seperjalanan, memburu lima permata untuk menghadap sang Dewi. Tapi Vision menyimpan rahasia gelap, dan setiap keinginan selalu punya harga.",
+    "brandish-the-dark-revenant": "Varik, pendekar pedang yang dikejar-kejar penyihir pendendam Dela, jatuh ke reruntuhan bawah tanah yang tak berujung. Satu-satunya jalan keluar adalah terus turun menembus labirin penuh monster, jebakan, dan teka-teki — sementara Dela terus memburunya dari belakang.",
+    "7th-dragon-2020": "Tahun 2020, Tokyo diserang naga-naga raksasa yang muncul entah dari mana dan mengubah kota menjadi medan perang. Kamu memimpin regu pemburu naga pilihanmu sendiri, merekrut anggota dari berbagai kelas, dan merebut kembali distrik demi distrik dari cengkeraman para naga.",
+    "popolocrois": "Pietro, pangeran kecil kerajaan PoPoLoCrois, berangkat menyelamatkan ibunya yang jiwanya terperangkap di dunia kegelapan. Ditemani penyihir kecil Narcia dan kawan-kawan, ia berkelana melintasi negeri dongeng yang hangat — menghadapi Raja Es dan kekuatan gelap yang mengancam kerajaannya.",
+    "ys-the-oath-in-felghana": "Adol Christin tiba di Felghana, tanah kelahiran sahabatnya Dogi, dan mendapati negeri itu dilanda monster yang makin ganas serta tambang yang ditutup paksa oleh penguasa setempat. Dengan pedang di tangan, Adol menelusuri reruntuhan kuno dan mengungkap rahasia di balik kekacauan Felghana.",
+    "trails-in-the-sky": "Estelle Bright yang ceria dan Joshua, saudara angkatnya yang tenang, baru saja lulus jadi bracer — penolong rakyat yang berkeliling Kerajaan Liberl menyelesaikan permintaan warga. Perjalanan pertama mereka terasa seperti petualangan biasa, sampai ayah mereka menghilang dan negeri yang damai itu ternyata menyimpan konspirasi besar."
+  };
+  if (STORIES[p.slug]) {
+    root.appendChild(el("h4", "gp-h", "Sinopsis"));
+    root.appendChild(el("div", "gp-blk", STORIES[p.slug]));
   }
 
 

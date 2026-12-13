@@ -222,7 +222,8 @@ section.block { padding: 2rem 0 .6rem; }
 .gp-hero video { width: 100%; display: block; aspect-ratio: 960/428; object-fit: contain; background: #000; }
 .gp-badge { background: #8B5CF6; color: #fff; font-size: .62rem; font-weight: 800; border-radius: 12px; padding: .2rem .55rem; margin-left: auto; white-space: nowrap; }
 .gp-meta { color: #8b97ad; font-size: .85rem; margin-top: .3rem; }
-.gp-h { font-size: 1.05rem; font-weight: 800; margin: 1.4rem 0 .5rem; }
+.gp-h { font-size: 1.4rem; line-height: 1.25; font-weight: 800; margin: 1.4rem 0 .6rem; position: relative; padding-left: .7rem; }
+.gp-h::before { content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 4px; border-radius: 999px; background: linear-gradient(180deg, var(--primary), var(--secondary)); }
 .gp-blk { background: #101827; border: 1px solid #252D3D; border-radius: 12px; padding: .8rem; font-size: .9rem; color: #C7D0E0; }
 .gp-row { display: flex; gap: .5rem; } .gp-row > * { flex: 1; min-width: 0; }
 .gp-q { border-left: 3px solid #8B5CF6; font-style: italic; }
