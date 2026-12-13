@@ -148,7 +148,7 @@ function render(p, stats, releases, builds, projects) {
   bugBox.appendChild(el("b", null, "Menemukan bug?"));
   bugBox.appendChild(el("p", "gp-bug-sub", "Ceritakan bug-nya di sini. Laporanmu membantu patch berikutnya jadi lebih baik."));
   var bugText = el("textarea", "gp-bug-text");
-  bugText.placeholder = "Contoh: dialog di kota membeku sesudah bicara dengan penjaga toko…";
+  bugText.placeholder = "";
   bugText.rows = 3; bugText.maxLength = 1000;
   bugBox.appendChild(bugText);
   var bugHoney = el("input", "gp-bug-honey"); bugHoney.type = "text"; bugHoney.tabIndex = -1; bugHoney.autocomplete = "off";
