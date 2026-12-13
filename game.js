@@ -15,6 +15,9 @@ var COVER_SLIDESHOWS = {
   "brave-story-new-traveler": ["brave-shot-1.jpg", "brave-shot-2.jpg", "brave-shot-3.jpg", "brave-shot-4.jpg", "brave-shot-5.jpg"],
   "ys-the-oath-in-felghana": ["ys-shot-1.jpg", "ys-shot-2.jpg", "ys-shot-3.jpg", "ys-shot-4.jpg", "ys-shot-5.jpg"]
 };
+var GAME_VIDEOS = {
+  "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" }
+};
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
   "lunar-silver-star-harmony": "lunar/", "brandish-the-dark-revenant": "brandish/",
@@ -87,12 +90,23 @@ function render(p, stats, releases, builds, projects) {
 
   var hero = el("div", "gp-hero");
   var shots = COVER_SLIDESHOWS[p.slug];
+  var vid = GAME_VIDEOS[p.slug];
+  if (vid) {
+    var v = el("video");
+    v.src = vid.src; v.poster = vid.poster;
+    v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("aria-label", "Cuplikan permainan " + p.name);
+    v.addEventListener("click", function () { if (v.paused) { v.play(); } else { v.pause(); } });
+    hero.appendChild(v);
+    root.appendChild(hero);
+  } else {
   var img = el("img");
   img.src = shots ? "../assets/" + shots[0] : (p.cover_url || "../assets/" + p.slug + ".jpg");
   img.alt = "Sampul " + p.name;
   hero.appendChild(img);
   root.appendChild(hero);
-  if (shots && shots.length > 1) {
+  }
+  if (!vid && shots && shots.length > 1) {
     var idx = 0;
     setInterval(function () { idx = (idx + 1) % shots.length; img.src = "../assets/" + shots[idx]; }, 4000);
   }

@@ -218,7 +218,7 @@ section.block { padding: 2rem 0 .6rem; }
 .game-link:hover, .game-link:focus { color: #FFFFFF; }
 .game-chev { margin-left: auto; color: #A78BFA; font-size: 1.1rem; font-weight: 700; }
 .gp-hero { position: relative; border-radius: 16px; overflow: hidden; margin-top: 1rem; }
-.gp-hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+.gp-hero img, .gp-hero video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; background: #000; }
 .gp-badge { background: #8B5CF6; color: #fff; font-size: .62rem; font-weight: 800; border-radius: 12px; padding: .2rem .55rem; margin-left: auto; white-space: nowrap; }
 .gp-meta { color: #8b97ad; font-size: .85rem; margin-top: .3rem; }
 .gp-h { font-size: 1.05rem; font-weight: 800; margin: 1.4rem 0 .5rem; }
