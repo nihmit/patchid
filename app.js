@@ -419,7 +419,7 @@ function statsBlock(p) {
 function gameCard(p, withDownload) {
   var s = statsOf(p);
   var pct = displayPct(p);
-  var card = el("article", "game-card");
+  var card = el("article", "game-card"); card.id = "game-" + p.slug;
 
   var cw = el("div", "cover-wrap");
   var shots = COVER_SLIDESHOWS[p.slug];
@@ -1191,6 +1191,10 @@ function settleAnchor() {
   anchorSettled = true;
   if (!location.hash || location.hash === "#atas") return;
   var target = document.querySelector(location.hash);
+  if (!target && location.hash.indexOf("#game-") === 0 && !state.showAllDownloads) {
+    state.showAllDownloads = true; renderDownloads();
+    target = document.querySelector(location.hash);
+  }
   if (target) {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
