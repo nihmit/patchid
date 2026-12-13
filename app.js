@@ -98,7 +98,8 @@ var COVER_SLIDESHOWS = {
   "popolocrois": ["assets/popolocrois-shot-1.jpg", "assets/popolocrois-shot-2.jpg", "assets/popolocrois-shot-3.jpg", "assets/popolocrois-shot-4.jpg", "assets/popolocrois-shot-5.jpg"],
   "crimson-gem-saga": ["assets/crimson-shot-1.jpg", "assets/crimson-shot-2.jpg", "assets/crimson-shot-3.jpg", "assets/crimson-shot-4.jpg", "assets/crimson-shot-5.jpg"],
   "brave-story-new-traveler": ["assets/brave-shot-1.jpg", "assets/brave-shot-2.jpg", "assets/brave-shot-3.jpg", "assets/brave-shot-4.jpg", "assets/brave-shot-5.jpg"],
-  "ys-the-oath-in-felghana": ["assets/ys-shot-1.jpg", "assets/ys-shot-2.jpg", "assets/ys-shot-3.jpg", "assets/ys-shot-4.jpg", "assets/ys-shot-5.jpg"]
+  "ys-the-oath-in-felghana": ["assets/ys-shot-1.jpg", "assets/ys-shot-2.jpg", "assets/ys-shot-3.jpg", "assets/ys-shot-4.jpg", "assets/ys-shot-5.jpg"],
+  "trails-in-the-sky": ["assets/trails-shot-1.jpg", "assets/trails-shot-2.jpg", "assets/trails-shot-3.jpg", "assets/trails-shot-4.jpg", "assets/trails-shot-5.jpg"]
 };
 /* Tampilkan slide tertentu pada satu slideshow. */
 function showSlide(cw, idx) {
