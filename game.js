@@ -17,7 +17,8 @@ var COVER_SLIDESHOWS = {
   "trails-in-the-sky": ["trails-shot-1.jpg", "trails-shot-2.jpg", "trails-shot-3.jpg", "trails-shot-4.jpg", "trails-shot-5.jpg"]
 };
 var GAME_VIDEOS = {
-  "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" }
+  "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
+  "popolocrois": { src: "../assets/videos/popolocrois.mp4", poster: "../assets/videos/popolocrois-poster.jpg" }
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
