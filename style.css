@@ -576,3 +576,17 @@ details.checksum { position: relative; background: transparent; }
 .game-card { -webkit-tap-highlight-color: transparent; }
 details.checksum summary { -webkit-tap-highlight-color: transparent; }
 @media (hover: none) { .game-card { transition: none; } }
+.gp-comments { margin-top: 1.2rem; }
+.gp-clist { display: grid; gap: .6rem; margin-bottom: .8rem; }
+.gp-citem { background: #151B28; border: 1px solid #252D3D; border-radius: 12px; padding: .7rem .9rem; }
+.gp-chead { font-size: .88rem; }
+.gp-ctime { color: #64748B; font-size: .78rem; }
+.gp-cbug { background: rgba(245,158,11,.15); color: #F59E0B; border-radius: 99px; padding: 1px 8px; font-size: .72rem; font-weight: 700; margin-left: .4rem; }
+.gp-cmsg { margin: .35rem 0 0; font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
+.gp-cempty { color: #94A3B8; font-size: .88rem; margin: 0; }
+.gp-cname { width: 100%; box-sizing: border-box; background: #0d1322; border: 1px solid #252D3D; border-radius: 10px; padding: .65rem .8rem; color: #E6EAF2; margin-bottom: .6rem; font: inherit; }
+.gp-kind { border: 1px solid #252D3D; background: transparent; color: #94A3B8; border-radius: 99px; padding: .45rem 1rem; font: inherit; font-size: .85rem; cursor: pointer; }
+.gp-kind.on { border-color: #8B5CF6; color: #C4B5FD; font-weight: 700; }
+.gp-kind.bug.on { border-color: #F59E0B; color: #F59E0B; }
+.gp-cmore { background: transparent; border: 1px solid #252D3D; color: #C4B5FD; border-radius: 99px; padding: .45rem 1.1rem; font: inherit; font-size: .85rem; cursor: pointer; margin-bottom: .8rem; }
+.gp-comments .gp-bug-btn { margin-left: auto; }
