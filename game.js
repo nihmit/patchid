@@ -18,7 +18,11 @@ var COVER_SLIDESHOWS = {
 };
 var GAME_VIDEOS = {
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
-  "popolocrois": { src: "../assets/videos/popolocrois.mp4", poster: "../assets/videos/popolocrois-poster.jpg" }
+  "popolocrois": { src: "../assets/videos/popolocrois.mp4", poster: "../assets/videos/popolocrois-poster.jpg" },
+  "ys-the-oath-in-felghana": { src: "../assets/videos/ys-felghana.mp4", poster: "../assets/videos/ys-felghana-poster.jpg" },
+  "brave-story-new-traveler": { src: "../assets/videos/brave-story.mp4", poster: "../assets/videos/brave-story-poster.jpg" },
+  "lunar-silver-star-harmony": { src: "../assets/videos/lunar.mp4", poster: "../assets/videos/lunar-poster.jpg" },
+  "trails-in-the-sky": { src: "../assets/videos/trails-in-the-sky.mp4", poster: "../assets/videos/trails-in-the-sky-poster.jpg" }
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
