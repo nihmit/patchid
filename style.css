@@ -598,3 +598,4 @@ details.checksum summary { -webkit-tap-highlight-color: transparent; }
 .gp-cand-note { margin: .35rem 0 0; font-size: .88rem; line-height: 1.6; color: #CBD5E1; }
 @keyframes updateGlow { 0%,100% { box-shadow: 0 0 2px rgba(167,139,250,.4); } 50% { box-shadow: 0 0 12px rgba(167,139,250,.95); } }
 .update-label { background: #1E1B4B; border: 1px solid #A78BFA; color: #EDE9FE; font-weight: 800; border-radius: 4px; padding: 0 4px; font-size: 8px; line-height: 1.6; letter-spacing: .4px; animation: updateGlow 1.8s ease-in-out infinite; flex: none; }
+.update-label { vertical-align: 2px; white-space: nowrap; }
