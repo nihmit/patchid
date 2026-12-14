@@ -18,7 +18,7 @@
    "final": 129229,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v6 lolos uji main; unduh di kartu atas."
+   "note": "Patch v7 lolos uji main; unduh di kartu atas."
   },
   {
    "name": "Mystic Chronicles",
@@ -28,7 +28,7 @@
    "final": 18660,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v11 sudah rilis (uji main 5/6 modul lolos); unduh di kartu atas. Patch v13 belum lolos uji boot (masih berhenti di dialog Memory Stick sebelum layar judul); audit akar masalah dan perbaikan berjalan. Patch ID mencatat 18.660/18.660 baris diterjemahkan (Final 18.660 dan Draf 0); 0 baris belum diterjemahkan."
+   "note": "Patch v11 sudah rilis (uji main 5/6 modul lolos); unduh di kartu atas. Patch v13 terverifikasi statis; menunggu uji main."
   },
   {
    "name": "Brandish - The Dark Revenant",
@@ -48,7 +48,7 @@
    "final": 131545,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v12 lolos uji main; unduh di kartu atas."
+   "note": "Patch v12 lolos uji main; unduh di kartu atas. Patch v15 kandidat belum dirilis; menunggu uji main."
   },
   {
    "name": "Lunar - Silver Star Harmony",
@@ -58,7 +58,7 @@
    "final": 13663,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v4 lolos uji main; unduh di kartu atas."
+   "note": "Patch v7 lolos uji main; unduh di kartu atas."
   },
   {
    "name": "Brave Story - New Traveler",
@@ -78,7 +78,7 @@
    "final": 11721,
    "status": "testing",
    "statusLabel": "Menunggu uji main",
-   "note": "Patch v8 terverifikasi statis; menunggu uji main."
+   "note": "Patch v9 terverifikasi statis; menunggu uji main."
   },
   {
    "name": "PoPoLoCrois",
@@ -106,11 +106,11 @@
    "translated": 55326,
    "total": 63143,
    "final": 55326,
-   "status": "working",
-   "statusLabel": "Sedang diterjemahkan",
-   "note": "Penerjemahan berjalan: 55.326 dari 63.143 string diterjemahkan."
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v3 lolos uji main; unduh di kartu atas."
   }
  ],
  "source": "Patch ID",
- "updatedAt": "2026-12-14 07:05 WIT"
+ "updatedAt": "2026-12-15 07:04 WIT"
 }
