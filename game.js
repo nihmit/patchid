@@ -171,7 +171,7 @@ function render(p, stats, releases, builds, projects) {
   var CANDIDATES = {
     "lunar-silver-star-harmony": { v: "v6", note: "Nama item, skill, karakter, musuh, toko, dan tempat kembali Inggris asli; deskripsi tetap Indonesia." },
     "mystic-chronicles": { v: "v14", note: "Ribuan perbaikan kata dari peninjauan ulang; menunggu uji main sebelum menggantikan v11." },
-    "7th-dragon-2020": { v: "v8", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin ditambahkan." },
+    "7th-dragon-2020": { v: "v9", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin; file patch lebih padat." },
     "trails-in-the-sky": { v: "v3", note: "Catatan Bracer halaman kanan bahasa Indonesia; daftar kiri dan nama tempat tetap Inggris." }
   };
   if (TRANSLATED[p.slug]) {
