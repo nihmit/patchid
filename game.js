@@ -169,7 +169,6 @@ function render(p, stats, releases, builds, projects) {
     "trails-in-the-sky": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, quartz, dan misi", "Buku Carnelia dan Liberl News"]
   };
   var CANDIDATES = {
-    "lunar-silver-star-harmony": { v: "v7", note: "Nama item, skill, karakter, musuh, toko, dan tempat kembali Inggris asli; deskripsi tetap Indonesia." },
     "mystic-chronicles": { v: "v14", note: "Ribuan perbaikan kata dari peninjauan ulang; menunggu uji main sebelum menggantikan v11." },
     "7th-dragon-2020": { v: "v9", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin; file patch lebih padat." }
   };
