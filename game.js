@@ -155,6 +155,42 @@ function render(p, stats, releases, builds, projects) {
     root.appendChild(el("div", "gp-blk", STORIES[p.slug]));
   }
 
+  var TRANSLATED = {
+    "star-ocean-second-evolution": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
+    "persona-3-portable": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, skill, dan Social Link"],
+    "lunar-silver-star-harmony": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
+    "brandish-the-dark-revenant": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
+    "mystic-chronicles": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, skill, dan misi"],
+    "crimson-gem-saga": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
+    "popolocrois": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
+    "brave-story-new-traveler": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
+    "7th-dragon-2020": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi skill, item, dan misi"],
+    "ys-the-oath-in-felghana": ["Dialog cerita dan percakapan NPC", "Menu, jurnal, dan petunjuk permainan", "Deskripsi item dan museum"],
+    "trails-in-the-sky": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, quartz, dan misi", "Buku Carnelia dan Liberl News"]
+  };
+  var CANDIDATES = {
+    "lunar-silver-star-harmony": { v: "v5", note: "Nama item, skill, karakter, musuh, toko, dan tempat kembali Inggris asli; deskripsi tetap Indonesia." },
+    "mystic-chronicles": { v: "v14", note: "Ribuan perbaikan kata dari peninjauan ulang; menunggu uji main sebelum menggantikan v11." },
+    "7th-dragon-2020": { v: "v8", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin ditambahkan." },
+    "trails-in-the-sky": { v: "v3", note: "Catatan Bracer halaman kanan bahasa Indonesia; daftar kiri dan nama tempat tetap Inggris." }
+  };
+  if (TRANSLATED[p.slug]) {
+    root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
+    var tBox = el("div", "gp-blk gp-translated");
+    TRANSLATED[p.slug].forEach(function (line) { tBox.appendChild(el("div", "gp-tline", "✓ " + line)); });
+    root.appendChild(tBox);
+    var cand = CANDIDATES[p.slug];
+    if (cand) {
+      var cBox2 = el("div", "gp-blk gp-candidate");
+      var cHead = el("div", "gp-cand-head");
+      cHead.appendChild(el("b", null, cand.v));
+      cHead.appendChild(el("span", "gp-cand-label", "menunggu uji main · belum rilis"));
+      cBox2.appendChild(cHead);
+      cBox2.appendChild(el("p", "gp-cand-note", cand.note));
+      root.appendChild(cBox2);
+    }
+  }
+
 
   var cBox = el("div", "gp-comments");
   cBox.appendChild(el("h4", "gp-h", "Komentar"));
