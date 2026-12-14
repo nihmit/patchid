@@ -489,16 +489,19 @@ function gameCard(p, withDownload) {
 
   var body = el("div", "card-body");
   var titleRow = el("div", "title-row");
-  var nameDot = badge(p.status, p.status_label);
-  nameDot.classList.add("inname");
-  titleRow.appendChild(nameDot);
+  var RECENT_UPDATES = { "lunar-silver-star-harmony": "2026-12-21", "trails-in-the-sky": "2026-12-21", "persona-3-portable": "2026-12-21" };
+  var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
+  if (!hasUpdate) {
+    var nameDot = badge(p.status, p.status_label);
+    nameDot.classList.add("inname");
+    titleRow.appendChild(nameDot);
+  }
   var nameLink = el("a", "game-link", p.name);
   nameLink.href = GAME_PAGES[p.slug] || "#";
   var nameH = el("h3");
   nameH.appendChild(nameLink);
   titleRow.appendChild(nameH);
-  var RECENT_UPDATES = { "lunar-silver-star-harmony": "2026-12-21", "trails-in-the-sky": "2026-12-21", "persona-3-portable": "2026-12-21" };
-  if (RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00")) {
+  if (hasUpdate) {
     nameH.appendChild(document.createTextNode(" "));
     nameH.appendChild(el("span", "update-label", "UPDATE"));
   }
