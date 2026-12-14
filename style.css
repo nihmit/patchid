@@ -590,3 +590,9 @@ details.checksum summary { -webkit-tap-highlight-color: transparent; }
 .gp-kind.bug.on { border-color: #F59E0B; color: #F59E0B; }
 .gp-cmore { background: transparent; border: 1px solid #252D3D; color: #C4B5FD; border-radius: 99px; padding: .45rem 1.1rem; font: inherit; font-size: .85rem; cursor: pointer; margin-bottom: .8rem; }
 .gp-comments .gp-bug-btn { margin-left: auto; }
+.gp-translated { margin-bottom: .8rem; }
+.gp-tline { font-size: .9rem; line-height: 1.8; color: #CBD5E1; }
+.gp-candidate { border: 1px dashed #F59E0B; margin-bottom: .8rem; }
+.gp-cand-head { display: flex; justify-content: space-between; align-items: center; }
+.gp-cand-label { color: #F59E0B; font-size: .72rem; font-weight: 700; }
+.gp-cand-note { margin: .35rem 0 0; font-size: .88rem; line-height: 1.6; color: #CBD5E1; }
