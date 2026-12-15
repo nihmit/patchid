@@ -36,7 +36,8 @@ var GAME_LINKS = {
   "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois",
   "ys-the-oath-in-felghana": "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana",
   "trails-in-the-sky": "https://drive.google.com/file/d/1tG27_W_KZ3j_j0alzV-RppSocPOTt_Rr/view?usp=drivesdk",
-  "ragnarok-tactics": "https://www.blueroms.ws/game/psp/ragnarok_tactics"
+  "ragnarok-tactics": "https://www.blueroms.ws/game/psp/ragnarok_tactics",
+  "monster-hunter-freedom-unite": "https://www.blueroms.ws/game/psp/monster_hunter_freedom_unite___"
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
@@ -44,7 +45,8 @@ var GAME_PAGES = {
   "mystic-chronicles": "mystic/", "crimson-gem-saga": "crimson/",
   "popolocrois": "popolocrois/", "brave-story-new-traveler": "brave-story/", "7th-dragon-2020": "7th-dragon/",
   "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/",
-  "ragnarok-tactics": "ragnarok-tactics/"
+  "ragnarok-tactics": "ragnarok-tactics/",
+  "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -176,7 +178,8 @@ function render(p, stats, releases, builds, projects) {
     "popolocrois": "Pietro, pangeran kecil kerajaan PoPoLoCrois, berangkat menyelamatkan ibunya yang jiwanya terperangkap di dunia kegelapan. Ditemani penyihir kecil Narcia dan kawan-kawan, ia berkelana melintasi negeri dongeng yang hangat — menghadapi Raja Es dan kekuatan gelap yang mengancam kerajaannya.",
     "ys-the-oath-in-felghana": "Adol Christin tiba di Felghana, tanah kelahiran sahabatnya Dogi, dan mendapati negeri itu dilanda monster yang makin ganas serta tambang yang ditutup paksa oleh penguasa setempat. Dengan pedang di tangan, Adol menelusuri reruntuhan kuno dan mengungkap rahasia di balik kekacauan Felghana.",
     "trails-in-the-sky": "Estelle Bright yang ceria dan Joshua, saudara angkatnya yang tenang, baru saja lulus jadi bracer — penolong rakyat yang berkeliling Kerajaan Liberl menyelesaikan permintaan warga. Perjalanan pertama mereka terasa seperti petualangan biasa, sampai ayah mereka menghilang dan negeri yang damai itu ternyata menyimpan konspirasi besar.",
-    "ragnarok-tactics": "Semenanjung Grantria diperebutkan dua negara: Kekaisaran Branshaldo dan Republik Aura, yang perdamaiannya rapuh sejak lama. Kamu anggota Milisi Toren yang terseret ke tengah ketegangan itu — dan harus memilih berpihak ke Kekaisaran, ke Republik, atau tetap bersama milisi. Setiap pilihan mengubah jalan cerita dan akhir perang, dengan lima akhir berbeda menanti di ujungnya."
+    "ragnarok-tactics": "Semenanjung Grantria diperebutkan dua negara: Kekaisaran Branshaldo dan Republik Aura, yang perdamaiannya rapuh sejak lama. Kamu anggota Milisi Toren yang terseret ke tengah ketegangan itu — dan harus memilih berpihak ke Kekaisaran, ke Republik, atau tetap bersama milisi. Setiap pilihan mengubah jalan cerita dan akhir perang, dengan lima akhir berbeda menanti di ujungnya.",
+    "monster-hunter-freedom-unite": "Kamu pemburu baru yang diserang Tigrex di Pegunungan Bersalju sampai jatuh dari tebing, lalu diselamatkan dan dibawa ke Pokke Village. Desa itu baru ditinggal pemburu lamanya yang pensiun karena Tigrex yang sama, jadi keamanan Pokke kini ada di tanganmu. Ambil Quest dari kepala desa dan Guild, buru monster raksasa, lalu tempa bagian tubuhnya jadi senjata dan armor yang lebih kuat untuk menghadapi buruan yang lebih berbahaya."
   };
   if (STORIES[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Sinopsis"));
@@ -195,12 +198,14 @@ function render(p, stats, releases, builds, projects) {
     "7th-dragon-2020": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi skill, item, dan misi"],
     "ys-the-oath-in-felghana": ["Dialog cerita dan percakapan NPC", "Menu, jurnal, dan petunjuk permainan", "Deskripsi item dan museum"],
     "trails-in-the-sky": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, quartz, dan misi", "Buku Carnelia dan Liberl News"],
-    "ragnarok-tactics": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"]
+    "ragnarok-tactics": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
+    "monster-hunter-freedom-unite": ["Dialog dan percakapan penduduk desa", "Menu, tutorial, dan pesan sistem", "Deskripsi item, senjata, armor, dan monster", "479 Quest"]
   };
   var CANDIDATES = {
     "mystic-chronicles": { v: "v14", note: "Ribuan perbaikan kata dari peninjauan ulang; menunggu uji main sebelum menggantikan v11." },
     "7th-dragon-2020": { v: "v9", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin; file patch lebih padat." },
-    "ragnarok-tactics": { v: "Sedang dikerjakan", label: "belum rilis", note: "Terjemahan baru tahap awal; cakupan di atas adalah yang sedang dikerjakan, bukan yang sudah selesai." }
+    "ragnarok-tactics": { v: "Sedang dikerjakan", label: "belum rilis", note: "Terjemahan baru tahap awal; cakupan di atas adalah yang sedang dikerjakan, bukan yang sudah selesai." },
+    "monster-hunter-freedom-unite": { v: "v1", note: "Kandidat pertama; menunggu uji main sebelum rilis. Nama item, skill, monster, dan istilah Monster Hunter tetap Inggris asli." }
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
