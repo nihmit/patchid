@@ -24,6 +24,19 @@ var GAME_VIDEOS = {
   "lunar-silver-star-harmony": { src: "../assets/videos/lunar.mp4", poster: "../assets/videos/lunar-poster.jpg" },
   "trails-in-the-sky": { src: "../assets/videos/trails-in-the-sky.mp4", poster: "../assets/videos/trails-in-the-sky-poster.jpg" }
 };
+var GAME_LINKS = {
+  "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
+  "persona-3-portable": "https://www.blueroms.ws/game/psp/shin_megami_tensei_persona_3_portable",
+  "mystic-chronicles": "https://drive.google.com/file/d/1M5CsWadTAQHRdVRoY1HJeYjC3qFRpHfv/view",
+  "brandish-the-dark-revenant": "https://www.blueroms.ws/game/psp/brandish_the_dark_revenant",
+  "star-ocean-second-evolution": "https://www.blueroms.ws/game/psp/star_ocean_second_evolution",
+  "lunar-silver-star-harmony": "https://www.blueroms.ws/game/psp/lunar_silver_star_harmony",
+  "brave-story-new-traveler": "https://www.blueroms.ws/game/psp/brave_story_new_traveler",
+  "7th-dragon-2020": "https://www.romsgames.net/playstation-portable-rom-7th-dragon-2020/",
+  "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois",
+  "ys-the-oath-in-felghana": "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana",
+  "trails-in-the-sky": "https://drive.google.com/file/d/1tG27_W_KZ3j_j0alzV-RppSocPOTt_Rr/view?usp=drivesdk"
+};
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
   "lunar-silver-star-harmony": "lunar/", "brandish-the-dark-revenant": "brandish/",
@@ -125,7 +138,21 @@ function render(p, stats, releases, builds, projects) {
   root.appendChild(nameRow);
 
 
-  var btns = el("div", "btn-row");
+  var btns = el("div", "btn-duo gp-btns");
+  if (ready && latest && latest.download_url) {
+    var lp = el("a", "btn", "Link patch"); lp.href = latest.download_url; btns.appendChild(lp);
+  }
+  if (GAME_LINKS[p.slug]) {
+    var lg = el("a", "btn", "Link game"); lg.href = GAME_LINKS[p.slug]; lg.target = "_blank"; lg.rel = "noopener noreferrer"; btns.appendChild(lg);
+  }
+  var lb = el("button", "btn", "Lapor bug"); lb.type = "button";
+  lb.addEventListener("click", function () {
+    var box = document.querySelector(".gp-comments");
+    var bugBtn = document.querySelector(".gp-kind.bug");
+    if (bugBtn) bugBtn.click();
+    if (box) box.scrollIntoView({ behavior: "smooth" });
+  });
+  btns.appendChild(lb);
   root.appendChild(btns);
 
   if (ready) {
