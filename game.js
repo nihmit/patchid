@@ -218,26 +218,23 @@ function render(p, stats, releases, builds, projects) {
 
 
   var cBox = el("div", "gp-comments");
-  cBox.appendChild(el("h4", "gp-h", "Komentar"));
-  cBox.appendChild(el("p", "gp-bug-sub", "Tulis komentar atau laporkan bug patch ini. Komentarmu tampil untuk semua pengunjung."));
+  cBox.appendChild(el("h4", "gp-h", "Lapor bug"));
+  cBox.appendChild(el("p", "gp-bug-sub", "Menemukan bug di patch ini? Laporkan di sini, laporanmu tampil untuk semua pengunjung."));
   var cList = el("div", "gp-clist");
   cBox.appendChild(cList);
   var cMore = el("button", "gp-cmore", "Muat lagi"); cMore.type = "button"; cMore.hidden = true;
   cBox.appendChild(cMore);
   var cName = el("input", "gp-cname"); cName.type = "text"; cName.maxLength = 30; cName.placeholder = "Nama kamu (boleh kosong)";
   cBox.appendChild(cName);
-  var cText = el("textarea", "gp-bug-text"); cText.rows = 3; cText.maxLength = 500; cText.placeholder = "Tulis komentar atau laporan bug…";
+  var cText = el("textarea", "gp-bug-text"); cText.rows = 3; cText.maxLength = 500; cText.placeholder = "Tulis laporan bug…";
   cBox.appendChild(cText);
   var cHoney = el("input", "gp-bug-honey"); cHoney.type = "text"; cHoney.tabIndex = -1; cHoney.autocomplete = "off";
   cBox.appendChild(cHoney);
   var cRow = el("div", "gp-bug-row");
-  var kind = "komentar";
-  var kBtn1 = el("button", "gp-kind on", "Komentar"); kBtn1.type = "button";
-  var kBtn2 = el("button", "gp-kind bug", "Lapor bug"); kBtn2.type = "button";
-  kBtn1.addEventListener("click", function () { kind = "komentar"; kBtn1.classList.add("on"); kBtn2.classList.remove("on"); });
-  kBtn2.addEventListener("click", function () { kind = "bug"; kBtn2.classList.add("on"); kBtn1.classList.remove("on"); });
+  var kind = "bug";
+  var kBtn2 = el("button", "gp-kind bug on", "Lapor bug"); kBtn2.type = "button";
   var cBtn = el("button", "gp-bug-btn", "Kirim"); cBtn.type = "button";
-  cRow.appendChild(kBtn1); cRow.appendChild(kBtn2); cRow.appendChild(cBtn);
+  cRow.appendChild(kBtn2); cRow.appendChild(cBtn);
   cBox.appendChild(cRow);
   var cStatus = el("p", "gp-bug-status");
   cBox.appendChild(cStatus);
@@ -260,10 +257,10 @@ function render(p, stats, releases, builds, projects) {
     return item;
   }
   function loadComments() {
-    fetch(SUPABASE_URL + "/rest/v1/game_comments?project_slug=eq." + encodeURIComponent(p.slug) + "&status=eq.tampil&order=created_at.desc&limit=20&offset=" + cOffset, { headers: { apikey: SUPABASE_KEY } })
+    fetch(SUPABASE_URL + "/rest/v1/game_comments?kind=eq.bug&project_slug=eq." + encodeURIComponent(p.slug) + "&status=eq.tampil&order=created_at.desc&limit=20&offset=" + cOffset, { headers: { apikey: SUPABASE_KEY } })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) {
-        if (cOffset === 0 && !rows.length) cList.appendChild(el("p", "gp-cempty", "Belum ada komentar. Jadilah yang pertama berkomentar atau melaporkan bug patch ini."));
+        if (cOffset === 0 && !rows.length) cList.appendChild(el("p", "gp-cempty", "Belum ada laporan bug. Jadilah yang pertama melaporkan bug patch ini."));
         rows.forEach(function (c) { cList.appendChild(renderComment(c)); });
         cOffset += rows.length;
         cMore.hidden = rows.length < 20;
@@ -276,13 +273,13 @@ function render(p, stats, releases, builds, projects) {
     var name = cName.value.trim() || "Pengunjung";
     function fail(msg) { cStatus.textContent = msg; cStatus.className = "gp-bug-status err"; cSending = false; }
     if (cSending) return;
-    if (message.length < 3) { fail("Tulis komentarnya dulu ya (minimal 3 huruf)."); return; }
-    if (/https?:\/\/|www\./i.test(message) || /https?:\/\/|www\./i.test(name)) { fail("Komentar tidak boleh berisi tautan ya."); return; }
-    if (/(anjing|bangsat|kontol|memek|ngentot|bajingan|tolol|goblok)/i.test(message + " " + name)) { fail("Komentarmu mengandung kata yang tidak pantas."); return; }
+    if (message.length < 3) { fail("Tulis laporan bugnya dulu ya (minimal 3 huruf)."); return; }
+    if (/https?:\/\/|www\./i.test(message) || /https?:\/\/|www\./i.test(name)) { fail("Laporan tidak boleh berisi tautan ya."); return; }
+    if (/(anjing|bangsat|kontol|memek|ngentot|bajingan|tolol|goblok)/i.test(message + " " + name)) { fail("Laporanmu mengandung kata yang tidak pantas."); return; }
     var last = 0; try { last = +localStorage.getItem("patchid-last-comment") || 0; } catch (e) {}
     if (Date.now() - last < 30000) { fail("Tunggu sebentar sebelum mengirim lagi ya."); return; }
     if (cHoney.value || Date.now() - cOpenedAt < 2000) {
-      cStatus.textContent = "Terima kasih! Komentarmu sudah terkirim."; cStatus.className = "gp-bug-status ok"; return;
+      cStatus.textContent = "Terima kasih! Laporan bugmu sudah terkirim."; cStatus.className = "gp-bug-status ok"; return;
     }
     cSending = true;
     cStatus.textContent = "Mengirim…"; cStatus.className = "gp-bug-status";
@@ -297,7 +294,7 @@ function render(p, stats, releases, builds, projects) {
       try { localStorage.setItem("patchid-last-comment", String(Date.now())); } catch (e) {}
       var empty = cList.querySelector(".gp-cempty"); if (empty) empty.remove();
       if (rows && rows[0]) cList.insertBefore(renderComment(rows[0]), cList.firstChild);
-      cStatus.textContent = kind === "bug" ? "Terima kasih! Laporan bugmu sudah tampil dan akan diperiksa." : "Terima kasih! Komentarmu sudah tampil.";
+      cStatus.textContent = "Terima kasih! Laporan bugmu sudah tampil dan akan diperiksa.";
       cStatus.className = "gp-bug-status ok";
       cText.value = ""; cSending = false;
     }).catch(function () { fail("Gagal mengirim. Periksa koneksimu lalu coba lagi ya."); });
