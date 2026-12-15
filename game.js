@@ -205,7 +205,7 @@ function render(p, stats, releases, builds, projects) {
   var CANDIDATES = {
     "mystic-chronicles": { v: "v14", note: "Ribuan perbaikan kata dari peninjauan ulang; menunggu uji main sebelum menggantikan v11." },
     "7th-dragon-2020": { v: "v9", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin; file patch lebih padat." },
-    "ragnarok-tactics": { v: "Sedang dikerjakan", label: "belum rilis", note: "Terjemahan baru tahap awal; cakupan di atas adalah yang sedang dikerjakan, bukan yang sudah selesai." },
+    "ragnarok-tactics": { v: "v1", note: "Dialog, menu, dan deskripsi sudah Indonesia sampai tamat; teks gambar dan video masih asli." },
     "monster-hunter-freedom-unite": { v: "v1", note: "Kandidat pertama; menunggu uji main sebelum rilis. Nama item, skill, monster, dan istilah Monster Hunter tetap Inggris asli." }
   };
   if (TRANSLATED[p.slug]) {
