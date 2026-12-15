@@ -75,7 +75,8 @@ var GAME_LINKS = {
   "7th-dragon-2020": "https://www.romsgames.net/playstation-portable-rom-7th-dragon-2020/",
   "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois",
   "ys-the-oath-in-felghana": "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana",
-  "trails-in-the-sky": "https://drive.google.com/file/d/1tG27_W_KZ3j_j0alzV-RppSocPOTt_Rr/view?usp=drivesdk"
+  "trails-in-the-sky": "https://drive.google.com/file/d/1tG27_W_KZ3j_j0alzV-RppSocPOTt_Rr/view?usp=drivesdk",
+  "ragnarok-tactics": "https://www.blueroms.ws/game/psp/ragnarok_tactics"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var GAME_PAGES = {
@@ -88,7 +89,8 @@ var GAME_PAGES = {
   "popolocrois": "popolocrois/",
   "brave-story-new-traveler": "brave-story/",
   "7th-dragon-2020": "7th-dragon/",
-  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/"
+  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/",
+  "ragnarok-tactics": "ragnarok-tactics/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
@@ -348,7 +350,8 @@ var GAME_INFO = {
   "7th-dragon-2020": ["RPG", "Japan", "2011", "Imageepoch", "Sega"],
   "popolocrois": ["RPG", "USA", "2005", "Epics / Sugar & Rockets", "Agetec"],
   "ys-the-oath-in-felghana": ["Action RPG", "USA", "2010", "Nihon Falcom", "Xseed Games"],
-  "trails-in-the-sky": ["RPG", "USA", "2011", "Nihon Falcom", "Xseed Games"]
+  "trails-in-the-sky": ["RPG", "USA", "2011", "Nihon Falcom", "Xseed Games"],
+  "ragnarok-tactics": ["Tactical RPG", "USA", "2012", "Apollosoft", "Aksys Games"]
 };
 
 function detailBlock(p) {

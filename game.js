@@ -35,14 +35,16 @@ var GAME_LINKS = {
   "7th-dragon-2020": "https://www.romsgames.net/playstation-portable-rom-7th-dragon-2020/",
   "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois",
   "ys-the-oath-in-felghana": "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana",
-  "trails-in-the-sky": "https://drive.google.com/file/d/1tG27_W_KZ3j_j0alzV-RppSocPOTt_Rr/view?usp=drivesdk"
+  "trails-in-the-sky": "https://drive.google.com/file/d/1tG27_W_KZ3j_j0alzV-RppSocPOTt_Rr/view?usp=drivesdk",
+  "ragnarok-tactics": "https://www.blueroms.ws/game/psp/ragnarok_tactics"
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
   "lunar-silver-star-harmony": "lunar/", "brandish-the-dark-revenant": "brandish/",
   "mystic-chronicles": "mystic/", "crimson-gem-saga": "crimson/",
   "popolocrois": "popolocrois/", "brave-story-new-traveler": "brave-story/", "7th-dragon-2020": "7th-dragon/",
-  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/"
+  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/",
+  "ragnarok-tactics": "ragnarok-tactics/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -175,7 +177,8 @@ function render(p, stats, releases, builds, projects) {
     "7th-dragon-2020": "Tahun 2020, Tokyo diserang naga-naga raksasa yang muncul entah dari mana dan mengubah kota menjadi medan perang. Kamu memimpin regu pemburu naga pilihanmu sendiri, merekrut anggota dari berbagai kelas, dan merebut kembali distrik demi distrik dari cengkeraman para naga.",
     "popolocrois": "Pietro, pangeran kecil kerajaan PoPoLoCrois, berangkat menyelamatkan ibunya yang jiwanya terperangkap di dunia kegelapan. Ditemani penyihir kecil Narcia dan kawan-kawan, ia berkelana melintasi negeri dongeng yang hangat — menghadapi Raja Es dan kekuatan gelap yang mengancam kerajaannya.",
     "ys-the-oath-in-felghana": "Adol Christin tiba di Felghana, tanah kelahiran sahabatnya Dogi, dan mendapati negeri itu dilanda monster yang makin ganas serta tambang yang ditutup paksa oleh penguasa setempat. Dengan pedang di tangan, Adol menelusuri reruntuhan kuno dan mengungkap rahasia di balik kekacauan Felghana.",
-    "trails-in-the-sky": "Estelle Bright yang ceria dan Joshua, saudara angkatnya yang tenang, baru saja lulus jadi bracer — penolong rakyat yang berkeliling Kerajaan Liberl menyelesaikan permintaan warga. Perjalanan pertama mereka terasa seperti petualangan biasa, sampai ayah mereka menghilang dan negeri yang damai itu ternyata menyimpan konspirasi besar."
+    "trails-in-the-sky": "Estelle Bright yang ceria dan Joshua, saudara angkatnya yang tenang, baru saja lulus jadi bracer — penolong rakyat yang berkeliling Kerajaan Liberl menyelesaikan permintaan warga. Perjalanan pertama mereka terasa seperti petualangan biasa, sampai ayah mereka menghilang dan negeri yang damai itu ternyata menyimpan konspirasi besar.",
+    "ragnarok-tactics": "Semenanjung Grantria diperebutkan dua negara: Kekaisaran Branshaldo dan Republik Aura, yang perdamaiannya rapuh sejak lama. Kamu anggota Milisi Toren yang terseret ke tengah ketegangan itu — dan harus memilih berpihak ke Kekaisaran, ke Republik, atau tetap bersama milisi. Setiap pilihan mengubah jalan cerita dan akhir perang, dengan lima akhir berbeda menanti di ujungnya."
   };
   if (STORIES[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Sinopsis"));
@@ -193,11 +196,13 @@ function render(p, stats, releases, builds, projects) {
     "brave-story-new-traveler": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
     "7th-dragon-2020": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi skill, item, dan misi"],
     "ys-the-oath-in-felghana": ["Dialog cerita dan percakapan NPC", "Menu, jurnal, dan petunjuk permainan", "Deskripsi item dan museum"],
-    "trails-in-the-sky": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, quartz, dan misi", "Buku Carnelia dan Liberl News"]
+    "trails-in-the-sky": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, quartz, dan misi", "Buku Carnelia dan Liberl News"],
+    "ragnarok-tactics": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"]
   };
   var CANDIDATES = {
     "mystic-chronicles": { v: "v14", note: "Ribuan perbaikan kata dari peninjauan ulang; menunggu uji main sebelum menggantikan v11." },
-    "7th-dragon-2020": { v: "v9", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin; file patch lebih padat." }
+    "7th-dragon-2020": { v: "v9", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin; file patch lebih padat." },
+    "ragnarok-tactics": { v: "Sedang dikerjakan", label: "belum rilis", note: "Terjemahan baru tahap awal; cakupan di atas adalah yang sedang dikerjakan, bukan yang sudah selesai." }
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
@@ -209,7 +214,7 @@ function render(p, stats, releases, builds, projects) {
       var cBox2 = el("div", "gp-blk gp-candidate");
       var cHead = el("div", "gp-cand-head");
       cHead.appendChild(el("b", null, cand.v));
-      cHead.appendChild(el("span", "gp-cand-label", "menunggu uji main · belum rilis"));
+      cHead.appendChild(el("span", "gp-cand-label", cand.label || "menunggu uji main · belum rilis"));
       cBox2.appendChild(cHead);
       cBox2.appendChild(el("p", "gp-cand-note", cand.note));
       root.appendChild(cBox2);
