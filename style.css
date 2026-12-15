@@ -606,3 +606,5 @@ details.checksum summary { -webkit-tap-highlight-color: transparent; }
 .gp-bug-close { position: absolute; top: 14px; right: 16px; background: none; border: 1px solid #252D3D; color: #E6EAF2; border-radius: 999px; width: 38px; height: 38px; font-size: 20px; cursor: pointer; }
 
 body{visibility:visible}
+
+.support-note{display:block;color:#9AA7BD;font-size:13px;margin-top:4px;font-weight:400;letter-spacing:0}

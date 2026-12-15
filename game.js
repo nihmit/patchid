@@ -159,8 +159,9 @@ function render(p, stats, releases, builds, projects) {
 
   if (ready) {
     var sup = el("p", "support-line");
-    var sa = el("a", "support-link", "TRAKTIR"); sa.href = "https://saweria.co/patchid"; sa.target = "_blank"; sa.rel = "noopener";
+    var sa = el("a", "support-link", "DUKUNG PATCH ID ❤"); sa.href = "https://saweria.co/patchid"; sa.target = "_blank"; sa.rel = "noopener";
     sup.appendChild(sa);
+    sup.appendChild(el("span", "support-note", "Semua patch kami gratis, dukunganmu hadiahnya"));
     
     root.appendChild(sup);
   }
