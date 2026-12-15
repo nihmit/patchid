@@ -150,9 +150,7 @@ function render(p, stats, releases, builds, projects) {
   var lb = el("button", "btn", "Lapor bug"); lb.type = "button";
   lb.addEventListener("click", function () {
     var box = document.querySelector(".gp-comments");
-    var bugBtn = document.querySelector(".gp-kind.bug");
-    if (bugBtn) bugBtn.click();
-    if (box) box.scrollIntoView({ behavior: "smooth" });
+    if (box) box.classList.add("open");
   });
   btns.appendChild(lb);
   root.appendChild(btns);
@@ -222,7 +220,10 @@ function render(p, stats, releases, builds, projects) {
   }
 
 
-  var cBox = el("div", "gp-comments");
+  var cBox = el("div", "gp-comments gp-bug-modal");
+  var cClose = el("button", "gp-bug-close", "×"); cClose.type = "button"; cClose.setAttribute("aria-label", "Tutup");
+  cClose.addEventListener("click", function () { cBox.classList.remove("open"); });
+  cBox.appendChild(cClose);
   cBox.appendChild(el("h4", "gp-h", "Lapor bug"));
   cBox.appendChild(el("p", "gp-bug-sub", "Menemukan bug di patch ini? Laporkan di sini, laporanmu tampil untuk semua pengunjung."));
   var cList = el("div", "gp-clist");

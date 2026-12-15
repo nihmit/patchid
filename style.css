@@ -601,3 +601,6 @@ details.checksum summary { -webkit-tap-highlight-color: transparent; }
 .update-label { vertical-align: 2px; white-space: nowrap; }
 .gp-btns { display: flex; gap: .5rem; margin: .6rem 0 .2rem; }
 .gp-btns .btn { flex: 1 1 0; justify-content: center; white-space: nowrap; font-size: 13px; padding-left: 2px; padding-right: 2px; }
+.gp-bug-modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(5,8,15,.92); overflow-y: auto; padding: 64px 18px 24px; box-sizing: border-box; }
+.gp-bug-modal.open { display: block; }
+.gp-bug-close { position: absolute; top: 14px; right: 16px; background: none; border: 1px solid #252D3D; color: #E6EAF2; border-radius: 999px; width: 38px; height: 38px; font-size: 20px; cursor: pointer; }
