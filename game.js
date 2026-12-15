@@ -335,6 +335,22 @@ function render(p, stats, releases, builds, projects) {
     view.addEventListener("click", function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
 }
+function renderParts(parts) {
+  var projects = parts[0];
+  var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
+  if (!p) return false;
+  var stats = parts[1].filter(function (s) { return s.project_id === p.id; })[0] || null;
+  var releases = parts[2].filter(function (r) { return r.project_id === p.id; });
+  var builds = parts[3].filter(function (b) { return b.project_id === p.id; });
+  document.getElementById("game-root").innerHTML = "";
+  render(p, stats, releases, builds, projects);
+  return true;
+}
+var renderedCache = false;
+try {
+  var cached = localStorage.getItem("patchid-game-data");
+  if (cached) renderedCache = renderParts(JSON.parse(cached));
+} catch (e) {}
 Promise.all([
   rest("projects?select=*"),
   rest("project_statistics?select=*"),
@@ -347,7 +363,8 @@ Promise.all([
   var stats = parts[1].filter(function (s) { return s.project_id === p.id; })[0] || null;
   var releases = parts[2].filter(function (r) { return r.project_id === p.id; });
   var builds = parts[3].filter(function (b) { return b.project_id === p.id; });
-  render(p, stats, releases, builds, projects);
+  try { localStorage.setItem("patchid-game-data", JSON.stringify(parts)); } catch (e) {}
+  if (!renderedCache) renderParts(parts);
 }).catch(function () {
-  document.getElementById("game-root").textContent = "Data belum bisa dimuat. Coba segarkan halaman.";
+  if (!renderedCache) document.getElementById("game-root").textContent = "Data belum bisa dimuat. Coba segarkan halaman.";
 });
