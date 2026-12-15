@@ -313,7 +313,7 @@ function render(p, stats, releases, builds, projects) {
     var view = el("div", "gp-others-view");
     var oc = el("div", "gp-others");
     others.concat(others).forEach(function (x) {
-      var a = el("a", "gp-oc"); a.href = "../#game-" + x.slug; a.draggable = false;
+      var a = el("a", "gp-oc"); a.href = "../" + GAME_PAGES[x.slug] + "/"; a.draggable = false;
       var im = el("img"); im.src = "../assets/" + x.slug + ".jpg"; im.alt = ""; im.loading = "lazy"; im.draggable = false;
       im.addEventListener("error", function () { im.remove(); });
       a.appendChild(im);
