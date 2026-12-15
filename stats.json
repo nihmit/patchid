@@ -109,8 +109,48 @@
    "status": "ready",
    "statusLabel": "Siap unduh",
    "note": "Patch v3 lolos uji main; unduh di kartu atas."
+  },
+  {
+   "name": "Ragnarok Tactics",
+   "pct": 100,
+   "translated": 31654,
+   "total": 31654,
+   "final": 31719,
+   "status": "testing",
+   "statusLabel": "Menunggu uji main",
+   "note": "Patch v1 kandidat belum dirilis; menunggu uji main."
+  },
+  {
+   "name": "Monster Hunter Freedom Unite",
+   "pct": 92,
+   "translated": 19202,
+   "total": 20903,
+   "final": 0,
+   "status": "working",
+   "statusLabel": "Sedang diterjemahkan",
+   "note": "Patch v1 kandidat belum dirilis; menunggu uji main."
+  },
+  {
+   "name": "Monster Kingdom - Jewel Summoner",
+   "pct": 75,
+   "translated": 8540,
+   "total": 11408,
+   "final": 0,
+   "status": "working",
+   "statusLabel": "Sedang diterjemahkan",
+   "note": "Patch v1 kandidat belum dirilis; menunggu uji main."
+  },
+  {
+   "name": "Hexyz Force",
+   "pct": 84,
+   "translated": 93851,
+   "total": 111363,
+   "final": 0,
+   "status": "working",
+   "statusLabel": "Sedang diterjemahkan",
+   "note": "Patch v1 kandidat belum dirilis; menunggu uji main."
   }
  ],
  "source": "Patch ID",
- "updatedAt": "2026-12-15 07:04 WIT"
+ "updatedAt": "2026-12-16 07:07 WIT"
 }
