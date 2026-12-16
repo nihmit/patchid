@@ -100,7 +100,7 @@ var GAME_PAGES = {
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
-  "persona-3-portable": ["assets/persona-3-portable-shot-1.jpg", "assets/persona-3-portable-shot-2.jpg", "assets/persona-3-portable-shot-3.jpg"],
+  "persona-3-portable": ["assets/persona-3-portable-shot-1.jpg", "assets/persona-3-portable-shot-2.jpg", "assets/persona-3-portable-shot-3.jpg", "assets/persona-3-portable-shot-4.jpg", "assets/persona-3-portable-shot-5.jpg"],
   "lunar-silver-star-harmony": ["assets/lunar-shot-1.jpg", "assets/lunar-shot-2.jpg", "assets/lunar-shot-3.jpg"],
   "brandish-the-dark-revenant": ["assets/brandish-shot-1.jpg", "assets/brandish-shot-2.jpg", "assets/brandish-shot-3.jpg"],
   "mystic-chronicles": ["assets/mystic-shot-1.jpg", "assets/mystic-shot-2.jpg", "assets/mystic-shot-3.jpg"],

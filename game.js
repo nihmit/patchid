@@ -22,7 +22,8 @@ var GAME_VIDEOS = {
   "ys-the-oath-in-felghana": { src: "../assets/videos/ys-felghana.mp4", poster: "../assets/videos/ys-felghana-poster.jpg" },
   "brave-story-new-traveler": { src: "../assets/videos/brave-story.mp4", poster: "../assets/videos/brave-story-poster.jpg" },
   "lunar-silver-star-harmony": { src: "../assets/videos/lunar.mp4", poster: "../assets/videos/lunar-poster.jpg" },
-  "trails-in-the-sky": { src: "../assets/videos/trails-in-the-sky.mp4", poster: "../assets/videos/trails-in-the-sky-poster.jpg" }
+  "trails-in-the-sky": { src: "../assets/videos/trails-in-the-sky.mp4", poster: "../assets/videos/trails-in-the-sky-poster.jpg" },
+  "persona-3-portable": { src: "../assets/videos/persona3.mp4", poster: "../assets/videos/persona3-poster.jpg" }
 };
 var GAME_LINKS = {
   "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
