@@ -366,10 +366,10 @@ try {
   if (cached) renderedCache = renderParts(JSON.parse(cached));
 } catch (e) {}
 Promise.all([
-  rest("projects?select=*"),
+  rest("projects?select=id,slug,name,status,cover_url"),
   rest("project_statistics?select=*"),
-  rest("releases?select=*"),
-  rest("patch_builds?select=*")
+  rest("releases?select=project_id,published,released_at,version_label,download_url"),
+  rest("patch_builds?select=project_id,released_at")
 ]).then(function (parts) {
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
