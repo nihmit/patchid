@@ -115,10 +115,10 @@
    "pct": 100,
    "translated": 31654,
    "total": 31654,
-   "final": 31719,
+   "final": 30719,
    "status": "testing",
    "statusLabel": "Menunggu uji main",
-   "note": "Patch v1 kandidat belum dirilis; menunggu uji main."
+   "note": "Patch v5 kandidat belum dirilis; menunggu uji main."
   },
   {
    "name": "Monster Hunter Freedom Unite",
@@ -128,7 +128,7 @@
    "final": 0,
    "status": "working",
    "statusLabel": "Sedang diterjemahkan",
-   "note": "Patch v1 kandidat belum dirilis; menunggu uji main."
+   "note": "Patch v2 kandidat belum dirilis; menunggu uji main."
   },
   {
    "name": "Monster Kingdom - Jewel Summoner",
@@ -138,7 +138,7 @@
    "final": 0,
    "status": "working",
    "statusLabel": "Sedang diterjemahkan",
-   "note": "Patch v1 kandidat belum dirilis; menunggu uji main."
+   "note": "Patch v2 kandidat belum dirilis; menunggu uji main."
   },
   {
    "name": "Hexyz Force",
@@ -148,9 +148,9 @@
    "final": 0,
    "status": "working",
    "statusLabel": "Sedang diterjemahkan",
-   "note": "Patch v1 kandidat belum dirilis; menunggu uji main."
+   "note": "Patch v3 kandidat belum dirilis; menunggu uji main."
   }
  ],
  "source": "Patch ID",
- "updatedAt": "2026-12-16 07:07 WIT"
+ "updatedAt": "2026-12-17 07:10 WIT"
 }
