@@ -202,14 +202,6 @@ function render(p, stats, releases, builds, projects) {
     "monster-kingdom-jewel-summoner": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
     "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"]
   };
-  var CANDIDATES = {
-    "mystic-chronicles": { v: "v14", note: "Ribuan perbaikan kata dari peninjauan ulang; menunggu uji main sebelum menggantikan v11." },
-    "7th-dragon-2020": { v: "v9", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin; file patch lebih padat." },
-    "ragnarok-tactics": { v: "v1", note: "Dialog, menu, dan deskripsi sudah Indonesia sampai tamat; teks gambar dan video masih asli." },
-    "monster-hunter-freedom-unite": { v: "v1", note: "Kandidat pertama; menunggu uji main sebelum rilis. Nama item, skill, monster, dan istilah Monster Hunter tetap Inggris asli." },
-    "monster-kingdom-jewel-summoner": { v: "v1", note: "Dialog, menu, dan deskripsi sudah Indonesia sampai tamat; nama item, skill, monster, dan istilah dunia tetap Inggris asli. Teks gambar dan film masih asli." },
-    "hexyz-force": { v: "v1", note: "Kandidat pertama, dua cerita Cecilia dan Levant; menunggu uji main sebelum rilis. Nama item, skill, dan istilah dunia tetap Inggris asli. Teks gambar dan film masih asli." }
-  };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
     var tBox = el("div", "gp-blk gp-translated");
