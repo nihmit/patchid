@@ -491,7 +491,8 @@ body { overflow-x: clip; }
 .req-top { list-style: none; margin: 0; padding: 0; }
 .req-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--border, #252D3D); font-size: 14.5px; }
 .req-row:last-child { border-bottom: none; }
-.req-name { overflow-wrap: anywhere; }
+.req-name { overflow-wrap: anywhere; text-transform: capitalize; }
+#reqSend { margin-top: 14px; }
 .req-heart { color: #f472b6; font-weight: 700; white-space: nowrap; }
 .req-empty { padding: 8px 2px; color: var(--muted, #9aa7bd); font-size: 14px; }
 
@@ -757,6 +758,6 @@ body{visibility:visible}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=119"></script>
+<script src="app.js?v=120"></script>
 </body>
 </html>
