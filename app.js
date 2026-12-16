@@ -1232,7 +1232,6 @@ function renderActivityLog() {
   track.textContent = "";
   if (!rows.length) {
     var empty = el("div", "activity-row");
-    empty.appendChild(el("span", "activity-icon", "文"));
     var etx = el("div", "activity-text", "Belum ada aktivitas terjemahan tercatat.");
     empty.appendChild(etx);
     track.appendChild(empty);
@@ -1241,7 +1240,6 @@ function renderActivityLog() {
   }
   function buildRow(e) {
     var row = el("div", "activity-row");
-    row.appendChild(el("span", "activity-icon", "文"));
     var tx = el("div", "activity-text");
     var name = titles[e.project_id] || "Patch ID";
     tx.appendChild(el("strong", null, name));
