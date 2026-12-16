@@ -46,7 +46,9 @@ var GAME_PAGES = {
   "popolocrois": "popolocrois/", "brave-story-new-traveler": "brave-story/", "7th-dragon-2020": "7th-dragon/",
   "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/",
   "ragnarok-tactics": "ragnarok-tactics/",
-  "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/"
+  "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/",
+  "monster-kingdom-jewel-summoner": "monster-kingdom-jewel-summoner/",
+  "hexyz-force": "hexyz-force/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -180,7 +182,9 @@ function render(p, stats, releases, builds, projects) {
     "ys-the-oath-in-felghana": "Adol Christin tiba di Felghana, tanah kelahiran sahabatnya Dogi, dan mendapati negeri itu dilanda monster yang makin ganas serta tambang yang ditutup paksa oleh penguasa setempat. Dengan pedang di tangan, Adol menelusuri reruntuhan kuno dan mengungkap rahasia di balik kekacauan Felghana.",
     "trails-in-the-sky": "Estelle Bright yang ceria dan Joshua, saudara angkatnya yang tenang, baru saja lulus jadi bracer — penolong rakyat yang berkeliling Kerajaan Liberl menyelesaikan permintaan warga. Perjalanan pertama mereka terasa seperti petualangan biasa, sampai ayah mereka menghilang dan negeri yang damai itu ternyata menyimpan konspirasi besar.",
     "ragnarok-tactics": "Semenanjung Grantria diperebutkan dua negara: Kekaisaran Branshaldo dan Republik Aura, yang perdamaiannya rapuh sejak lama. Kamu anggota Milisi Toren yang terseret ke tengah ketegangan itu — dan harus memilih berpihak ke Kekaisaran, ke Republik, atau tetap bersama milisi. Setiap pilihan mengubah jalan cerita dan akhir perang, dengan lima akhir berbeda menanti di ujungnya.",
-    "monster-hunter-freedom-unite": "Kamu pemburu baru yang diserang Tigrex di Pegunungan Bersalju sampai jatuh dari tebing, lalu diselamatkan dan dibawa ke Pokke Village. Desa itu baru ditinggal pemburu lamanya yang pensiun karena Tigrex yang sama, jadi keamanan Pokke kini ada di tanganmu. Ambil Quest dari kepala desa dan Guild, buru monster raksasa, lalu tempa bagian tubuhnya jadi senjata dan armor yang lebih kuat untuk menghadapi buruan yang lebih berbahaya."
+    "monster-hunter-freedom-unite": "Kamu pemburu baru yang diserang Tigrex di Pegunungan Bersalju sampai jatuh dari tebing, lalu diselamatkan dan dibawa ke Pokke Village. Desa itu baru ditinggal pemburu lamanya yang pensiun karena Tigrex yang sama, jadi keamanan Pokke kini ada di tanganmu. Ambil Quest dari kepala desa dan Guild, buru monster raksasa, lalu tempa bagian tubuhnya jadi senjata dan armor yang lebih kuat untuk menghadapi buruan yang lebih berbahaya.",
+    "monster-kingdom-jewel-summoner": "Dulu manusia dan monster hidup berdampingan, sampai Bencana Besar mengubah monster menjadi jewel — batu berisi kekuatan yang kemudian dipakai manusia sebagai sumber energi. Kini monster liar bernama Abomination mulai menyerang manusia. Vice, pemburu monster yang bisa memanggil monster dari jewel tanpa latihan, mencari Abomination bersayap yang membunuh ibunya, lalu bergabung dengan the Order dan menjalankan misi bersama dua Summoner lain.",
+    "hexyz-force": "Di Berge, dewi Norvia menciptakan kehidupan dari Force di Holy Vessel, lalu para Hexyz mengorbankan diri menyegel Delgaia, dewa kehancuran, dengan syarat suatu hari dunia harus memilih jalan penciptaan atau kehancuran. Saat Monolith penyegelnya mulai dihancurkan, Cecilia, pendeta Palfina yang malas, dan Levant, kesatria Cerulean yang dituduh berkhianat, menjalani dua cerita berbeda menuju Hour of Judgment yang sama."
   };
   if (STORIES[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Sinopsis"));
@@ -200,13 +204,17 @@ function render(p, stats, releases, builds, projects) {
     "ys-the-oath-in-felghana": ["Dialog cerita dan percakapan NPC", "Menu, jurnal, dan petunjuk permainan", "Deskripsi item dan museum"],
     "trails-in-the-sky": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, quartz, dan misi", "Buku Carnelia dan Liberl News"],
     "ragnarok-tactics": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
-    "monster-hunter-freedom-unite": ["Dialog dan percakapan penduduk desa", "Menu, tutorial, dan pesan sistem", "Deskripsi item, senjata, armor, dan monster", "479 Quest"]
+    "monster-hunter-freedom-unite": ["Dialog dan percakapan penduduk desa", "Menu, tutorial, dan pesan sistem", "Deskripsi item, senjata, armor, dan monster", "479 Quest"],
+    "monster-kingdom-jewel-summoner": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
+    "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"]
   };
   var CANDIDATES = {
     "mystic-chronicles": { v: "v14", note: "Ribuan perbaikan kata dari peninjauan ulang; menunggu uji main sebelum menggantikan v11." },
     "7th-dragon-2020": { v: "v9", note: "Papan nama tokoh cerita huruf Latin, nama lain tetap Jepang; keyboard nama Latin; file patch lebih padat." },
     "ragnarok-tactics": { v: "v1", note: "Dialog, menu, dan deskripsi sudah Indonesia sampai tamat; teks gambar dan video masih asli." },
-    "monster-hunter-freedom-unite": { v: "v1", note: "Kandidat pertama; menunggu uji main sebelum rilis. Nama item, skill, monster, dan istilah Monster Hunter tetap Inggris asli." }
+    "monster-hunter-freedom-unite": { v: "v1", note: "Kandidat pertama; menunggu uji main sebelum rilis. Nama item, skill, monster, dan istilah Monster Hunter tetap Inggris asli." },
+    "monster-kingdom-jewel-summoner": { v: "v1", note: "Dialog, menu, dan deskripsi sudah Indonesia sampai tamat; nama item, skill, monster, dan istilah dunia tetap Inggris asli. Teks gambar dan film masih asli." },
+    "hexyz-force": { v: "v1", note: "Kandidat pertama, dua cerita Cecilia dan Levant; menunggu uji main sebelum rilis. Nama item, skill, dan istilah dunia tetap Inggris asli. Teks gambar dan film masih asli." }
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));

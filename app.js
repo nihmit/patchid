@@ -92,7 +92,9 @@ var GAME_PAGES = {
   "7th-dragon-2020": "7th-dragon/",
   "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/",
   "ragnarok-tactics": "ragnarok-tactics/",
-  "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/"
+  "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/",
+  "monster-kingdom-jewel-summoner": "monster-kingdom-jewel-summoner/",
+  "hexyz-force": "hexyz-force/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
@@ -354,7 +356,9 @@ var GAME_INFO = {
   "ys-the-oath-in-felghana": ["Action RPG", "USA", "2010", "Nihon Falcom", "Xseed Games"],
   "trails-in-the-sky": ["RPG", "USA", "2011", "Nihon Falcom", "Xseed Games"],
   "ragnarok-tactics": ["Tactical RPG", "USA", "2012", "Apollosoft", "Aksys Games"],
-  "monster-hunter-freedom-unite": ["Action RPG", "USA", "2009", "Capcom", "Capcom"]
+  "monster-hunter-freedom-unite": ["Action RPG", "USA", "2009", "Capcom", "Capcom"],
+  "monster-kingdom-jewel-summoner": ["RPG", "USA", "2007", "Gaia", "Atlus"],
+  "hexyz-force": ["RPG", "USA", "2010", "Sting Entertainment", "Atlus"]
 };
 
 function detailBlock(p) {
