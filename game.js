@@ -151,12 +151,14 @@ function render(p, stats, releases, builds, projects) {
   if (GAME_LINKS[p.slug]) {
     var lg = el("a", "btn", "Link game"); lg.href = GAME_LINKS[p.slug]; lg.target = "_blank"; lg.rel = "noopener noreferrer"; btns.appendChild(lg);
   }
-  var lb = el("button", "btn", "Lapor bug"); lb.type = "button";
-  lb.addEventListener("click", function () {
-    var box = document.querySelector(".gp-comments");
-    if (box) box.classList.add("open");
-  });
-  btns.appendChild(lb);
+  if (ready) {
+    var lb = el("button", "btn", "Lapor bug"); lb.type = "button";
+    lb.addEventListener("click", function () {
+      var box = document.querySelector(".gp-comments");
+      if (box) box.classList.add("open");
+    });
+    btns.appendChild(lb);
+  }
   root.appendChild(btns);
 
 
@@ -213,16 +215,6 @@ function render(p, stats, releases, builds, projects) {
     var tBox = el("div", "gp-blk gp-translated");
     TRANSLATED[p.slug].forEach(function (line) { tBox.appendChild(el("div", "gp-tline", "✓ " + line)); });
     root.appendChild(tBox);
-    var cand = CANDIDATES[p.slug];
-    if (cand) {
-      var cBox2 = el("div", "gp-blk gp-candidate");
-      var cHead = el("div", "gp-cand-head");
-      cHead.appendChild(el("b", null, cand.v));
-      cHead.appendChild(el("span", "gp-cand-label", cand.label || "menunggu uji main · belum rilis"));
-      cBox2.appendChild(cHead);
-      cBox2.appendChild(el("p", "gp-cand-note", cand.note));
-      root.appendChild(cBox2);
-    }
   }
 
   if (ready) {
@@ -287,7 +279,7 @@ function render(p, stats, releases, builds, projects) {
     fetch(SUPABASE_URL + "/rest/v1/game_comments?kind=eq.bug&project_slug=eq." + encodeURIComponent(p.slug) + "&status=eq.tampil&order=created_at.desc&limit=20&offset=" + cOffset, { headers: { apikey: SUPABASE_KEY } })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) {
-        if (cOffset === 0 && !rows.length) cList.appendChild(el("p", "gp-cempty", "Belum ada laporan bug. Jadilah yang pertama melaporkan bug patch ini."));
+        
         rows.forEach(function (c) { cList.appendChild(renderComment(c)); });
         cOffset += rows.length;
         cMore.hidden = rows.length < 20;
