@@ -662,7 +662,6 @@ function loadRequestCounts() {
     rows.forEach(function (r) {
       var li = el("li", "req-row");
       li.appendChild(el("span", "req-name", r.game_name));
-      li.appendChild(el("span", "req-heart", "♥ " + r.total));
       list.appendChild(li);
     });
   }).catch(function () {
@@ -675,7 +674,6 @@ function sendGameRequest() {
   if (reqState.sending) return;
   var status = document.getElementById("reqStatus");
   var game = document.getElementById("reqGame").value.trim();
-  var reason = document.getElementById("reqReason").value.trim();
   function fail(msg) { status.textContent = msg; status.className = "bug-status err"; reqState.sending = false; }
   if (game.length < 2) { fail("Tulis nama game-nya dulu ya."); return; }
   var honeypot = document.getElementById("reqWebsite");
@@ -690,13 +688,12 @@ function sendGameRequest() {
   fetch(SUPABASE_URL + "/rest/v1/game_requests", {
     method: "POST",
     headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
-    body: JSON.stringify({ game_name: game, reason: reason || null })
+    body: JSON.stringify({ game_name: game })
   }).then(function (res) {
     if (!res.ok) throw new Error("http " + res.status);
     status.textContent = "Terima kasih! Request-mu sudah terkirim.";
     status.className = "bug-status ok";
     document.getElementById("reqGame").value = "";
-    document.getElementById("reqReason").value = "";
     reqState.sending = false;
     loadRequestCounts();
     setTimeout(closeRequestModal, 2200);
