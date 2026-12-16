@@ -318,7 +318,7 @@ details.checksum[open] summary::after { transform: rotate(90deg); }
   }
   .main-nav.open { display: flex; }
   .main-nav a { padding: .65rem 0; }
-  .nav-logos { justify-content: center; padding: .7rem 0 .3rem; }
+  .nav-logos { justify-content: flex-start; padding: .7rem 0 .3rem; }
   .main-nav a:last-child { border-bottom: none; }
   .hero { padding-top: 2.2rem; }
 }
