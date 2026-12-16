@@ -617,3 +617,6 @@ body{visibility:visible}
 .gp-pasang { margin-top: 1rem; }
 .gp-pasang-h { margin: 0 0 .7rem; font-size: 1.05rem; }
 .gp-pasang-video { width: 100%; border-radius: 12px; display: block; cursor: pointer; background: #000; }
+
+.gp-steps { margin: 0; padding-left: 1.4rem; line-height: 1.7; }
+.gp-uni-link { color: #A78BFA; font-weight: 700; }
