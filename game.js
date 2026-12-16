@@ -140,7 +140,7 @@ function render(p, stats, releases, builds, projects) {
   var dot = el("span", ready ? "dot-ready" : "dot-pending");
   nameRow.appendChild(dot);
   nameRow.appendChild(el("h3", null, p.name));
-  if (pub.length > 1 && latest) nameRow.appendChild(el("span", "gp-badge", "UPDATE " + (latest.version_label || "")));
+  if (pub.length > 1 && latest) nameRow.appendChild(el("span", "update-label", "UPDATE"));
   root.appendChild(nameRow);
 
 
@@ -159,14 +159,6 @@ function render(p, stats, releases, builds, projects) {
   btns.appendChild(lb);
   root.appendChild(btns);
 
-  if (ready) {
-    var sup = el("p", "support-line");
-    var sa = el("a", "support-link", "DUKUNG PATCH ID"); sa.href = "https://saweria.co/patchid"; sa.target = "_blank"; sa.rel = "noopener";
-    sup.appendChild(sa);
-    sup.appendChild(el("span", "support-note", "Semua patch disini gratis, dukunganmu sangat membantu,"));
-    
-    root.appendChild(sup);
-  }
 
 
   var STORIES = {
@@ -231,6 +223,14 @@ function render(p, stats, releases, builds, projects) {
       cBox2.appendChild(el("p", "gp-cand-note", cand.note));
       root.appendChild(cBox2);
     }
+  }
+
+  if (ready) {
+    var sup = el("p", "support-line");
+    sup.appendChild(el("span", "support-note", "Semua patch disini gratis, dukunganmu sangat membantu,"));
+    var sa = el("a", "support-link", "Beri Dukungan ›"); sa.href = "https://saweria.co/patchid"; sa.target = "_blank"; sa.rel = "noopener";
+    sup.appendChild(sa);
+    root.appendChild(sup);
   }
 
 

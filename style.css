@@ -209,8 +209,9 @@ section.block { padding: 2rem 0 .6rem; }
 .note { color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .card-actions { margin-top: auto; padding-top: .4rem; display: flex; flex-direction: column; gap: .55rem; }
 .card-actions .btn { justify-content: center; }
-.support-line { margin: 0; text-align: center; font-size: .82rem; line-height: 1.5; color: #C7D0E0; }
-.support-link { color: #A78BFA; font-weight: 800; letter-spacing: .4px; text-decoration: none; }
+.support-line { margin: 1rem 0 0; text-align: center; font-size: .85rem; line-height: 1.6; color: #94A3B8; }
+.support-note { display: block; }
+.support-link { display: inline-block; margin-top: .15rem; color: #C4B5FD; font-weight: 700; text-decoration: none; font-size: .95rem; }
 .support-link:hover, .support-link:focus { text-decoration: underline; text-underline-offset: 3px; }
 .more-btn { display: block; width: 100%; margin-top: 1rem; background: #1E2637; border: 1px solid #2E3850; color: #E6EAF2; font-weight: 700; font-size: .9rem; border-radius: 12px; padding: .8rem 0; cursor: pointer; }
 .more-btn:hover, .more-btn:focus { border-color: #8B5CF6; }
