@@ -210,6 +210,19 @@ function render(p, stats, releases, builds, projects) {
   }
 
   if (ready) {
+    var pasang = el("div", "gp-blk gp-pasang");
+    pasang.appendChild(el("h4", "gp-pasang-h", "Cara Pasang Patch"));
+    var pv = el("video", "gp-pasang-video");
+    pv.src = "../assets/videos/cara-pasang-patch.mp4";
+    pv.poster = "../assets/videos/cara-pasang-patch-poster.jpg";
+    pv.autoplay = true; pv.muted = true; pv.loop = false; pv.playsInline = true;
+    pv.setAttribute("aria-label", "Video cara pasang patch");
+    pv.addEventListener("click", function () { if (pv.ended) { pv.currentTime = 0; pv.play(); } else if (pv.paused) { pv.play(); } else { pv.pause(); } });
+    pasang.appendChild(pv);
+    root.appendChild(pasang);
+  }
+
+  if (ready) {
     var sup = el("p", "support-line");
     sup.appendChild(el("span", "support-note", "Semua patch disini gratis, dukunganmu sangat membantu,"));
     var sa = el("a", "support-link", "Beri Dukungan"); sa.href = "https://saweria.co/patchid"; sa.target = "_blank"; sa.rel = "noopener";
