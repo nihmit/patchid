@@ -1251,6 +1251,20 @@ function renderActivityLog() {
     return row;
   }
   rows.forEach(function (e) { track.appendChild(buildRow(e)); });
+  rows.forEach(function (e) { track.appendChild(buildRow(e)); });
+  if (!view.dataset.autoScroll) {
+    view.dataset.autoScroll = "1";
+    var pausedUntil = 0;
+    ["pointerdown", "touchstart", "wheel"].forEach(function (ev) {
+      view.addEventListener(ev, function () { pausedUntil = Date.now() + 4000; }, { passive: true });
+    });
+    setInterval(function () {
+      if (Date.now() < pausedUntil) return;
+      var half = track.scrollHeight / 2;
+      view.scrollTop += 0.5;
+      if (half && view.scrollTop >= half) view.scrollTop -= half;
+    }, 30);
+  }
 }
 
 function renderAll() {
