@@ -555,7 +555,7 @@ body { overflow-x: clip; }
 
 /* Log Aktivitas bergerak perlahan */
 .section-sub { color: var(--muted, #8b97ad); font-size: 12px; margin: 2px 0 0; }
-.activity-view { position: relative; height: 210px; overflow: hidden; background: #151B28; border: 1px solid #252D3D; border-radius: 14px; }
+.activity-view { position: relative; height: 210px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #151B28; border: 1px solid #252D3D; border-radius: 14px; }
 .activity-view::before, .activity-view::after { content: ""; position: absolute; left: 0; right: 0; height: 28px; z-index: 2; pointer-events: none; }
 .activity-view::before { top: 0; background: linear-gradient(#151B28, transparent); }
 .activity-view::after { bottom: 0; background: linear-gradient(transparent, #151B28); }
@@ -700,7 +700,6 @@ body{visibility:visible}
       <div id="progress-empty" class="state-box" hidden>
         <p>Tidak ada game yang cocok dengan pencarian atau filter ini.</p>
       </div>
-      <p class="updated" id="stats-updated">Data Patch ID.</p>
     </section>
 
     <section class="block" id="aktivitas">
@@ -716,27 +715,6 @@ body{visibility:visible}
 
 
 
-    <section class="block" id="faq">
-      <div class="section-head">
-        <div>
-          <h2>Pertanyaan Umum</h2>
-        </div>
-      </div>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>ISO versi apa yang harus kupakai?</summary>
-          <p>Pakai ISO versi yang sama dengan yang tertulis di kartu game (umumnya <strong>versi USA</strong>; 7th Dragon 2020 memakai <strong>versi Japan</strong>) yang MD5-nya sama dengan panel Checksum &amp; kompatibilitas. Kalau MD5-nya beda, patch tidak akan cocok — periksa dulu sebelum memasang.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Save lama saya masih bisa dipakai?</summary>
-          <p>Umumnya bisa, karena yang diubah hanya teks. Simpan salinan save lamamu dulu sebagai cadangan, lalu muat di ISO hasil patch.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Patch-nya gagal dipasang, kenapa?</summary>
-          <p>Penyebab tersering: ISO-nya bukan versi yang cocok dengan kartu game, atau patch dipasang ke ISO yang sudah terpatch. Pasang selalu ke <strong>ISO asli yang bersih</strong>, lalu cocokkan CRC32 hasil patch dengan yang tertulis di kartu game.</p>
-        </details>
-      </div>
-    </section>
 
     <section class="block" id="tentang">
       <div class="section-head">
@@ -781,6 +759,6 @@ body{visibility:visible}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=113"></script>
+<script src="app.js?v=114"></script>
 </body>
 </html>

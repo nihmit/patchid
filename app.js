@@ -1251,10 +1251,6 @@ function renderActivityLog() {
     return row;
   }
   rows.forEach(function (e) { track.appendChild(buildRow(e)); });
-  rows.forEach(function (e) { track.appendChild(buildRow(e)); });
-  var seconds = Math.max(24, rows.length * 3);
-  track.style.animationDuration = seconds + "s";
-  track.classList.add("scrolling");
 }
 
 function renderAll() {
