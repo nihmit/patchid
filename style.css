@@ -562,7 +562,10 @@ body { overflow-x: clip; }
 .gp-bug-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .gp-bug-row { display: flex; gap: .5rem; align-items: center; margin-top: .6rem; }
 .gp-bug-ver { flex: 1; background: #0B0F19; border: 1px solid #252D3D; border-radius: 10px; padding: .6rem .65rem; font-size: .85rem; color: #D1D5DB; }
-.gp-bug-btn { background: #8B5CF6; border: 0; border-radius: 10px; padding: .65rem 1.1rem; font: inherit; font-size: .88rem; font-weight: 700; color: #fff; cursor: pointer; }
+.gp-bug-btn { flex: 1; background: #0B0F19; border: 1px solid #484F66; border-radius: 14px; padding: .8rem 1.1rem; font: inherit; font-size: .95rem; font-weight: 700; color: #E6EAF2; cursor: pointer; }
+.gp-shot-btn { flex: 1; background: #0B0F19; border: 1px solid #484F66; border-radius: 14px; padding: .8rem 1.1rem; font: inherit; font-size: .95rem; font-weight: 700; color: #E6EAF2; cursor: pointer; }
+.gp-shot-preview { display: block; max-width: 180px; border-radius: 12px; margin-top: .6rem; border: 1px solid #252D3D; }
+.gp-cimg { display: block; max-width: 100%; border-radius: 12px; margin-top: .5rem; }
 .gp-bug-status { font-size: .82rem; margin: .55rem 0 0; min-height: 1em; }
 .gp-bug-status.ok { color: #22C55E; } .gp-bug-status.err { color: #F87171; }
 
@@ -602,7 +605,8 @@ details.checksum summary { -webkit-tap-highlight-color: transparent; }
 .update-label { vertical-align: 2px; white-space: nowrap; }
 .gp-btns { display: flex; gap: .5rem; margin: .6rem 0 .2rem; }
 .gp-btns .btn { flex: 1 1 0; justify-content: center; white-space: nowrap; font-size: 13px; padding-left: 2px; padding-right: 2px; }
-.gp-bug-modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(5,8,15,.92); overflow-y: auto; padding: 64px 18px 24px; box-sizing: border-box; }
+.gp-bug-modal { display: none; position: fixed; inset: 0; z-index: 60; background: #0B0F19; overflow-y: auto; padding: 64px 18px 24px; box-sizing: border-box; }
+.gp-bug-modal .gp-h { text-align: center; }
 .gp-bug-modal.open { display: block; }
 .gp-bug-close { position: absolute; top: 14px; right: 16px; background: none; border: 1px solid #252D3D; color: #E6EAF2; border-radius: 999px; width: 38px; height: 38px; font-size: 20px; cursor: pointer; }
 

@@ -239,22 +239,28 @@ function render(p, stats, releases, builds, projects) {
   cClose.addEventListener("click", function () { cBox.classList.remove("open"); });
   cBox.appendChild(cClose);
   cBox.appendChild(el("h4", "gp-h", "Lapor bug"));
-  cBox.appendChild(el("p", "gp-bug-sub", "Menemukan bug di patch ini? Laporkan di sini, laporanmu tampil untuk semua pengunjung."));
+  cBox.appendChild(el("p", "gp-bug-sub", "Menemukan bug di patch ini? Laporkan di sini, laporanmu tampil untuk semua."));
   var cList = el("div", "gp-clist");
   cBox.appendChild(cList);
   var cMore = el("button", "gp-cmore", "Muat lagi"); cMore.type = "button"; cMore.hidden = true;
   cBox.appendChild(cMore);
-  var cName = el("input", "gp-cname"); cName.type = "text"; cName.maxLength = 30; cName.placeholder = "Nama kamu (boleh kosong)";
-  cBox.appendChild(cName);
   var cText = el("textarea", "gp-bug-text"); cText.rows = 3; cText.maxLength = 500; cText.placeholder = "Tulis laporan bug…";
   cBox.appendChild(cText);
   var cHoney = el("input", "gp-bug-honey"); cHoney.type = "text"; cHoney.tabIndex = -1; cHoney.autocomplete = "off";
   cBox.appendChild(cHoney);
   var cRow = el("div", "gp-bug-row");
   var kind = "bug";
-  var kBtn2 = el("button", "gp-kind bug on", "Lapor bug"); kBtn2.type = "button";
+  var cFile = el("input", "gp-bug-file"); cFile.type = "file"; cFile.accept = "image/jpeg,image/png,image/webp"; cFile.hidden = true;
+  var cShot = el("button", "gp-shot-btn", "+ Screenshot"); cShot.type = "button";
+  cShot.addEventListener("click", function () { cFile.click(); });
+  var cPreview = el("img", "gp-shot-preview"); cPreview.alt = ""; cPreview.hidden = true;
+  cFile.addEventListener("change", function () {
+    var f = cFile.files && cFile.files[0];
+    if (f) { cPreview.src = URL.createObjectURL(f); cPreview.hidden = false; cShot.textContent = "Ganti screenshot"; }
+  });
   var cBtn = el("button", "gp-bug-btn", "Kirim"); cBtn.type = "button";
-  cRow.appendChild(kBtn2); cRow.appendChild(cBtn);
+  cRow.appendChild(cShot); cRow.appendChild(cBtn);
+  cBox.appendChild(cFile); cBox.appendChild(cPreview);
   cBox.appendChild(cRow);
   var cStatus = el("p", "gp-bug-status");
   cBox.appendChild(cStatus);
@@ -274,6 +280,7 @@ function render(p, stats, releases, builds, projects) {
     if (c.kind === "bug") head.appendChild(el("span", "gp-cbug", "Bug"));
     item.appendChild(head);
     item.appendChild(el("p", "gp-cmsg", c.message));
+    if (c.image_url) { var im = el("img", "gp-cimg"); im.src = c.image_url; im.alt = "Screenshot laporan bug"; im.loading = "lazy"; item.appendChild(im); }
     return item;
   }
   function loadComments() {
@@ -290,7 +297,7 @@ function render(p, stats, releases, builds, projects) {
   loadComments();
   cBtn.addEventListener("click", function () {
     var message = cText.value.trim();
-    var name = cName.value.trim() || "Pengunjung";
+    var name = "Pengunjung";
     function fail(msg) { cStatus.textContent = msg; cStatus.className = "gp-bug-status err"; cSending = false; }
     if (cSending) return;
     if (message.length < 3) { fail("Tulis laporan bugnya dulu ya (minimal 3 huruf)."); return; }
@@ -303,10 +310,24 @@ function render(p, stats, releases, builds, projects) {
     }
     cSending = true;
     cStatus.textContent = "Mengirim…"; cStatus.className = "gp-bug-status";
-    fetch(SUPABASE_URL + "/rest/v1/game_comments", {
-      method: "POST",
-      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=representation" },
-      body: JSON.stringify({ project_slug: p.slug, display_name: name, kind: kind, message: message })
+    var shotFile = cFile.files && cFile.files[0];
+    var upload = Promise.resolve(null);
+    if (shotFile) {
+      if (shotFile.size > 2097152) { fail("Screenshot terlalu besar (maksimal 2 MB)."); return; }
+      var ext = (shotFile.name.split(".").pop() || "jpg").toLowerCase();
+      var path = p.slug + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+      upload = fetch(SUPABASE_URL + "/storage/v1/object/bug-screenshots/" + path, {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": shotFile.type },
+        body: shotFile
+      }).then(function (r) { if (!r.ok) throw new Error("upload"); return SUPABASE_URL + "/storage/v1/object/public/bug-screenshots/" + path; });
+    }
+    upload.then(function (imageUrl) {
+      return fetch(SUPABASE_URL + "/rest/v1/game_comments", {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=representation" },
+        body: JSON.stringify({ project_slug: p.slug, display_name: name, kind: kind, message: message, image_url: imageUrl })
+      });
     }).then(function (res) {
       if (!res.ok) throw new Error("http " + res.status);
       return res.json();
@@ -316,7 +337,7 @@ function render(p, stats, releases, builds, projects) {
       if (rows && rows[0]) cList.insertBefore(renderComment(rows[0]), cList.firstChild);
       cStatus.textContent = "Terima kasih! Laporan bugmu sudah tampil dan akan diperiksa.";
       cStatus.className = "gp-bug-status ok";
-      cText.value = ""; cSending = false;
+      cText.value = ""; cFile.value = ""; cPreview.hidden = true; cShot.textContent = "+ Screenshot"; cSending = false;
     }).catch(function () { fail("Gagal mengirim. Periksa koneksimu lalu coba lagi ya."); });
   });
   root.appendChild(cBox);
