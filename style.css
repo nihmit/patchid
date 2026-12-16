@@ -613,3 +613,7 @@ details.checksum summary { -webkit-tap-highlight-color: transparent; }
 body{visibility:visible}
 
 .support-note{display:block;color:#9AA7BD;font-size:13px;margin-top:4px;font-weight:400;letter-spacing:0}
+
+.gp-pasang { margin-top: 1rem; }
+.gp-pasang-h { margin: 0 0 .7rem; font-size: 1.05rem; }
+.gp-pasang-video { width: 100%; border-radius: 12px; display: block; cursor: pointer; background: #000; }
