@@ -51,6 +51,9 @@ a { color: #C4B5FD; }
 .main-nav { display: flex; gap: 1.4rem; }
 .main-nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; }
 .main-nav a:hover { color: var(--text); }
+.nav-logos { display: inline-flex; gap: .6rem; align-items: center; }
+.nav-logo { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface, #151B28); border: 1px solid var(--border, #252D3D); color: var(--muted); }
+
 .nav-toggle {
   display: none; background: var(--card); color: var(--text);
   border: 1px solid var(--border); border-radius: 10px;
@@ -314,7 +317,8 @@ details.checksum[open] summary::after { transform: rotate(90deg); }
     background: rgba(11,15,25,.97); border-bottom: 1px solid var(--border);
   }
   .main-nav.open { display: flex; }
-  .main-nav a { padding: .65rem 0; border-bottom: 1px solid rgba(37,45,61,.6); }
+  .main-nav a { padding: .65rem 0; }
+  .nav-logos { justify-content: center; padding: .7rem 0 .3rem; }
   .main-nav a:last-child { border-bottom: none; }
   .hero { padding-top: 2.2rem; }
 }
