@@ -226,7 +226,14 @@ function render(p, stats, releases, builds, projects) {
     ol.appendChild(li1);
     ol.appendChild(el("li", null, "Pilih file ISO yang didownload dari Link game pada ROM file."));
     ol.appendChild(el("li", null, "Tentukan nama file hasil pada Output file, lalu ketuk tombol simpan di kanan bawah."));
-    ol.appendChild(el("li", null, "Buka file hasil patch di PPSSPP dan mulai bermain."));
+    var li4 = el("li");
+    li4.appendChild(document.createTextNode("Buka file hasil patch di "));
+    var pa = el("a", "gp-uni-link", "PPSSPP");
+    pa.href = "https://play.google.com/store/apps/details?id=org.ppsspp.ppsspp";
+    pa.target = "_blank"; pa.rel = "noopener noreferrer";
+    li4.appendChild(pa);
+    li4.appendChild(document.createTextNode(" dan mulai bermain."));
+    ol.appendChild(li4);
     pasang.appendChild(ol);
     root.appendChild(pasang);
   }
