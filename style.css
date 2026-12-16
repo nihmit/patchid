@@ -618,5 +618,8 @@ body{visibility:visible}
 .gp-pasang-h { margin: 0 0 .7rem; font-size: 1.05rem; }
 .gp-pasang-video { width: 100%; border-radius: 12px; display: block; cursor: pointer; background: #000; }
 
-.gp-steps { margin: 0; padding-left: 1.4rem; line-height: 1.7; }
-.gp-uni-link { color: #A78BFA; font-weight: 700; }
+.gp-steps { margin: 0; padding-left: 1.6rem; line-height: 1.65; }
+.gp-steps li { margin-bottom: 0.9rem; padding-left: 0.3rem; }
+.gp-steps li:last-child { margin-bottom: 0; }
+.gp-steps li::marker { font-weight: 700; color: #F0F4FA; }
+.gp-uni-link { color: #A78BFA; font-weight: 700; text-decoration: none; }
