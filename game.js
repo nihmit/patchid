@@ -212,15 +212,21 @@ function render(p, stats, releases, builds, projects) {
   }
 
   if (ready) {
+    root.appendChild(el("h4", "gp-h", "Cara Pasang Patch"));
     var pasang = el("div", "gp-blk gp-pasang");
-    pasang.appendChild(el("h4", "gp-pasang-h", "Cara Pasang Patch"));
-    var pv = el("video", "gp-pasang-video");
-    pv.src = "../assets/videos/cara-pasang-patch.mp4";
-    pv.poster = "../assets/videos/cara-pasang-patch-poster.jpg";
-    pv.autoplay = true; pv.muted = true; pv.loop = false; pv.playsInline = true;
-    pv.setAttribute("aria-label", "Video cara pasang patch");
-    pv.addEventListener("click", function () { if (pv.ended) { pv.currentTime = 0; pv.play(); } else if (pv.paused) { pv.play(); } else { pv.pause(); } });
-    pasang.appendChild(pv);
+    var ol = el("ol", "gp-steps");
+    var li1 = el("li");
+    li1.appendChild(document.createTextNode("Download patch dari Link patch, lalu buka "));
+    var ua = el("a", "gp-uni-link", "UniPatcher");
+    ua.href = "https://play.google.com/store/apps/details?id=org.emunix.unipatcher";
+    ua.target = "_blank"; ua.rel = "noopener noreferrer";
+    li1.appendChild(ua);
+    li1.appendChild(document.createTextNode(" dan pilih file .xdelta pada Patch file."));
+    ol.appendChild(li1);
+    ol.appendChild(el("li", null, "Pilih file ISO yang didownload dari Link game pada ROM file."));
+    ol.appendChild(el("li", null, "Tentukan nama file hasil pada Output file, lalu ketuk tombol simpan di kanan bawah."));
+    ol.appendChild(el("li", null, "Buka file hasil patch di PPSSPP dan mulai bermain."));
+    pasang.appendChild(ol);
     root.appendChild(pasang);
   }
 
