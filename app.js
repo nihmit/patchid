@@ -625,6 +625,7 @@ function glitchText(text) {
 
 var reqState = { sending: false, openedAt: 0 };
 
+document.addEventListener("DOMContentLoaded", function () { var n = document.getElementById("navReq"); if (n) n.addEventListener("click", function (e) { e.preventDefault(); openRequestModal(); }); });
 function openRequestModal() {
   var modal = document.getElementById("reqModal");
   if (!modal) return;
