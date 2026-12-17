@@ -356,6 +356,31 @@ function render(p, stats, releases, builds, projects) {
   });
   root.appendChild(cBox);
 
+
+  if (ready) {
+    var mq = el("div", "support-marquee"); mq.hidden = true;
+    var mqTrack = el("div", "support-marquee-track");
+    mq.appendChild(mqTrack);
+    root.appendChild(mq);
+    if (!document.getElementById("support-marquee-style")) {
+      var st = document.createElement("style"); st.id = "support-marquee-style";
+      st.textContent = ".support-marquee{overflow:hidden;margin:14px 2px 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}" +
+        ".support-marquee-track{display:inline-block;white-space:nowrap;color:#aeb6c9;font-size:15px;animation:support-scroll 40s linear infinite}" +
+        ".support-marquee:active .support-marquee-track{animation-play-state:paused}" +
+        "@keyframes support-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}";
+      document.head.appendChild(st);
+    }
+    fetch(SUPABASE_URL + "/rest/v1/supporters?select=name&order=created_at.desc&limit=50", { headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var names = (rows || []).map(function (x) { return String(x.name || "").trim(); }).filter(Boolean);
+        if (!names.length) return;
+        var text = "Terima kasih untuk para pendukung: " + names.join("  \u2022  ") + "  \u2022  ";
+        mqTrack.textContent = text + text;
+        mq.hidden = false;
+      }).catch(function () {});
+  }
+
   var others = projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug] && x.status === "ready"; });
   if (others.length) {
     root.appendChild(el("h4", "gp-h", "Patch lainnya"));
