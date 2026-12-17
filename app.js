@@ -263,6 +263,7 @@ function fetchDownloadCounts() {
       if (needsRender) {
         renderDownloads();
         renderProgress();
+        renderPopular();
       }
     })
     .catch(function () { /* angka cadangan terverifikasi tetap ditampilkan */ });
@@ -775,6 +776,35 @@ function updateFilterChips() {
   });
 }
 
+function renderPopular() {
+  var track = document.getElementById("pop-track");
+  var view = document.getElementById("pop-view");
+  if (!track || !view) return;
+  var ready = state.projects.filter(function (p) { return p.status === "ready" && GAME_PAGES[p.slug]; })
+    .sort(function (x, y) { return (downloadCountFor(y) || 0) - (downloadCountFor(x) || 0); });
+  track.textContent = "";
+  ready.concat(ready).forEach(function (p) {
+    var a = el("a", "pop-item"); a.href = GAME_PAGES[p.slug]; a.draggable = false; a.setAttribute("aria-label", p.name);
+    var im = el("img"); im.src = p.cover_url || ("assets/" + p.slug + ".jpg"); im.alt = p.name; im.loading = "lazy"; im.draggable = false;
+    im.addEventListener("error", function () { im.remove(); });
+    a.appendChild(im);
+    track.appendChild(a);
+  });
+  if (view.getAttribute("data-pop-init")) return;
+  view.setAttribute("data-pop-init", "1");
+  var mx = 0, half = 0, dragging = false, startX = 0, startPos = 0, moved = 0, resumeAt = 0;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function wrapX() { half = track.scrollWidth / 2; if (half) { if (mx <= -half) mx += half; if (mx > 0) mx -= half; } }
+  function stepX() { wrapX(); if (!reduced && !dragging && Date.now() > resumeAt) mx -= 0.4; track.style.transform = "translateX(" + mx + "px)"; requestAnimationFrame(stepX); }
+  stepX();
+  view.addEventListener("pointerdown", function (e) { dragging = true; moved = 0; startX = e.clientX; startPos = mx; try { view.setPointerCapture(e.pointerId); } catch (err) {} });
+  view.addEventListener("pointermove", function (e) { if (!dragging) return; var d = e.clientX - startX; moved = Math.max(moved, Math.abs(d)); mx = startPos + d; wrapX(); });
+  function endDrag() { if (!dragging) return; dragging = false; resumeAt = Date.now() + 1500; }
+  view.addEventListener("pointerup", endDrag);
+  view.addEventListener("pointercancel", endDrag);
+  view.addEventListener("click", function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
+
 function renderProgress() {
   updateFilterChips();
   var grid = document.getElementById("progress-grid");
@@ -1270,6 +1300,7 @@ function renderAll() {
   renderLiveStrip();
   renderDownloads();
   renderProgress();
+  renderPopular();
   renderActivityLog();
   settleAnchor();
   var upd = document.getElementById("stats-updated");

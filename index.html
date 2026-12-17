@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<style>html,body{background:#0B0F19;color:#E6EAF2;font-family:system-ui,sans-serif}a{color:#C4B5FD}</style>
+<style>html,body{background:#0B0F19;color:#E6EAF2;font-family:system-ui,sans-serif}a{color:#C4B5FD}.pop-view { overflow: hidden; touch-action: pan-y; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.pop-track { display: flex; gap: .8rem; width: max-content; cursor: grab; padding: .25rem 0; }
+.pop-item { flex: 0 0 auto; user-select: none; -webkit-user-drag: none; }
+.pop-item img { width: min(21vw, 110px); height: min(21vw, 110px); aspect-ratio: 1; object-fit: cover; background: #1A2233; border: 2px solid #8B5CF6; border-radius: 50%; display: block; }
+</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Patch ID — Patch Bahasa Indonesia untuk Game PSP</title>
@@ -709,6 +713,17 @@ body{visibility:visible}
       </div>
     </section>
 
+    <section class="block" id="populer">
+      <div class="section-head">
+        <div>
+          <h2>Populer</h2>
+        </div>
+      </div>
+      <div class="pop-view" id="pop-view" aria-label="Patch paling banyak diunduh">
+        <div class="pop-track" id="pop-track"></div>
+      </div>
+    </section>
+
     <section class="block" id="aktivitas">
       <div class="section-head">
         <div>
@@ -764,7 +779,7 @@ body{visibility:visible}
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=123"></script>
+<script src="app.js?v=124"></script>
 <script data-goatcounter="https://patchid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
