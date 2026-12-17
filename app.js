@@ -636,7 +636,6 @@ function openRequestModal() {
   modal.hidden = false;
   modal.classList.add("open");
   reqState.openedAt = Date.now();
-  loadRequestCounts();
   document.getElementById("reqGame").focus();
 }
 
@@ -646,32 +645,6 @@ function closeRequestModal() {
   modal.hidden = true;
 }
 
-function loadRequestCounts() {
-  var list = document.getElementById("reqTopList");
-  if (!list) return;
-  list.textContent = "";
-  list.appendChild(el("li", "req-empty", "Memuat…"));
-  fetch(SUPABASE_URL + "/rest/v1/game_request_counts?select=game_name,total&order=total.desc,game_name.asc&limit=5", {
-    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
-  }).then(function (res) {
-    if (!res.ok) throw new Error("http " + res.status);
-    return res.json();
-  }).then(function (rows) {
-    list.textContent = "";
-    if (!rows || !rows.length) {
-      list.appendChild(el("li", "req-empty", "Belum ada request. Jadilah yang pertama!"));
-      return;
-    }
-    rows.forEach(function (r) {
-      var li = el("li", "req-row");
-      li.appendChild(el("span", "req-name", r.game_name));
-      list.appendChild(li);
-    });
-  }).catch(function () {
-    list.textContent = "";
-    list.appendChild(el("li", "req-empty", "Daftar request belum bisa dimuat."));
-  });
-}
 
 function sendGameRequest() {
   if (reqState.sending) return;
@@ -698,8 +671,7 @@ function sendGameRequest() {
     status.className = "bug-status ok";
     document.getElementById("reqGame").value = "";
     reqState.sending = false;
-    loadRequestCounts();
-    setTimeout(closeRequestModal, 2200);
+      setTimeout(closeRequestModal, 2200);
   }).catch(function (err) {
     if (err && /^http (400|401|403|409|429)/.test(err.message)) {
       fail("Request-mu belum bisa dikirim. Periksa nama game-nya (tanpa tautan ya), lalu coba lagi nanti.");
