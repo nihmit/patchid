@@ -253,11 +253,7 @@ function render(p, stats, releases, builds, projects) {
   cClose.addEventListener("click", function () { cBox.classList.remove("open"); });
   cBox.appendChild(cClose);
   cBox.appendChild(el("h4", "gp-h", "Lapor bug"));
-  cBox.appendChild(el("p", "gp-bug-sub", "Menemukan bug di patch ini? Laporkan di sini, laporanmu tampil untuk semua."));
-  var cList = el("div", "gp-clist");
-  cBox.appendChild(cList);
-  var cMore = el("button", "gp-cmore", "Muat lagi"); cMore.type = "button"; cMore.hidden = true;
-  cBox.appendChild(cMore);
+  cBox.appendChild(el("p", "gp-bug-sub", "Menemukan bug di patch ini? Laporkan di sini, laporanmu sangat membantu proyek ini."));
   var cText = el("textarea", "gp-bug-text"); cText.rows = 3; cText.maxLength = 500; cText.placeholder = "Tulis laporan bug…";
   cBox.appendChild(cText);
   var cHoney = el("input", "gp-bug-honey"); cHoney.type = "text"; cHoney.tabIndex = -1; cHoney.autocomplete = "off";
@@ -279,36 +275,6 @@ function render(p, stats, releases, builds, projects) {
   var cStatus = el("p", "gp-bug-status");
   cBox.appendChild(cStatus);
   var cOpenedAt = Date.now(); var cSending = false; var cOffset = 0;
-  function relTime(iso) {
-    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
-    if (s < 60) return "baru saja";
-    if (s < 3600) return Math.floor(s / 60) + " menit lalu";
-    if (s < 86400) return Math.floor(s / 3600) + " jam lalu";
-    return Math.floor(s / 86400) + " hari lalu";
-  }
-  function renderComment(c) {
-    var item = el("div", "gp-citem");
-    var head = el("div", "gp-chead");
-    head.appendChild(el("b", null, c.display_name || "Pengunjung"));
-    head.appendChild(el("span", "gp-ctime", " · " + relTime(c.created_at)));
-    if (c.kind === "bug") head.appendChild(el("span", "gp-cbug", "Bug"));
-    item.appendChild(head);
-    item.appendChild(el("p", "gp-cmsg", c.message));
-    if (c.image_url) { var im = el("img", "gp-cimg"); im.src = c.image_url; im.alt = "Screenshot laporan bug"; im.loading = "lazy"; item.appendChild(im); }
-    return item;
-  }
-  function loadComments() {
-    fetch(SUPABASE_URL + "/rest/v1/game_comments?kind=eq.bug&project_slug=eq." + encodeURIComponent(p.slug) + "&status=eq.tampil&order=created_at.desc&limit=20&offset=" + cOffset, { headers: { apikey: SUPABASE_KEY } })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (rows) {
-        
-        rows.forEach(function (c) { cList.appendChild(renderComment(c)); });
-        cOffset += rows.length;
-        cMore.hidden = rows.length < 20;
-      }).catch(function () { /* daftar komentar gagal dimuat, formulir tetap bisa dipakai */ });
-  }
-  cMore.addEventListener("click", loadComments);
-  loadComments();
   cBtn.addEventListener("click", function () {
     var message = cText.value.trim();
     var name = "Pengunjung";
@@ -339,17 +305,14 @@ function render(p, stats, releases, builds, projects) {
     upload.then(function (imageUrl) {
       return fetch(SUPABASE_URL + "/rest/v1/game_comments", {
         method: "POST",
-        headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=representation" },
+        headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify({ project_slug: p.slug, display_name: name, kind: kind, message: message, image_url: imageUrl })
       });
     }).then(function (res) {
       if (!res.ok) throw new Error("http " + res.status);
-      return res.json();
-    }).then(function (rows) {
+    }).then(function () {
       try { localStorage.setItem("patchid-last-comment", String(Date.now())); } catch (e) {}
-      var empty = cList.querySelector(".gp-cempty"); if (empty) empty.remove();
-      if (rows && rows[0]) cList.insertBefore(renderComment(rows[0]), cList.firstChild);
-      cStatus.textContent = "Terima kasih! Laporan bugmu sudah tampil dan akan diperiksa.";
+      cStatus.textContent = "Terima kasih! Laporan bugmu sudah terkirim dan akan diperiksa.";
       cStatus.className = "gp-bug-status ok";
       cText.value = ""; cFile.value = ""; cPreview.hidden = true; cShot.textContent = "+ Screenshot"; cSending = false;
     }).catch(function () { fail("Gagal mengirim. Periksa koneksimu lalu coba lagi ya."); });
