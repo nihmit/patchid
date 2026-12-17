@@ -500,7 +500,7 @@ body { overflow-x: clip; }
 .req-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--border, #252D3D); font-size: 14.5px; }
 .req-row:last-child { border-bottom: none; }
 .req-name { overflow-wrap: anywhere; text-transform: capitalize; }
-#reqSend { margin-top: 14px; }
+#reqSend { margin-top: 14px; background: var(--bg); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
 .req-heart { color: #f472b6; font-weight: 700; white-space: nowrap; }
 .req-empty { padding: 8px 2px; color: var(--muted, #9aa7bd); font-size: 14px; }
 
@@ -768,18 +768,16 @@ body{visibility:visible}
       <h3 id="reqTitle">Req game</h3>
       <button type="button" class="bug-close" id="reqClose" aria-label="Tutup">✕</button>
     </div>
-    <p class="bug-game">Game PSP apa yang ingin kamu mainkan dalam bahasa Indonesia?</p>
     <input type="text" id="reqGame" maxlength="120" placeholder="Nama game…" style="width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:11px 12px;font-size:15px;margin-top:4px;">
     <input type="text" id="reqWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;">
     <button type="button" class="btn primary bug-send" id="reqSend">Kirim request</button>
     <p class="bug-status" id="reqStatus" role="status"></p>
-    <ul class="req-top" id="reqTopList"></ul>
   </div>
 </div>
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=127"></script>
+<script src="app.js?v=128"></script>
 <script data-goatcounter="https://patchid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
