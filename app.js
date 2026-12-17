@@ -503,7 +503,7 @@ function gameCard(p, withDownload) {
 
   var body = el("div", "card-body");
   var titleRow = el("div", "title-row");
-  var RECENT_UPDATES = { "lunar-silver-star-harmony": "2026-12-21", "trails-in-the-sky": "2026-12-21", "persona-3-portable": "2026-12-21" };
+  var RECENT_UPDATES = { "lunar-silver-star-harmony": "2026-12-21", "trails-in-the-sky": "2026-12-21", "persona-3-portable": "2026-12-21", "ragnarok-tactics": "2026-12-24" };
   var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
   if (!hasUpdate) {
     var nameDot = badge(p.status, p.status_label);
