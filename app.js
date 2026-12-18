@@ -95,8 +95,18 @@ var DOWNLOADS_FALLBACK = {
    ke rilis lain. */
 var GITHUB_RELEASES_API = "https://api.github.com/repos/nihmit/patchid/releases?per_page=100";
 var DOWNLOAD_COUNT_FALLBACK = {
-  "mystic-v11/Mystic_ID_v11.xdelta": 7,
-  "brandish-v8/Brandish_ID_v8.xdelta": 9
+  "ragnarok-v5/Ragnarok_ID_v5.xdelta": 34,
+  "trails-v3/Trails_ID_v3.xdelta": 19,
+  "persona3-v7/Persona3_ID_v7.xdelta": 18,
+  "lunar-v7/Lunar_ID_v7.xdelta": 7,
+  "ys-felghana-v3/Ys_Felghana_ID_v3.xdelta": 20,
+  "popolocrois-v6/PoPoLoCrois_ID_v6.xdelta": 15,
+  "star-ocean-v12/StarOceanSE_ID_v12.xdelta": 15,
+  "brave-v6/Brave_ID_v6.xdelta": 18,
+  "crimson-v14/Crimson_ID_v14.xdelta": 18,
+  "mystic-v11/Mystic_ID_v11.xdelta": 19,
+  "brandish-v8/Brandish_ID_v8.xdelta": 13,
+  "shiren-v4/Shiren4_ID_v4.xdelta": 9
 };
 
 /* Halaman game PSP yang cocok dengan versi/serial patch Patch ID. */
@@ -296,7 +306,7 @@ function fetchDownloadCounts() {
       });
       var before = {};
       state.projects.forEach(function (p) { before[p.id] = downloadCountFor(p); });
-      Object.keys(live).forEach(function (key) { state.downloadCounts[key] = live[key]; });
+      Object.keys(live).forEach(function (key) { state.downloadCounts[key] = Math.max(live[key], state.downloadCounts[key] || 0); });
       var needsRender = state.projects.some(function (p) {
         return before[p.id] == null && downloadCountFor(p) != null;
       });
