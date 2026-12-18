@@ -1,0 +1,13 @@
+name: Arsip rilis lama
+on:
+  release: {types: [published]}
+  workflow_dispatch:
+    inputs: {tag: {description: "Tag versi baru, mis. trails-v4", required: true}}
+permissions: {contents: write}
+jobs:
+  arsip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: python3 .github/scripts/arsip_rilis_lama.py "${{ inputs.tag || github.event.release.tag_name }}"

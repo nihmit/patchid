@@ -1,0 +1,18 @@
+name: Perkecil gambar
+on:
+  pull_request: {paths: ["assets/**.jpg", "assets/**.jpeg"]}
+permissions: {contents: write}
+jobs:
+  perkecil:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.head_ref }}"}
+      - run: pip install --quiet Pillow
+      - run: python3 .github/scripts/perkecil_gambar.py assets/*.jpg assets/*.jpeg
+      - run: |
+          if [ -n "$(git status --porcelain assets)" ]; then
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets && git commit -m "Perkecil gambar (maks 1600px, kualitas 85) [skip ci]" && git push
+          fi

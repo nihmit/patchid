@@ -1,0 +1,17 @@
+name: Pemberitahuan laporan masuk (privat)
+# Isi laporan TIDAK pernah masuk repo publik ini. Pemicu hanya membawa jenisnya.
+# Dipanggil webhook Supabase -> repository_dispatch, atau manual untuk uji.
+# Job sengaja gagal agar pemilik repo menerima email pemberitahuan GitHub;
+# tidak ada isi, nama, atau jumlah laporan yang ditulis ke mana pun.
+on:
+  repository_dispatch: {types: [laporan-bug-baru, request-game-baru]}
+  workflow_dispatch:
+    inputs: {jenis: {description: "bug atau request", required: true, default: bug}}
+permissions: {}
+jobs:
+  beri-tahu:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Ada laporan ${{ inputs.jenis || github.event.action }} baru masuk. Isinya privat, periksa lewat jalur privat Patch ID."
+          exit 1
