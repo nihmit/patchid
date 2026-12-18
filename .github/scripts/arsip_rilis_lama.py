@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Tandai rilis lama game yang sama sebagai usang (prerelease + catatan), jangan hapus."""
+"""Tandai rilis lama game yang sama sebagai prerelease, jangan hapus.
+
+Catatan rilis tidak ditambahi keterangan apa pun: format big hanya
+"Checksum" dan "Yang diterjemahkan". Baris tanda versi lama dari versi
+skrip sebelumnya, bila sudah terlanjur ada, dibersihkan.
+"""
 import json, os, re, subprocess, sys
 tag_baru = sys.argv[1]
 m = re.fullmatch(r"(.+)-v(\d+)", tag_baru)
@@ -16,8 +21,11 @@ for r in releases:
     mm = re.fullmatch(r"(.+)-v(\d+)", r["tag_name"])
     if not mm or mm.group(1) != prefix or int(mm.group(2)) >= versi_baru or r["draft"]: continue
     body = r.get("body") or ""
-    if tanda not in body: body = tanda + "\n\n" + body
-    subprocess.check_call(["gh","api","-X","PATCH",f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/{r['id']}",
-        "-F","prerelease=true","-f",f"body={body}"])
+    args = ["gh","api","-X","PATCH",f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/{r['id']}",
+        "-F","prerelease=true"]
+    if tanda in body:
+        body = body.replace(tanda + "\n\n", "", 1).replace(tanda, "", 1).lstrip("\n")
+        args += ["-f",f"body={body}"]
+    subprocess.check_call(args)
     print("ditandai usang:", r["tag_name"])
 print("selesai")
