@@ -287,7 +287,7 @@ function downloadCountFor(p) {
 function refreshDownloadCountLabels() {
   document.querySelectorAll("[data-download-count-project]").forEach(function (node) {
     var count = totalDownloadCount(node.getAttribute("data-download-count-project"));
-    if (count != null) node.textContent = fmt(count) + " kali";
+    if (count != null) node.textContent = fmt(count);
   });
 }
 function fetchDownloadCounts() {
@@ -311,10 +311,10 @@ function fetchDownloadCounts() {
         return before[p.id] == null && downloadCountFor(p) != null;
       });
       refreshDownloadCountLabels();
+      renderPopular();
       if (needsRender) {
         renderDownloads();
         renderProgress();
-        renderPopular();
       }
     })
     .catch(function () { /* angka cadangan terverifikasi tetap ditampilkan */ });
@@ -804,8 +804,10 @@ function renderPopular() {
   var track = document.getElementById("pop-track");
   var view = document.getElementById("pop-view");
   if (!track || !view) return;
-  var ready = state.projects.filter(function (p) { return p.status === "ready" && GAME_PAGES[p.slug]; })
+  var ready = state.projects.filter(function (p) { return p.status === "ready" && GAME_PAGES[p.slug] && (downloadCountFor(p) || 0) >= 20; })
     .sort(function (x, y) { return (downloadCountFor(y) || 0) - (downloadCountFor(x) || 0); });
+  var section = document.getElementById("populer");
+  if (section) section.hidden = ready.length === 0;
   track.textContent = "";
   ready.concat(ready).forEach(function (p) {
     var a = el("a", "pop-item"); a.href = GAME_PAGES[p.slug]; a.draggable = false; a.setAttribute("aria-label", p.name);
