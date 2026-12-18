@@ -576,15 +576,6 @@ function gameCard(p, withDownload) {
   if (!withDownload) {
     var ml = el("div", "meta-line");
     ml.appendChild(el("span", null, platformLabel(p)));
-    var b = latestBuild(p);
-    var rel = releaseOf(p);
-    var vlabel = rel ? rel.version_label : (b ? b.version_label : (p.slug === "brandish-the-dark-revenant" ? "v7" : ""));
-    var vtext = vlabel ? "Patch " + vlabel : "Patch belum dibangun";
-    if (rel && rel.released_at) {
-      var rd = witDate(rel.released_at);
-      vtext += " · dirilis " + rd.getUTCDate() + " " + MONTHS_ID[rd.getUTCMonth()] + " " + rd.getUTCFullYear();
-    }
-    ml.appendChild(el("span", null, vtext));
     body.appendChild(ml);
 
     var pr = el("div", "progress-row");
@@ -605,11 +596,6 @@ function gameCard(p, withDownload) {
       requestAnimationFrame(function () { fill.style.width = pct + "%"; });
     });
 
-    var counts = fmt(displayTranslated(p)) + "/" + fmt(displayTotal(p)) + " baris";
-    if (s.final_count != null) {
-      counts += " · Final " + fmt(s.final_count);
-    }
-    body.appendChild(el("div", "counts", counts));
     var ti = testInfo(p);
     if (ti) body.appendChild(el("div", "note", ti));
     if (p.note && !ti) {
