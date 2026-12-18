@@ -15,7 +15,8 @@ var COVER_SLIDESHOWS = {
   "brave-story-new-traveler": ["brave-shot-1.jpg", "brave-shot-2.jpg", "brave-shot-3.jpg", "brave-shot-4.jpg", "brave-shot-5.jpg"],
   "ys-the-oath-in-felghana": ["ys-shot-1.jpg", "ys-shot-2.jpg", "ys-shot-3.jpg", "ys-shot-4.jpg", "ys-shot-5.jpg"],
   "trails-in-the-sky": ["trails-shot-1.jpg", "trails-shot-2.jpg", "trails-shot-3.jpg", "trails-shot-4.jpg", "trails-shot-5.jpg"],
-  "monster-kingdom-jewel-summoner": ["monster-kingdom-shot-1.jpg", "monster-kingdom-shot-2.jpg", "monster-kingdom-shot-3.jpg", "monster-kingdom-shot-4.jpg", "monster-kingdom-shot-5.jpg"]
+  "monster-kingdom-jewel-summoner": ["monster-kingdom-shot-1.jpg", "monster-kingdom-shot-2.jpg", "monster-kingdom-shot-3.jpg", "monster-kingdom-shot-4.jpg", "monster-kingdom-shot-5.jpg"],
+  "shiren-the-wanderer-4-plus": ["shiren-shot-1.jpg", "shiren-shot-2.jpg", "shiren-shot-3.jpg", "shiren-shot-4.jpg", "shiren-shot-5.jpg"]
 };
 var GAME_VIDEOS = {
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
@@ -26,7 +27,8 @@ var GAME_VIDEOS = {
   "trails-in-the-sky": { src: "../assets/videos/trails-in-the-sky.mp4", poster: "../assets/videos/trails-in-the-sky-poster.jpg" },
   "persona-3-portable": { src: "../assets/videos/persona3.mp4", poster: "../assets/videos/persona3-poster.jpg" },
   "ragnarok-tactics": { src: "../assets/videos/ragnarok-tactics.mp4", poster: "../assets/videos/ragnarok-tactics-poster.jpg" },
-  "monster-kingdom-jewel-summoner": { src: "../assets/videos/monster-kingdom.mp4", poster: "../assets/videos/monster-kingdom-poster.jpg" }
+  "monster-kingdom-jewel-summoner": { src: "../assets/videos/monster-kingdom.mp4", poster: "../assets/videos/monster-kingdom-poster.jpg" },
+  "shiren-the-wanderer-4-plus": { src: "../assets/videos/shiren.mp4", poster: "../assets/videos/shiren-poster.jpg" }
 };
 var GAME_LINKS = {
   "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
@@ -54,7 +56,8 @@ var GAME_PAGES = {
   "ragnarok-tactics": "ragnarok-tactics/",
   "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/",
   "monster-kingdom-jewel-summoner": "monster-kingdom-jewel-summoner/",
-  "hexyz-force": "hexyz-force/"
+  "hexyz-force": "hexyz-force/",
+  "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -184,6 +187,7 @@ function render(p, stats, releases, builds, projects) {
     "ragnarok-tactics": "Semenanjung Grantria diperebutkan dua negara: Kekaisaran Branshaldo dan Republik Aura, yang perdamaiannya rapuh sejak lama. Kamu anggota Milisi Toren yang terseret ke tengah ketegangan itu — dan harus memilih berpihak ke Kekaisaran, ke Republik, atau tetap bersama milisi. Setiap pilihan mengubah jalan cerita dan akhir perang, dengan lima akhir berbeda menanti di ujungnya.",
     "monster-hunter-freedom-unite": "Kamu pemburu baru yang diserang Tigrex di Pegunungan Bersalju sampai jatuh dari tebing, lalu diselamatkan dan dibawa ke Pokke Village. Desa itu baru ditinggal pemburu lamanya yang pensiun karena Tigrex yang sama, jadi keamanan Pokke kini ada di tanganmu. Ambil Quest dari kepala desa dan Guild, buru monster raksasa, lalu tempa bagian tubuhnya jadi senjata dan armor yang lebih kuat untuk menghadapi buruan yang lebih berbahaya.",
     "monster-kingdom-jewel-summoner": "Dulu manusia dan monster hidup berdampingan, sampai Bencana Besar mengubah monster menjadi jewel — batu berisi kekuatan yang kemudian dipakai manusia sebagai sumber energi. Kini monster liar bernama Abomination mulai menyerang manusia. Vice, pemburu monster yang bisa memanggil monster dari jewel tanpa latihan, mencari Abomination bersayap yang membunuh ibunya, lalu bergabung dengan the Order dan menjalankan misi bersama dua Summoner lain.",
+    "shiren-the-wanderer-4-plus": "Shiren, pengembara yang ditemani Koppa si musang yang bisa bicara, terdampar di pulau tropis setelah kapalnya karam. Di sana ia bertemu gadis misterius yang dikejar-kejar penduduk pulau, dan terseret ke misteri Mata Dewa dan Pusar Iblis. Setiap dungeon berubah bentuk setiap kali dimasuki, dan kekalahan berarti kehilangan semua item yang dibawa.",
     "hexyz-force": "Di Berge, dewi Norvia menciptakan kehidupan dari Force di Holy Vessel, lalu para Hexyz mengorbankan diri menyegel Delgaia, dewa kehancuran, dengan syarat suatu hari dunia harus memilih jalan penciptaan atau kehancuran. Saat Monolith penyegelnya mulai dihancurkan, Cecilia, pendeta Palfina yang malas, dan Levant, kesatria Cerulean yang dituduh berkhianat, menjalani dua cerita berbeda menuju Hour of Judgment yang sama."
   };
   if (STORIES[p.slug]) {
@@ -206,6 +210,7 @@ function render(p, stats, releases, builds, projects) {
     "ragnarok-tactics": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
     "monster-hunter-freedom-unite": ["Dialog dan percakapan penduduk desa", "Menu, tutorial, dan pesan sistem", "Deskripsi item, senjata, armor, dan monster", "479 Quest"],
     "monster-kingdom-jewel-summoner": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
+    "shiren-the-wanderer-4-plus": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
     "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"]
   };
   if (TRANSLATED[p.slug]) {
