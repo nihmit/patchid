@@ -402,7 +402,8 @@ var GAME_INFO = {
   "ragnarok-tactics": ["Tactical RPG", "USA", "2012", "Apollosoft", "Aksys Games"],
   "monster-hunter-freedom-unite": ["Action RPG", "USA", "2009", "Capcom", "Capcom"],
   "monster-kingdom-jewel-summoner": ["RPG", "USA", "2007", "Gaia", "Atlus"],
-  "hexyz-force": ["RPG", "USA", "2010", "Sting Entertainment", "Atlus"]
+  "hexyz-force": ["RPG", "USA", "2010", "Sting Entertainment", "Atlus"],
+  "shiren-the-wanderer-4-plus": ["Roguelike RPG", "Japan", "2010", "Chunsoft", "Spike"]
 };
 
 function detailBlock(p) {
