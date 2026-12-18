@@ -111,7 +111,8 @@ var COVER_SLIDESHOWS = {
   "ys-the-oath-in-felghana": ["assets/ys-shot-1.jpg", "assets/ys-shot-2.jpg", "assets/ys-shot-3.jpg", "assets/ys-shot-4.jpg", "assets/ys-shot-5.jpg"],
   "trails-in-the-sky": ["assets/trails-shot-1.jpg", "assets/trails-shot-2.jpg", "assets/trails-shot-3.jpg", "assets/trails-shot-4.jpg", "assets/trails-shot-5.jpg"],
   "ragnarok-tactics": ["assets/ragnarok-shot-1.jpg", "assets/ragnarok-shot-2.jpg", "assets/ragnarok-shot-3.jpg", "assets/ragnarok-shot-4.jpg", "assets/ragnarok-shot-5.jpg"],
-  "monster-kingdom-jewel-summoner": ["assets/monster-kingdom-shot-1.jpg", "assets/monster-kingdom-shot-2.jpg", "assets/monster-kingdom-shot-3.jpg", "assets/monster-kingdom-shot-4.jpg", "assets/monster-kingdom-shot-5.jpg"]
+  "monster-kingdom-jewel-summoner": ["assets/monster-kingdom-shot-1.jpg", "assets/monster-kingdom-shot-2.jpg", "assets/monster-kingdom-shot-3.jpg", "assets/monster-kingdom-shot-4.jpg", "assets/monster-kingdom-shot-5.jpg"],
+  "shiren-the-wanderer-4-plus": ["assets/shiren-shot-1.jpg", "assets/shiren-shot-2.jpg", "assets/shiren-shot-3.jpg", "assets/shiren-shot-4.jpg", "assets/shiren-shot-5.jpg"]
 };
 /* Tampilkan slide tertentu pada satu slideshow. */
 function showSlide(cw, idx) {
