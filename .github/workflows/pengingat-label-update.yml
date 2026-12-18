@@ -1,0 +1,19 @@
+name: Pengingat label UPDATE kedaluwarsa
+on:
+  schedule: [{cron: "0 0 * * *"}]  # 09.00 WIT
+  workflow_dispatch:
+permissions: {contents: read, issues: write}
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: cek
+        run: |
+          set +e; python3 .github/scripts/cek_label_update.py > hasil.txt; echo "kode=$?" >> "$GITHUB_OUTPUT"; cat hasil.txt
+      - if: steps.cek.outputs.kode == '2'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          judul="Label UPDATE kedaluwarsa perlu dibersihkan"
+          ada=$(gh issue list --state open --search "$judul in:title" --json number --jq length)
+          [ "$ada" = "0" ] && gh issue create --title "$judul" --body-file hasil.txt || echo "pengingat sudah ada"

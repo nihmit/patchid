@@ -1,0 +1,29 @@
+name: Draf catatan rilis
+# Hanya membuat DRAF. Tidak menerbitkan: gerbang uji main + persetujuan big tetap.
+on:
+  workflow_dispatch:
+    inputs:
+      game: {description: "Nama pendek game, mis. Trails in the Sky", required: true}
+      versi: {description: "Versi, mis. v4", required: true}
+      tag: {description: "Tag, mis. trails-v4", required: true}
+      crc32_asli: {required: true}
+      region_versi: {description: "Region/versi ISO asli, mis. USA", required: true}
+      md5_asli: {required: true}
+      crc32_hasil: {required: true}
+      md5_patch: {required: true}
+      nama_patch: {description: "Nama berkas xdelta", required: true}
+      yang_diterjemahkan: {description: "Satu butir per baris, tanpa tanda centang", required: true}
+permissions: {contents: write}
+jobs:
+  draf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: >-
+          python3 .github/scripts/catatan_rilis.py --game "${{ inputs.game }}" --versi "${{ inputs.versi }}"
+          --crc32_asli "${{ inputs.crc32_asli }}" --region_versi "${{ inputs.region_versi }}"
+          --md5_asli "${{ inputs.md5_asli }}" --crc32_hasil "${{ inputs.crc32_hasil }}"
+          --md5_patch "${{ inputs.md5_patch }}" --nama_patch "${{ inputs.nama_patch }}"
+          --yang_diterjemahkan "${{ inputs.yang_diterjemahkan }}"
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "${{ inputs.tag }}" --draft --title "$(cat judul-rilis.txt)" --notes-file catatan-rilis.md
