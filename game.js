@@ -14,7 +14,8 @@ var COVER_SLIDESHOWS = {
   "crimson-gem-saga": ["crimson-shot-1.jpg", "crimson-shot-2.jpg", "crimson-shot-3.jpg", "crimson-shot-4.jpg", "crimson-shot-5.jpg"],
   "brave-story-new-traveler": ["brave-shot-1.jpg", "brave-shot-2.jpg", "brave-shot-3.jpg", "brave-shot-4.jpg", "brave-shot-5.jpg"],
   "ys-the-oath-in-felghana": ["ys-shot-1.jpg", "ys-shot-2.jpg", "ys-shot-3.jpg", "ys-shot-4.jpg", "ys-shot-5.jpg"],
-  "trails-in-the-sky": ["trails-shot-1.jpg", "trails-shot-2.jpg", "trails-shot-3.jpg", "trails-shot-4.jpg", "trails-shot-5.jpg"]
+  "trails-in-the-sky": ["trails-shot-1.jpg", "trails-shot-2.jpg", "trails-shot-3.jpg", "trails-shot-4.jpg", "trails-shot-5.jpg"],
+  "monster-kingdom-jewel-summoner": ["monster-kingdom-shot-1.jpg", "monster-kingdom-shot-2.jpg", "monster-kingdom-shot-3.jpg", "monster-kingdom-shot-4.jpg", "monster-kingdom-shot-5.jpg"]
 };
 var GAME_VIDEOS = {
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
@@ -24,7 +25,8 @@ var GAME_VIDEOS = {
   "lunar-silver-star-harmony": { src: "../assets/videos/lunar.mp4", poster: "../assets/videos/lunar-poster.jpg" },
   "trails-in-the-sky": { src: "../assets/videos/trails-in-the-sky.mp4", poster: "../assets/videos/trails-in-the-sky-poster.jpg" },
   "persona-3-portable": { src: "../assets/videos/persona3.mp4", poster: "../assets/videos/persona3-poster.jpg" },
-  "ragnarok-tactics": { src: "../assets/videos/ragnarok-tactics.mp4", poster: "../assets/videos/ragnarok-tactics-poster.jpg" }
+  "ragnarok-tactics": { src: "../assets/videos/ragnarok-tactics.mp4", poster: "../assets/videos/ragnarok-tactics-poster.jpg" },
+  "monster-kingdom-jewel-summoner": { src: "../assets/videos/monster-kingdom.mp4", poster: "../assets/videos/monster-kingdom-poster.jpg" }
 };
 var GAME_LINKS = {
   "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
