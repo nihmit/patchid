@@ -1,0 +1,47 @@
+name: Cek sebelum terbit
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Berkas inti lengkap
+        run: |
+          gagal=0
+          for f in index.html app.js game.js style.css sitemap.xml robots.txt README.md stats.json; do
+            if [ ! -s "$f" ]; then echo "HILANG/KOSONG: $f"; gagal=1; fi
+          done
+          for d in 7th-dragon brandish brave-story crimson hexyz-force lunar \
+                   monster-hunter-freedom-unite monster-kingdom-jewel-summoner \
+                   mystic persona-3 popolocrois ragnarok-tactics \
+                   shiren-the-wanderer-4-plus star-ocean trails-in-the-sky ys-felghana; do
+            if [ ! -s "$d/index.html" ]; then echo "HILANG/KOSONG: $d/index.html"; gagal=1; fi
+          done
+          if [ "$gagal" -ne 0 ]; then exit 1; fi
+          echo "Berkas inti lengkap: 8 berkas + 16 halaman game."
+
+      - name: Tidak ada tautan kosong
+        run: |
+          if grep -rn --include='*.html' -e 'href="#"' -e "href='#'" . ; then
+            echo "Ada tautan kosong href=\"#\" di HTML."
+            exit 1
+          fi
+          if grep -n -e '|| "#"' -e "|| '#'" app.js game.js ; then
+            echo "Ada tautan kosong cadangan \"#\" di JavaScript."
+            exit 1
+          fi
+          echo "Tidak ada tautan kosong."
+
+      - name: Sintaks JavaScript
+        run: |
+          node --check app.js
+          node --check game.js
+          echo "app.js dan game.js lolos sintaks."

@@ -562,7 +562,7 @@ function gameCard(p, withDownload) {
     titleRow.appendChild(nameDot);
   }
   var nameLink = el("a", "game-link", p.name);
-  nameLink.href = GAME_PAGES[p.slug] || "#";
+  if (GAME_PAGES[p.slug]) nameLink.href = GAME_PAGES[p.slug];
   var nameH = el("h3");
   nameH.appendChild(nameLink);
   titleRow.appendChild(nameH);
