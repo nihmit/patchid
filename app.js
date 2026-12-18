@@ -12,38 +12,80 @@ var CACHE_KEY = "patchid-live-cache-v1";
 /* Cadangan unduhan — URL & checksum dipertahankan persis; dipakai bila
    tabel releases tidak terjangkau. */
 var DOWNLOADS_FALLBACK = {
-  "star-ocean-second-evolution": {
-    version: "v8", size: "33,97 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/star-ocean-v8/StarOceanSE_ID_v8.xdelta",
-    md5Patch: "c79c75d60a785807932a3b9e1eac28e9", crc32: "5f1b4abe",
-    md5Iso: "b5a7e82a0d01786b905a870a8d512b64",
-    extraNote: "Catatan: judul “Select a character.” dan menu Movie Gallery tetap bahasa Inggris."
-  },
   "persona-3-portable": {
-    version: "v6", size: "15,56 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/persona3-v6/Persona3Portable_Indonesia_v6.xdelta",
-    md5Patch: "d5fa2493495d20a201a2589552fb7303", crc32: "42b72989",
+    version: "v7", size: "16,29 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/persona3-v7/Persona3_ID_v7.xdelta",
+    md5Patch: "a9c02150cd326d5015e7209b75f6ceb7", crc32: "f4d8e4ed",
     md5Iso: "72c194c04fbd2657acb418413c0de873",
     extraNote: "Catatan: sebagian tanda tanya dialog dipertahankan sesuai batas byte game."
   },
+  "mystic-chronicles": {
+    version: "v11", size: "8,72 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/mystic-v11/Mystic_ID_v11.xdelta",
+    md5Patch: "7fb15b2329f30d9dd974e5dbae8bdc69", crc32: "1749619d",
+    md5Iso: "e5e21ca5bc966878d859c32dee058908"
+  },
+  "crimson-gem-saga": {
+    version: "v14", size: "0,88 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/crimson-v14/Crimson_ID_v14.xdelta",
+    md5Patch: "7368daf38e4073b5626a480a786807c5", crc32: "1f357586",
+    md5Iso: "bdd923d2f72e8145fb1741c0b3c0ae57"
+  },
+  "star-ocean-second-evolution": {
+    version: "v12", size: "35,36 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/star-ocean-v12/StarOceanSE_ID_v12.xdelta",
+    md5Patch: "bd399fadc5b22d0524712df3b33e4b29", crc32: "f9cfd22c",
+    md5Iso: "b5a7e82a0d01786b905a870a8d512b64",
+    extraNote: "Catatan: judul “Select a character.” dan menu Movie Gallery tetap bahasa Inggris."
+  },
   "lunar-silver-star-harmony": {
-    version: "v4", size: "5,33 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/lunar-v4/LunarSilverStarHarmony_Indonesia_v4.xdelta",
-    md5Patch: "500e90b5ded3c827ac14488c1b989ca3", crc32: "6a9149b1",
+    version: "v7", size: "5,59 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/lunar-v7/Lunar_ID_v7.xdelta",
+    md5Patch: "35fda5887222ba19df4d756844ef00f9", crc32: "37c26eed",
     md5Iso: "8060253a45b50acc5bc088eba69b86d7",
     extraNote: "Catatan: logo judul dan ikon universal tetap asli; video tanpa subtitle tidak diubah."
   },
+  "ys-the-oath-in-felghana": {
+    version: "v3", size: "10,46 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/ys-felghana-v3/Ys_Felghana_ID_v3.xdelta",
+    md5Patch: "319bd2c16cf88db92ddb85e96acdbf4f", crc32: "6b6c399f",
+    md5Iso: "ff39ebefa69ec9c8529d54dd261d7465"
+  },
+  "trails-in-the-sky": {
+    version: "v3", size: "9,45 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/trails-v3/Trails_ID_v3.xdelta",
+    md5Patch: "0e11c1d082681200136c3ae9d9983040", crc32: "2ac54397",
+    md5Iso: "876d9f3d97b06e77f4f611a4b0f5a7b4"
+  },
+  "brave-story-new-traveler": {
+    version: "v6", size: "18,11 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/brave-v6/Brave_ID_v6.xdelta",
+    md5Patch: "77dd72606868d49e695d697003ceb2f9", crc32: "573b5c5e",
+    md5Iso: "0b69495ad8303f51dba079cfc9b97cc8"
+  },
   "brandish-the-dark-revenant": {
-    version: "v8", size: "1,86 MB (xdelta)",
+    version: "v8", size: "1,96 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/brandish-v8/Brandish_ID_v8.xdelta",
     md5Patch: "55cc98316b8c7921d0bfbb0e9bf279ff", crc32: "883ac659",
     md5Iso: "e1917af29b9f1bd71dab6a975416ad78"
   },
-  "mystic-chronicles": {
-    version: "v11", size: "8,32 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/mystic-v11/Mystic_ID_v11.xdelta",
-    md5Patch: "7fb15b2329f30d9dd974e5dbae8bdc69", crc32: "1749619d",
-    md5Iso: "e5e21ca5bc966878d859c32dee058908"
+  "ragnarok-tactics": {
+    version: "v5", size: "12,28 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/ragnarok-v5/Ragnarok_ID_v5.xdelta",
+    md5Patch: "4f28e5139f63d2b9937801ad697cb250", crc32: "3a4dee0a",
+    md5Iso: "af17d052e8985207394fac69eb9d6584"
+  },
+  "shiren-the-wanderer-4-plus": {
+    version: "v4", size: "0,20 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/shiren-v4/Shiren4_ID_v4.xdelta",
+    md5Patch: "9a5b29320506991c9b0103b0e2a8d1ec", crc32: "0a58e5f0",
+    md5Iso: "8a3f4893f5668f80f4ac29c650e21aed"
+  },
+  "popolocrois": {
+    version: "v6", size: "3,73 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/popolocrois-v6/PoPoLoCrois_ID_v6.xdelta",
+    md5Patch: "9653bf66542577b67e50dac107a0bd7f", crc32: "e0f94bd9",
+    md5Iso: "2881ef285d3ad2233237d7aa912155c5"
   }
 };
 
@@ -54,13 +96,7 @@ var DOWNLOADS_FALLBACK = {
 var GITHUB_RELEASES_API = "https://api.github.com/repos/nihmit/patchid/releases?per_page=100";
 var DOWNLOAD_COUNT_FALLBACK = {
   "mystic-v11/Mystic_ID_v11.xdelta": 7,
-  "brandish-v8/Brandish_ID_v8.xdelta": 9,
-  "persona3-v6/Persona3Portable_Indonesia_v6.xdelta": 5,
-  "persona3-v3/Persona3Portable_Indonesia_v3.xdelta": 15,
-  "lunar-v4/LunarSilverStarHarmony_Indonesia_v4.xdelta": 14,
-  "lunar-v3/LunarSilverStarHarmony_Indonesia_v3.xdelta": 49,
-  "star-ocean-v8/StarOceanSE_ID_v8.xdelta": 13,
-  "star-ocean-v1/StarOcean_Indonesia_v1.xdelta": 14
+  "brandish-v8/Brandish_ID_v8.xdelta": 9
 };
 
 /* Halaman game PSP yang cocok dengan versi/serial patch Patch ID. */
@@ -79,7 +115,8 @@ var GAME_LINKS = {
   "ragnarok-tactics": "https://www.blueroms.ws/game/psp/ragnarok_tactics",
   "monster-hunter-freedom-unite": "https://www.blueroms.ws/game/psp/monster_hunter_freedom_unite___",
   "monster-kingdom-jewel-summoner": "https://www.blueroms.ws/game/psp/monster_kingdom_jewel_summoner",
-  "hexyz-force": "https://www.blueroms.ws/game/psp/hexyz_force"
+  "hexyz-force": "https://www.blueroms.ws/game/psp/hexyz_force",
+  "shiren-the-wanderer-4-plus": "https://drive.google.com/file/d/1W7J0ze1ZMxioYZB0U5JbN6SmpEzhWazM/view?usp=drivesdk"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var GAME_PAGES = {
@@ -96,7 +133,8 @@ var GAME_PAGES = {
   "ragnarok-tactics": "ragnarok-tactics/",
   "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/",
   "monster-kingdom-jewel-summoner": "monster-kingdom-jewel-summoner/",
-  "hexyz-force": "hexyz-force/"
+  "hexyz-force": "hexyz-force/",
+  "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
