@@ -1,0 +1,115 @@
+name: Cek tautan mingguan
+
+# Senin 09.00 WIT (UTC+9) = Senin 00.00 UTC.
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  cek-tautan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Periksa halaman website dan Link patch
+        id: cek
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.error
+
+          SITE = "https://nihmit.github.io/patchid/"
+          REPO = "nihmit/patchid"
+          failures = []
+          checked = []
+
+          def head(url, headers=None):
+              req = urllib.request.Request(url, method="HEAD", headers=headers or {"User-Agent": "PatchID-CekTautan"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status
+              except urllib.error.HTTPError as e:
+                  return e.code
+              except Exception as e:
+                  return str(e)
+
+          # 1) Halaman website live: beranda + semua URL di sitemap.
+          urls = [SITE]
+          try:
+              with urllib.request.urlopen(SITE + "sitemap.xml", timeout=30) as r:
+                  sitemap = r.read().decode("utf-8", "replace")
+              urls += [u for u in re.findall(r"<loc>([^<]+)</loc>", sitemap) if u not in urls]
+          except Exception as e:
+              failures.append(f"sitemap.xml tidak terbaca: {e}")
+
+          for url in urls:
+              status = head(url)
+              checked.append(url)
+              if status != 200:
+                  failures.append(f"Halaman {url} -> {status}")
+
+          # 2) Link patch: aset .xdelta tiap rilis publik.
+          api = f"https://api.github.com/repos/{REPO}/releases?per_page=100"
+          req = urllib.request.Request(api, headers={
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "User-Agent": "PatchID-CekTautan",
+          })
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  releases = json.loads(r.read().decode("utf-8"))
+          except Exception as e:
+              releases = []
+              failures.append(f"Daftar rilis GitHub tidak terbaca: {e}")
+
+          patch_count = 0
+          for rel in releases:
+              if rel.get("draft"):
+                  continue
+              assets = [a for a in rel.get("assets", []) if a["name"].endswith(".xdelta")]
+              if not assets:
+                  failures.append(f"Rilis {rel.get('tag_name')} tidak punya aset .xdelta")
+              for asset in assets:
+                  patch_count += 1
+                  url = asset["browser_download_url"]
+                  status = head(url)
+                  checked.append(url)
+                  if status != 200:
+                      failures.append(f"Link patch {rel.get('tag_name')} ({asset['name']}) -> {status}")
+
+          summary = f"Diperiksa {len(urls)} halaman website dan {patch_count} Link patch."
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("## Cek tautan Patch ID\n\n" + summary + "\n")
+              if failures:
+                  f.write("\n### Tautan bermasalah\n\n" + "\n".join(f"- {x}" for x in failures) + "\n")
+              else:
+                  f.write("\nSemua tautan hidup.\n")
+
+          if failures:
+              print("\nTAUTAN BERMASALAH:")
+              for x in failures:
+                  print("-", x)
+              with open("tautan-bermasalah.txt", "w", encoding="utf-8") as f:
+                  f.write("\n".join(f"- {x}" for x in failures) + "\n")
+              sys.exit(1)
+          print("Semua tautan hidup.")
+          PY
+
+      - name: Laporkan tautan mati sebagai issue
+        if: failure() && hashFiles('tautan-bermasalah.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Cek tautan: ada tautan mati"
+          BODY=$(printf 'Cek tautan mingguan menemukan tautan bermasalah:\n\n%s\n\nDetail: %s/actions/runs/%s\n' "$(cat tautan-bermasalah.txt)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY"
+          fi
