@@ -796,27 +796,53 @@ function renderPopular() {
     .sort(function (x, y) { return (downloadCountFor(y) || 0) - (downloadCountFor(x) || 0); });
   var section = document.getElementById("populer");
   if (section) section.hidden = ready.length === 0;
+  /* Geser manual kiri-kanan (scroll horizontal bawaan), diam di tempat,
+     berhenti di ujung: daftar tidak digandakan dan tidak berjalan sendiri. */
+  var keepScroll = view.scrollLeft || 0;
   track.textContent = "";
-  ready.concat(ready).forEach(function (p) {
+  ready.forEach(function (p) {
     var a = el("a", "pop-item"); a.href = GAME_PAGES[p.slug]; a.draggable = false; a.setAttribute("aria-label", p.name);
     var im = el("img"); im.src = p.cover_url || ("assets/" + p.slug + ".jpg"); im.alt = p.name; im.loading = "lazy"; im.draggable = false;
     im.addEventListener("error", function () { im.remove(); });
     a.appendChild(im);
     track.appendChild(a);
   });
+  view.scrollLeft = keepScroll;
+  if (view._popFade) view._popFade();
   if (view.getAttribute("data-pop-init")) return;
   view.setAttribute("data-pop-init", "1");
-  var mx = 0, half = 0, dragging = false, startX = 0, startPos = 0, moved = 0, resumeAt = 0;
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function wrapX() { half = track.scrollWidth / 2; if (half) { if (mx <= -half) mx += half; if (mx > 0) mx -= half; } }
-  function stepX() { wrapX(); if (!reduced && !dragging && Date.now() > resumeAt) mx -= 0.4; track.style.transform = "translateX(" + mx + "px)"; requestAnimationFrame(stepX); }
-  stepX();
-  view.addEventListener("pointerdown", function (e) { dragging = true; moved = 0; startX = e.clientX; startPos = mx; try { view.setPointerCapture(e.pointerId); } catch (err) {} });
-  view.addEventListener("pointermove", function (e) { if (!dragging) return; var d = e.clientX - startX; moved = Math.max(moved, Math.abs(d)); mx = startPos + d; wrapX(); });
-  function endDrag() { if (!dragging) return; dragging = false; resumeAt = Date.now() + 1500; }
+  /* Tepi memudar hanya ke arah yang masih bisa digeser. */
+  function popFade() {
+    var max = view.scrollWidth - view.clientWidth;
+    view.classList.toggle("pop-fade-l", view.scrollLeft > 4);
+    view.classList.toggle("pop-fade-r", view.scrollLeft < max - 4);
+  }
+  view._popFade = popFade;
+  popFade();
+  view.addEventListener("scroll", popFade, { passive: true });
+  window.addEventListener("resize", popFade);
+  /* Seret dengan mouse di desktop; sentuhan memakai geser bawaan browser. */
+  var dragging = false, startX = 0, startScroll = 0, moved = 0;
+  view.addEventListener("pointerdown", function (e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    dragging = true; moved = 0; startX = e.clientX; startScroll = view.scrollLeft;
+    view.classList.add("pop-dragging");
+    try { view.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  view.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var d = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(d));
+    view.scrollLeft = startScroll - d;
+  });
+  function endDrag() { dragging = false; view.classList.remove("pop-dragging"); }
   view.addEventListener("pointerup", endDrag);
   view.addEventListener("pointercancel", endDrag);
-  view.addEventListener("click", function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
+  /* Ketuk sampul membuka halaman game; klik sesudah menyeret tidak membuka. */
+  view.addEventListener("click", function (e) {
+    if (moved > 8 && e.detail > 0) { e.preventDefault(); e.stopPropagation(); }
+    moved = 0;
+  }, true);
 }
 
 function renderProgress() {
