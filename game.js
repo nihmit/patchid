@@ -48,7 +48,7 @@ var GAME_LINKS = {
   "monster-hunter-freedom-unite": "https://www.blueroms.ws/game/psp/monster_hunter_freedom_unite___",
   "monster-kingdom-jewel-summoner": "https://www.blueroms.ws/game/psp/monster_kingdom_jewel_summoner",
   "hexyz-force": "https://www.blueroms.ws/game/psp/hexyz_force",
-  "shiren-the-wanderer-4-plus": "https://drive.google.com/file/d/1W7J0ze1ZMxioYZB0U5JbN6SmpEzhWazM/view?usp=drivesdk"
+  "shiren-the-wanderer-4-plus": "https://drive.google.com/file/d/1W7J0ze1ZMxioYZB0U5JbN6SmpEzhWazM/view?usp=drivesdk",  "tales-of-eternia": "https://drive.google.com/file/d/1gOuIEdtwjWCb8JmR9bRn-49i_m3RqT8g/view?usp=drivesdk"
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
