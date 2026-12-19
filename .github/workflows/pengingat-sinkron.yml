@@ -1,0 +1,38 @@
+name: Pengingat sinkron manual
+
+# (3) Senin 09.30 WIT (UTC+9) = Senin 00.30 UTC. Hanya mengingatkan
+# sekali lewat issue; TIDAK menjalankan sinkron.
+on:
+  schedule:
+    - cron: "30 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  pengingat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Periksa umur sinkron terakhir
+        id: cek
+        run: |
+          set +e
+          python3 .github/scripts/pengingat_sinkron.py | tee hasil.txt
+          echo "kode=$?" >> "$GITHUB_OUTPUT"
+      - name: Buat issue pengingat (sekali, tanpa dobel)
+        if: steps.cek.outputs.kode == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          judul="Pengingat: sinkron manual Patch ID"
+          ada=$(gh issue list --state open --search "$judul in:title" --json number --jq length)
+          if [ "$ada" = "0" ]; then
+            gh issue create --title "$judul" --body "$(cat hasil.txt)
+
+          Data Studio mungkin sudah berubah. Jalankan sinkron manual bila big setuju; otomatisasi ini tidak menjalankan sinkron sendiri."
+          else
+            echo "Issue pengingat sudah terbuka, tidak membuat dobel."
+          fi
