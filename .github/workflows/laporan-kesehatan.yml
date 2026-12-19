@@ -1,0 +1,33 @@
+name: Laporan kesehatan website mingguan
+
+# (6) Senin 10.00 WIT (UTC+9) = Senin 01.00 UTC. Laporan pendek,
+# hanya data publik; pengunjung/laporan privat tidak dimuat.
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  laporan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Susun laporan kesehatan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/laporan_kesehatan.py | tee laporan.md
+      - name: Terbitkan sebagai issue mingguan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          judul="Laporan kesehatan website $(date -u +%Y-%m-%d)"
+          ada=$(gh issue list --state open --search "$judul in:title" --json number --jq length)
+          if [ "$ada" = "0" ]; then
+            gh issue create --title "$judul" --body "$(cat laporan.md)"
+          else
+            echo "Laporan minggu ini sudah ada, tidak membuat dobel."
+          fi

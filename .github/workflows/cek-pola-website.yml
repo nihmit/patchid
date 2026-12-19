@@ -1,0 +1,25 @@
+name: Cek pola website
+
+# (1) halaman game, (5) keamanan repo, (2) ukuran berkas, (4) tulisan.
+# Semua hanya membaca/memberi tahu; tidak mengubah apa pun.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cek-pola:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: "(1) Pemeriksa sampul dan halaman game baru"
+        run: python3 .github/scripts/cek_halaman_game.py
+      - name: "(5) Pemeriksa keamanan repo"
+        run: python3 .github/scripts/cek_keamanan_repo.py
+      - name: "(2) Pemeriksa ukuran berkas website"
+        run: python3 .github/scripts/cek_ukuran_berkas.py
+      - name: "(4) Pemeriksa ejaan dan tulisan website"
+        run: python3 .github/scripts/cek_tulisan.py
