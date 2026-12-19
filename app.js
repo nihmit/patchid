@@ -144,7 +144,8 @@ var GAME_PAGES = {
   "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/",
   "monster-kingdom-jewel-summoner": "monster-kingdom-jewel-summoner/",
   "hexyz-force": "hexyz-force/",
-  "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/"
+  "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/",
+  "la-pucelle-ragnarok": "la-pucelle-ragnarok/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
@@ -413,7 +414,8 @@ var GAME_INFO = {
   "monster-hunter-freedom-unite": ["Action RPG", "USA", "2009", "Capcom", "Capcom"],
   "monster-kingdom-jewel-summoner": ["RPG", "USA", "2007", "Gaia", "Atlus"],
   "hexyz-force": ["RPG", "USA", "2010", "Sting Entertainment", "Atlus"],
-  "shiren-the-wanderer-4-plus": ["Roguelike RPG", "Japan", "2010", "Chunsoft", "Spike"]
+  "shiren-the-wanderer-4-plus": ["Roguelike RPG", "Japan", "2010", "Chunsoft", "Spike"],
+  "la-pucelle-ragnarok": ["Tactical RPG", "Japan", "2009", "Nippon Ichi Software", "Nippon Ichi Software"]
 };
 
 function detailBlock(p) {
@@ -1339,6 +1341,13 @@ function rest(path) {
 }
 
 function applyData(data, source) {
+  /* La Pucelle: Ragnarok belum tersinkron dari Studio; tampilkan dari data
+     lokal terverifikasi sampai sinkron manual memuat proyek 24. */
+  if (!(data.projects || []).some(function (p) { return p.slug === "la-pucelle-ragnarok" || p.id === 24; })) {
+    data.projects = (data.projects || []).concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", platform: "PSP", region: "Japan", cover_url: "assets/la-pucelle-ragnarok.jpg" }]);
+    data.stats = (data.stats || []).concat([{ project_id: 24, total_raw: 31031, total_in_scope: 31031, translated: 29656, coverage_pct: 95.56, final_count: 0, draft_count: 0, review_count: 0, untranslated: 1375 }]);
+    data.builds = (data.builds || []).concat([{ project_id: 24, version_label: "v1", built_at: "2026-12-18T21:52:00.000Z", xdelta_size: 2077853, verification_status: "unverified", playtest_pass_count: 0 }]);
+  }
   state.projects = (data.projects || []).slice().sort(function (a, b) {
     var ia = ORDER.indexOf(a.slug), ib = ORDER.indexOf(b.slug);
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
