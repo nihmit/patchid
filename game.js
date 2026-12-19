@@ -16,7 +16,8 @@ var COVER_SLIDESHOWS = {
   "ys-the-oath-in-felghana": ["ys-shot-1.jpg", "ys-shot-2.jpg", "ys-shot-3.jpg", "ys-shot-4.jpg", "ys-shot-5.jpg"],
   "trails-in-the-sky": ["trails-shot-1.jpg", "trails-shot-2.jpg", "trails-shot-3.jpg", "trails-shot-4.jpg", "trails-shot-5.jpg"],
   "monster-kingdom-jewel-summoner": ["monster-kingdom-shot-1.jpg", "monster-kingdom-shot-2.jpg", "monster-kingdom-shot-3.jpg", "monster-kingdom-shot-4.jpg", "monster-kingdom-shot-5.jpg"],
-  "shiren-the-wanderer-4-plus": ["shiren-shot-1.jpg", "shiren-shot-2.jpg", "shiren-shot-3.jpg", "shiren-shot-4.jpg", "shiren-shot-5.jpg"]
+  "shiren-the-wanderer-4-plus": ["shiren-shot-1.jpg", "shiren-shot-2.jpg", "shiren-shot-3.jpg", "shiren-shot-4.jpg", "shiren-shot-5.jpg"],
+  "tales-of-eternia": ["tales-shot-1.jpg", "tales-shot-2.jpg", "tales-shot-3.jpg", "tales-shot-4.jpg", "tales-shot-5.jpg"]
 };
 var GAME_VIDEOS = {
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
@@ -28,7 +29,8 @@ var GAME_VIDEOS = {
   "persona-3-portable": { src: "../assets/videos/persona3.mp4", poster: "../assets/videos/persona3-poster.jpg" },
   "ragnarok-tactics": { src: "../assets/videos/ragnarok-tactics.mp4", poster: "../assets/videos/ragnarok-tactics-poster.jpg" },
   "monster-kingdom-jewel-summoner": { src: "../assets/videos/monster-kingdom.mp4", poster: "../assets/videos/monster-kingdom-poster.jpg" },
-  "shiren-the-wanderer-4-plus": { src: "../assets/videos/shiren.mp4", poster: "../assets/videos/shiren-poster.jpg" }
+  "shiren-the-wanderer-4-plus": { src: "../assets/videos/shiren.mp4", poster: "../assets/videos/shiren-poster.jpg" },
+  "tales-of-eternia": { src: "../assets/videos/tales-of-eternia.mp4", poster: "../assets/videos/tales-of-eternia-poster.jpg" }
 };
 var GAME_LINKS = {
   "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
@@ -46,7 +48,7 @@ var GAME_LINKS = {
   "monster-hunter-freedom-unite": "https://www.blueroms.ws/game/psp/monster_hunter_freedom_unite___",
   "monster-kingdom-jewel-summoner": "https://www.blueroms.ws/game/psp/monster_kingdom_jewel_summoner",
   "hexyz-force": "https://www.blueroms.ws/game/psp/hexyz_force",
-  "shiren-the-wanderer-4-plus": "https://drive.google.com/file/d/1W7J0ze1ZMxioYZB0U5JbN6SmpEzhWazM/view?usp=drivesdk"
+  "shiren-the-wanderer-4-plus": "https://drive.google.com/file/d/1W7J0ze1ZMxioYZB0U5JbN6SmpEzhWazM/view?usp=drivesdk",  "tales-of-eternia": "https://drive.google.com/file/d/1gOuIEdtwjWCb8JmR9bRn-49i_m3RqT8g/view?usp=drivesdk"
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
@@ -59,7 +61,8 @@ var GAME_PAGES = {
   "monster-kingdom-jewel-summoner": "monster-kingdom-jewel-summoner/",
   "hexyz-force": "hexyz-force/",
   "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/",
-  "la-pucelle-ragnarok": "la-pucelle-ragnarok/"
+  "la-pucelle-ragnarok": "la-pucelle-ragnarok/",
+  "tales-of-eternia": "tales-of-eternia/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -192,6 +195,7 @@ function render(p, stats, releases, builds, projects) {
     "monster-kingdom-jewel-summoner": "Dulu manusia dan monster hidup berdampingan, sampai Bencana Besar mengubah monster menjadi jewel — batu berisi kekuatan yang kemudian dipakai manusia sebagai sumber energi. Kini monster liar bernama Abomination mulai menyerang manusia. Vice, pemburu monster yang bisa memanggil monster dari jewel tanpa latihan, mencari Abomination bersayap yang membunuh ibunya, lalu bergabung dengan the Order dan menjalankan misi bersama dua Summoner lain.",
     "shiren-the-wanderer-4-plus": "Shiren, pengembara yang ditemani Koppa si musang yang bisa bicara, terdampar di pulau tropis setelah kapalnya karam. Di sana ia bertemu gadis misterius yang dikejar-kejar penduduk pulau, dan terseret ke misteri Mata Dewa dan Pusar Iblis. Setiap dungeon berubah bentuk setiap kali dimasuki, dan kekalahan berarti kehilangan semua item yang dibawa.",
     "la-pucelle-ragnarok": "Prier dan adiknya, Culotte, adalah anggota baru La Pucelle, kelompok pemburu iblis dari Gereja Gadis Suci di kerajaan Paprica. Legenda mengatakan Pangeran Kegelapan akan bangkit membawa kehancuran, dan hanya Gadis Cahaya yang bisa melawannya. Prier bertekad menjadi Gadis Cahaya itu, tapi tugas pertamanya justru menyeretnya ke intrik gereja saingan yang gelap.",
+    "tales-of-eternia": "Reid Hershel, pemburu muda dari desa Rasheans, dan sahabatnya Farah menemukan Meredy, gadis dari Celestia — dunia yang menggantung berhadapan dengan Inferia, dipisahkan Orbus Barrier. Meredy datang membawa peringatan Grand Fall: kedua dunia itu perlahan ditarik saling mendekat dan akan bertabrakan. Bersama Keele, sahabat mereka yang mempelajari bahasa Meredy, Reid dan Farah berangkat mencari cara menghentikan kehancuran dua dunia.",
     "hexyz-force": "Di Berge, dewi Norvia menciptakan kehidupan dari Force di Holy Vessel, lalu para Hexyz mengorbankan diri menyegel Delgaia, dewa kehancuran, dengan syarat suatu hari dunia harus memilih jalan penciptaan atau kehancuran. Saat Monolith penyegelnya mulai dihancurkan, Cecilia, pendeta Palfina yang malas, dan Levant, kesatria Cerulean yang dituduh berkhianat, menjalani dua cerita berbeda menuju Hour of Judgment yang sama."
   };
   if (STORIES[p.slug]) {
@@ -216,13 +220,26 @@ function render(p, stats, releases, builds, projects) {
     "monster-kingdom-jewel-summoner": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
     "shiren-the-wanderer-4-plus": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
     "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"],
-    "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"]
+    "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"],
+    "tales-of-eternia": ["Dialog cerita dan percakapan NPC", "Menu, sistem, dan deskripsi item/skill", "Mantra tempur, gelar, dan Wonder Chef"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
     var tBox = el("div", "gp-blk gp-translated");
     TRANSLATED[p.slug].forEach(function (line) { tBox.appendChild(el("div", "gp-tline", "✓ " + line)); });
     root.appendChild(tBox);
+  }
+
+  if (vid && shots && shots.length > 1) {
+    var slideBox = el("div", "gp-hero");
+    var slideImg = el("img");
+    slideImg.src = "../assets/" + shots[0];
+    slideImg.alt = "Tangkapan layar " + p.name;
+    slideImg.loading = "lazy";
+    slideBox.appendChild(slideImg);
+    root.appendChild(slideBox);
+    var sIdx = 0;
+    setInterval(function () { sIdx = (sIdx + 1) % shots.length; slideImg.src = "../assets/" + shots[sIdx]; }, 4000);
   }
 
   if (ready) {
@@ -356,7 +373,7 @@ function render(p, stats, releases, builds, projects) {
       }).catch(function () {});
   }
 
-  var others = p.slug === "la-pucelle-ragnarok" ? [] : projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug] && x.status === "ready"; });
+  var others = !ready ? [] : projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug] && x.status === "ready"; });
   if (others.length) {
     root.appendChild(el("h4", "gp-h", "Patch lainnya"));
     var view = el("div", "gp-others-view");
