@@ -58,7 +58,8 @@ var GAME_PAGES = {
   "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/",
   "monster-kingdom-jewel-summoner": "monster-kingdom-jewel-summoner/",
   "hexyz-force": "hexyz-force/",
-  "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/"
+  "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/",
+  "la-pucelle-ragnarok": "la-pucelle-ragnarok/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -154,6 +155,10 @@ function render(p, stats, releases, builds, projects) {
   var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
   if (hasUpdate) nameRow.appendChild(el("span", "update-label", "UPDATE"));
   root.appendChild(nameRow);
+  if (p.slug === "la-pucelle-ragnarok") {
+    nameRow.appendChild(el("span", "gp-badge", "Belum rilis"));
+    root.appendChild(el("div", "gp-meta", "Tactical RPG \u00b7 Japan \u00b7 2009 \u00b7 Nippon Ichi Software"));
+  }
 
 
   var btns = el("div", "btn-duo gp-btns");
@@ -191,6 +196,7 @@ function render(p, stats, releases, builds, projects) {
     "monster-hunter-freedom-unite": "Kamu pemburu baru yang diserang Tigrex di Pegunungan Bersalju sampai jatuh dari tebing, lalu diselamatkan dan dibawa ke Pokke Village. Desa itu baru ditinggal pemburu lamanya yang pensiun karena Tigrex yang sama, jadi keamanan Pokke kini ada di tanganmu. Ambil Quest dari kepala desa dan Guild, buru monster raksasa, lalu tempa bagian tubuhnya jadi senjata dan armor yang lebih kuat untuk menghadapi buruan yang lebih berbahaya.",
     "monster-kingdom-jewel-summoner": "Dulu manusia dan monster hidup berdampingan, sampai Bencana Besar mengubah monster menjadi jewel — batu berisi kekuatan yang kemudian dipakai manusia sebagai sumber energi. Kini monster liar bernama Abomination mulai menyerang manusia. Vice, pemburu monster yang bisa memanggil monster dari jewel tanpa latihan, mencari Abomination bersayap yang membunuh ibunya, lalu bergabung dengan the Order dan menjalankan misi bersama dua Summoner lain.",
     "shiren-the-wanderer-4-plus": "Shiren, pengembara yang ditemani Koppa si musang yang bisa bicara, terdampar di pulau tropis setelah kapalnya karam. Di sana ia bertemu gadis misterius yang dikejar-kejar penduduk pulau, dan terseret ke misteri Mata Dewa dan Pusar Iblis. Setiap dungeon berubah bentuk setiap kali dimasuki, dan kekalahan berarti kehilangan semua item yang dibawa.",
+    "la-pucelle-ragnarok": "Prier dan adiknya, Culotte, adalah anggota baru La Pucelle, kelompok pemburu iblis dari Gereja Gadis Suci di kerajaan Paprica. Legenda mengatakan Pangeran Kegelapan akan bangkit membawa kehancuran, dan hanya Gadis Cahaya yang bisa melawannya. Prier bertekad menjadi Gadis Cahaya itu, tapi tugas pertamanya justru menyeretnya ke intrik gereja saingan yang gelap.",
     "hexyz-force": "Di Berge, dewi Norvia menciptakan kehidupan dari Force di Holy Vessel, lalu para Hexyz mengorbankan diri menyegel Delgaia, dewa kehancuran, dengan syarat suatu hari dunia harus memilih jalan penciptaan atau kehancuran. Saat Monolith penyegelnya mulai dihancurkan, Cecilia, pendeta Palfina yang malas, dan Levant, kesatria Cerulean yang dituduh berkhianat, menjalani dua cerita berbeda menuju Hour of Judgment yang sama."
   };
   if (STORIES[p.slug]) {
@@ -214,7 +220,8 @@ function render(p, stats, releases, builds, projects) {
     "monster-hunter-freedom-unite": ["Dialog dan percakapan penduduk desa", "Menu, tutorial, dan pesan sistem", "Deskripsi item, senjata, armor, dan monster", "479 Quest"],
     "monster-kingdom-jewel-summoner": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
     "shiren-the-wanderer-4-plus": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
-    "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"]
+    "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"],
+    "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
@@ -354,7 +361,7 @@ function render(p, stats, releases, builds, projects) {
       }).catch(function () {});
   }
 
-  var others = projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug] && x.status === "ready"; });
+  var others = p.slug === "la-pucelle-ragnarok" ? [] : projects.filter(function (x) { return x.slug !== p.slug && GAME_PAGES[x.slug] && x.status === "ready"; });
   if (others.length) {
     root.appendChild(el("h4", "gp-h", "Patch lainnya"));
     var view = el("div", "gp-others-view");
@@ -382,7 +389,14 @@ function render(p, stats, releases, builds, projects) {
     view.addEventListener("click", function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
 }
+function ensureLaPucelle(parts) {
+  if (!parts[0].some(function (x) { return x.slug === "la-pucelle-ragnarok" || x.id === 24; })) {
+    parts[0] = parts[0].concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", cover_url: "../assets/la-pucelle-ragnarok.jpg" }]);
+  }
+  return parts;
+}
 function renderParts(parts) {
+  parts = ensureLaPucelle(parts);
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
   if (!p) return false;
@@ -406,6 +420,7 @@ Promise.all([
   rest("releases?select=project_id,published,released_at,version_label,download_url"),
   rest("patch_builds?select=project_id,built_at,version_label")
 ]).then(function (parts) {
+  parts = ensureLaPucelle(parts);
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
   if (!p) { document.getElementById("game-root").textContent = "Game tidak ditemukan."; return; }
