@@ -1344,7 +1344,7 @@ function applyData(data, source) {
   /* La Pucelle: Ragnarok belum tersinkron dari Studio; tampilkan dari data
      lokal terverifikasi sampai sinkron manual memuat proyek 24. */
   if (!(data.projects || []).some(function (p) { return p.slug === "la-pucelle-ragnarok" || p.id === 24; })) {
-    data.projects = (data.projects || []).concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", platform: "PSP", region: "Japan", cover_url: "assets/la-pucelle-ragnarok.jpg" }]);
+    data.projects = (data.projects || []).concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", platform: "PSP", region: "Japan", game_code: "ULJS00244", cover_url: "assets/la-pucelle-ragnarok.jpg" }]);
     data.stats = (data.stats || []).concat([{ project_id: 24, total_raw: 31031, total_in_scope: 31031, translated: 29656, coverage_pct: 95.56, final_count: 0, draft_count: 0, review_count: 0, untranslated: 1375 }]);
     data.builds = (data.builds || []).concat([{ project_id: 24, version_label: "v1", built_at: "2026-12-18T21:52:00.000Z", xdelta_size: 2077853, verification_status: "unverified", playtest_pass_count: 0 }]);
   }
