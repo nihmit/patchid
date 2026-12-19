@@ -155,10 +155,6 @@ function render(p, stats, releases, builds, projects) {
   var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
   if (hasUpdate) nameRow.appendChild(el("span", "update-label", "UPDATE"));
   root.appendChild(nameRow);
-  if (p.slug === "la-pucelle-ragnarok") {
-    root.appendChild(el("div", "gp-meta", "Tactical RPG \u00b7 Japan \u00b7 2009 \u00b7 Nippon Ichi Software"));
-  }
-
 
   var btns = el("div", "btn-duo gp-btns");
   if (ready && latest && latest.download_url) {
