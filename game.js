@@ -386,7 +386,7 @@ function render(p, stats, releases, builds, projects) {
 }
 function ensureLaPucelle(parts) {
   if (!parts[0].some(function (x) { return x.slug === "la-pucelle-ragnarok" || x.id === 24; })) {
-    parts[0] = parts[0].concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", cover_url: "../assets/la-pucelle-ragnarok.jpg" }]);
+    parts[0] = parts[0].concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", cover_url: "../assets/la-pucelle-ragnarok.jpg?v=2" }]);
   }
   return parts;
 }
