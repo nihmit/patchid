@@ -156,7 +156,6 @@ function render(p, stats, releases, builds, projects) {
   if (hasUpdate) nameRow.appendChild(el("span", "update-label", "UPDATE"));
   root.appendChild(nameRow);
   if (p.slug === "la-pucelle-ragnarok") {
-    nameRow.appendChild(el("span", "gp-badge", "Belum rilis"));
     root.appendChild(el("div", "gp-meta", "Tactical RPG \u00b7 Japan \u00b7 2009 \u00b7 Nippon Ichi Software"));
   }
 
