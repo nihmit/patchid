@@ -828,8 +828,29 @@ function renderProgress() {
   var readyFirst = list.filter(function (p) { return p.status === "ready"; }).sort(byReleaseRecency);
   var rest = list.filter(function (p) { return p.status !== "ready"; });
   list = readyFirst.concat(rest);
-  list.forEach(function (p) { grid.appendChild(gameCard(p, false)); });
+  /* Sama seperti Patch Siap Diunduh: 5 pertama, sisanya tombol
+     "Selanjutnya" (berubah "Tutup" saat dibuka). Saat mencari/memfilter,
+     semua hasil cocok ditampilkan agar tidak ada yang tersembunyi. */
+  var searching = state.query !== "" || state.filter !== "all";
+  var shown = (state.showAllProgress || searching) ? list : list.slice(0, 5);
+  shown.forEach(function (p) { grid.appendChild(gameCard(p, false)); });
   empty.hidden = list.length > 0;
+  var oldBtn = document.getElementById("progress-more");
+  if (oldBtn) oldBtn.remove();
+  if (!searching && list.length > 5) {
+    var moreBtn = el("button", "more-btn", state.showAllProgress ? "Tutup" : "Selanjutnya");
+    moreBtn.id = "progress-more";
+    moreBtn.type = "button";
+    moreBtn.addEventListener("click", function () {
+      state.showAllProgress = !state.showAllProgress;
+      renderProgress();
+      if (!state.showAllProgress) {
+        var sec = document.getElementById("progress-grid");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    grid.parentNode.insertBefore(moreBtn, grid.nextSibling);
+  }
 }
 
 function renderLiveStrip() {
@@ -1255,6 +1276,10 @@ function settleAnchor() {
   var target = document.querySelector(location.hash);
   if (!target && location.hash.indexOf("#game-") === 0 && !state.showAllDownloads) {
     state.showAllDownloads = true; renderDownloads();
+    target = document.querySelector(location.hash);
+  }
+  if (!target && location.hash.indexOf("#game-") === 0 && !state.showAllProgress) {
+    state.showAllProgress = true; renderProgress();
     target = document.querySelector(location.hash);
   }
   if (target) {
