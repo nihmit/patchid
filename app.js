@@ -462,9 +462,9 @@ function statsBlock(p) {
   det.appendChild(el("summary", null, "Statistik & riwayat"));
   var dl = el("dl");
   var rows = [
-    ["Diterjemahkan", fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris"],
-    ["Final", fmt(s.final_count) + " baris"]
+    ["Diterjemahkan", fmt(s.translated) + "/" + fmt(s.total_in_scope) + " baris"]
   ];
+  if (Number(s.final_count) > 0) rows.push(["Final", fmt(s.final_count) + " baris"]);
   if (Number(s.draft_count) > 0) rows.push(["Draf", fmt(s.draft_count) + " baris"]);
   if (Number(s.review_count) > 0) rows.push(["Peninjauan", fmt(s.review_count) + " baris"]);
   if (Number(s.untranslated) > 0) rows.push(["Belum", fmt(s.untranslated) + " baris"]);
