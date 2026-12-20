@@ -63,7 +63,8 @@ var GAME_PAGES = {
   "hexyz-force": "hexyz-force/",
   "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/",
   "la-pucelle-ragnarok": "la-pucelle-ragnarok/",
-  "tales-of-eternia": "tales-of-eternia/"
+  "tales-of-eternia": "tales-of-eternia/",
+  "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -201,7 +202,8 @@ function render(p, stats, releases, builds, projects) {
     "shiren-the-wanderer-4-plus": "Shiren, pengembara yang ditemani Koppa si musang yang bisa bicara, terdampar di pulau tropis setelah kapalnya karam. Di sana ia bertemu gadis misterius yang dikejar-kejar penduduk pulau, dan terseret ke misteri Mata Dewa dan Pusar Iblis. Setiap dungeon berubah bentuk setiap kali dimasuki, dan kekalahan berarti kehilangan semua item yang dibawa.",
     "la-pucelle-ragnarok": "Prier dan adiknya, Culotte, adalah anggota baru La Pucelle, kelompok pemburu iblis dari Gereja Gadis Suci di kerajaan Paprica. Legenda mengatakan Pangeran Kegelapan akan bangkit membawa kehancuran, dan hanya Gadis Cahaya yang bisa melawannya. Prier bertekad menjadi Gadis Cahaya itu, tapi tugas pertamanya justru menyeretnya ke intrik gereja saingan yang gelap.",
     "tales-of-eternia": "Reid Hershel, pemburu muda dari desa Rasheans, dan sahabatnya Farah menemukan Meredy, gadis dari Celestia — dunia yang menggantung berhadapan dengan Inferia, dipisahkan Orbus Barrier. Meredy datang membawa peringatan Grand Fall: kedua dunia itu perlahan ditarik saling mendekat dan akan bertabrakan. Bersama Keele, sahabat mereka yang mempelajari bahasa Meredy, Reid dan Farah berangkat mencari cara menghentikan kehancuran dua dunia.",
-    "hexyz-force": "Di Berge, dewi Norvia menciptakan kehidupan dari Force di Holy Vessel, lalu para Hexyz mengorbankan diri menyegel Delgaia, dewa kehancuran, dengan syarat suatu hari dunia harus memilih jalan penciptaan atau kehancuran. Saat Monolith penyegelnya mulai dihancurkan, Cecilia, pendeta Palfina yang malas, dan Levant, kesatria Cerulean yang dituduh berkhianat, menjalani dua cerita berbeda menuju Hour of Judgment yang sama."
+    "hexyz-force": "Di Berge, dewi Norvia menciptakan kehidupan dari Force di Holy Vessel, lalu para Hexyz mengorbankan diri menyegel Delgaia, dewa kehancuran, dengan syarat suatu hari dunia harus memilih jalan penciptaan atau kehancuran. Saat Monolith penyegelnya mulai dihancurkan, Cecilia, pendeta Palfina yang malas, dan Levant, kesatria Cerulean yang dituduh berkhianat, menjalani dua cerita berbeda menuju Hour of Judgment yang sama.",
+    "growlanser-wayfarer-of-time": "Di benua Noievarl yang terpecah menjadi empat negara yang saling berperang, Crevanille, tentara bayaran muda Arten Schwart, menyaksikan malaikat bersayap enam di langit Pulau Lamplast. Dua ribu tahun lalu, malaikat seperti itu hampir memusnahkan peradaban manusia yang maju. Kapten Dixon mempercayakan penelitiannya kepada Crevanille: menemukan cara mengalahkan para malaikat sebelum mereka kembali menghancurkan umat manusia."
   };
   if (STORIES[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Sinopsis"));
@@ -226,7 +228,8 @@ function render(p, stats, releases, builds, projects) {
     "shiren-the-wanderer-4-plus": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
     "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"],
     "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"],
-    "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, Simpan/Muat, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan", "Nama item, skill, karakter, musuh, dan tempat tetap bahasa aslinya", "Catatan: BUY dan sebagian label lokasi masih bahasa Inggris", "Catatan: suara dan film tetap bahasa Inggris"]
+    "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, Simpan/Muat, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan", "Nama item, skill, karakter, musuh, dan tempat tetap bahasa aslinya", "Catatan: BUY dan sebagian label lokasi masih bahasa Inggris", "Catatan: suara dan film tetap bahasa Inggris"],
+    "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks, pesan sistem, dan Simpan/Muat", "Deskripsi item dan skill", "Nama karakter, item, skill, dan tempat tetap bahasa aslinya", "Catatan: label Status dan layar judul tetap bahasa Inggris", "Catatan: label menu tertanam gambar masih bahasa Inggris", "Catatan: suara Jepang (undub) dan teks video tetap aslinya"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
@@ -412,8 +415,14 @@ function ensureLaPucelle(parts) {
   }
   return parts;
 }
+function ensureGrowlanser(parts) {
+  if (!parts[0].some(function (x) { return x.slug === "growlanser-wayfarer-of-time" || x.id === 25; })) {
+    parts[0] = parts[0].concat([{ id: 25, slug: "growlanser-wayfarer-of-time", name: "Growlanser: Wayfarer of Time", status: "working", cover_url: "../assets/growlanser-wayfarer-of-time.jpg" }]);
+  }
+  return parts;
+}
 function renderParts(parts) {
-  parts = ensureLaPucelle(parts);
+  parts = ensureGrowlanser(ensureLaPucelle(parts));
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
   if (!p) return false;
@@ -437,7 +446,7 @@ Promise.all([
   rest("releases?select=project_id,published,released_at,version_label,download_url"),
   rest("patch_builds?select=project_id,built_at,version_label")
 ]).then(function (parts) {
-  parts = ensureLaPucelle(parts);
+  parts = ensureGrowlanser(ensureLaPucelle(parts));
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
   if (!p) { document.getElementById("game-root").textContent = "Game tidak ditemukan."; return; }
