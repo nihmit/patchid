@@ -147,7 +147,8 @@ var GAME_PAGES = {
   "hexyz-force": "hexyz-force/",
   "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/",
   "la-pucelle-ragnarok": "la-pucelle-ragnarok/",
-  "tales-of-eternia": "tales-of-eternia/"
+  "tales-of-eternia": "tales-of-eternia/",
+  "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
@@ -419,7 +420,8 @@ var GAME_INFO = {
   "hexyz-force": ["RPG", "USA", "2010", "Sting Entertainment", "Atlus"],
   "shiren-the-wanderer-4-plus": ["Roguelike RPG", "Japan", "2010", "Chunsoft", "Spike"],
   "la-pucelle-ragnarok": ["Tactical RPG", "Japan", "2009", "Nippon Ichi Software", "Nippon Ichi Software"],
-  "tales-of-eternia": ["RPG", "Europe", "2006", "Namco", "Ubisoft"]
+  "tales-of-eternia": ["RPG", "Europe", "2006", "Namco", "Ubisoft"],
+  "growlanser-wayfarer-of-time": ["Tactical RPG", "USA", "2012", "Career Soft", "Atlus USA"]
 };
 
 function detailBlock(p) {
@@ -1402,6 +1404,15 @@ function applyData(data, source) {
     data.projects = (data.projects || []).concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", platform: "PSP", region: "Japan", game_code: "ULJS00244", cover_url: "assets/la-pucelle-ragnarok.jpg?v=2" }]);
     data.stats = (data.stats || []).concat([{ project_id: 24, total_raw: 31031, total_in_scope: 31031, translated: 29656, coverage_pct: 95.56, final_count: 0, draft_count: 0, review_count: 0, untranslated: 1375 }]);
     data.builds = (data.builds || []).concat([{ project_id: 24, version_label: "v1", built_at: "2026-12-18T21:52:00.000Z", xdelta_size: 2077853, verification_status: "unverified", playtest_pass_count: 0 }]);
+  }
+  /* Growlanser: Wayfarer of Time belum tersinkron dari Studio; tampilkan
+     dari data lokal terverifikasi sampai sinkron manual memuat proyek 25.
+     Statistik target mengecualikan kategori held (pool debug/duplikat Jepang
+     yang tidak tampil di gameplay): 37.040 dari 39.377 baris target. */
+  if (!(data.projects || []).some(function (p) { return p.slug === "growlanser-wayfarer-of-time" || p.id === 25; })) {
+    data.projects = (data.projects || []).concat([{ id: 25, slug: "growlanser-wayfarer-of-time", name: "Growlanser: Wayfarer of Time", status: "working", platform: "PSP", region: "USA", game_code: "ULUS10593", cover_url: "assets/growlanser-wayfarer-of-time.jpg" }]);
+    data.stats = (data.stats || []).concat([{ project_id: 25, total_raw: 54760, total_in_scope: 39377, translated: 37040, coverage_pct: 94.06, final_count: 0, draft_count: 37040, review_count: 0, untranslated: 2337, held_count: 15383 }]);
+    data.builds = (data.builds || []).concat([{ project_id: 25, version_label: "v2", built_at: "2026-12-19T11:04:26.000Z", xdelta_size: 3134442, verification_status: "unverified", playtest_pass_count: 0 }]);
   }
   state.projects = (data.projects || []).slice().sort(function (a, b) {
     var ia = ORDER.indexOf(a.slug), ib = ORDER.indexOf(b.slug);
