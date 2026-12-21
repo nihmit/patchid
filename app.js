@@ -355,7 +355,7 @@ function testInfo(p) {
 }
 function checksumBlock(d) {
   var det = el("details", "checksum");
-  det.appendChild(el("summary", null, "Checksum & kompatibilitas"));
+  det.appendChild(el("summary", null, "Checksum"));
   var dl = el("dl");
   var rows = [
     ["Ukuran patch", d.size, false],
