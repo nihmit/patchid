@@ -150,7 +150,8 @@ var GAME_PAGES = {
   "la-pucelle-ragnarok": "la-pucelle-ragnarok/",
   "tales-of-eternia": "tales-of-eternia/",
   "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/",
-  "jeanne-darc": "jeanne-darc/"
+  "jeanne-darc": "jeanne-darc/",
+  "phantom-kingdom-portable": "phantom-kingdom-portable/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
@@ -425,7 +426,8 @@ var GAME_INFO = {
   "la-pucelle-ragnarok": ["Tactical RPG", "Japan", "2009", "Nippon Ichi Software", "Nippon Ichi Software"],
   "tales-of-eternia": ["RPG", "Europe", "2006", "Namco", "Ubisoft"],
   "growlanser-wayfarer-of-time": ["Tactical RPG", "USA", "2012", "Career Soft", "Atlus USA"],
-  "jeanne-darc": ["Tactical RPG", "USA", "2007", "Level-5", "Sony Computer Entertainment"]
+  "jeanne-darc": ["Tactical RPG", "USA", "2007", "Level-5", "Sony Computer Entertainment"],
+  "phantom-kingdom-portable": ["Tactical RPG", "Japan", "2011", "Nippon Ichi Software", "Nippon Ichi Software"]
 };
 
 function detailBlock(p) {
@@ -1417,6 +1419,15 @@ function applyData(data, source) {
     data.projects = (data.projects || []).concat([{ id: 25, slug: "growlanser-wayfarer-of-time", name: "Growlanser: Wayfarer of Time", status: "working", platform: "PSP", region: "USA", game_code: "ULUS10593", cover_url: "assets/growlanser-wayfarer-of-time.jpg" }]);
     data.stats = (data.stats || []).concat([{ project_id: 25, total_raw: 54760, total_in_scope: 39377, translated: 37040, coverage_pct: 94.06, final_count: 0, draft_count: 37040, review_count: 0, untranslated: 2337, held_count: 15383 }]);
     data.builds = (data.builds || []).concat([{ project_id: 25, version_label: "v2", built_at: "2026-12-19T11:04:26.000Z", xdelta_size: 3134442, verification_status: "unverified", playtest_pass_count: 0 }]);
+  }
+  /* Phantom Kingdom Portable belum tersinkron dari Studio; tampilkan
+     dari data lokal terverifikasi sampai sinkron manual memuat proyek 26.
+     Target mengecualikan held 1.147 baris; 3.166 baris nama/Status/judul
+     tetap bahasa asli sesuai aturan. */
+  if (!(data.projects || []).some(function (p) { return p.slug === "phantom-kingdom-portable" || p.id === 26; })) {
+    data.projects = (data.projects || []).concat([{ id: 26, slug: "phantom-kingdom-portable", name: "Phantom Kingdom Portable", status: "working", platform: "PSP", region: "Japan", game_code: "NPJH50451", cover_url: "assets/phantom-kingdom-portable.jpg" }]);
+    data.stats = (data.stats || []).concat([{ project_id: 26, total_raw: 11957, total_in_scope: 10810, translated: 7644, coverage_pct: 70.71, final_count: 0, draft_count: 7644, review_count: 0, untranslated: 3166, held_count: 1147 }]);
+    data.builds = (data.builds || []).concat([{ project_id: 26, version_label: "v1", built_at: "2026-12-21T18:01:56.531Z", xdelta_size: 345777, verification_status: "unverified", playtest_pass_count: 0 }]);
   }
   state.projects = (data.projects || []).slice().sort(function (a, b) {
     var ia = ORDER.indexOf(a.slug), ib = ORDER.indexOf(b.slug);
