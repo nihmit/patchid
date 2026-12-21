@@ -233,14 +233,14 @@ function render(p, stats, releases, builds, projects) {
     "shiren-the-wanderer-4-plus": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
     "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"],
     "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"],
-    "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, Simpan/Muat, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan", "Nama item, skill, karakter, musuh, dan tempat tetap bahasa aslinya", "Catatan: BUY dan sebagian label lokasi masih bahasa Inggris", "Catatan: suara dan film tetap bahasa Inggris"],
-    "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks, pesan sistem, dan Simpan/Muat", "Deskripsi item dan skill", "Nama karakter, item, skill, dan tempat tetap bahasa aslinya", "Catatan: label Status dan layar judul tetap bahasa Inggris", "Catatan: label menu tertanam gambar masih bahasa Inggris", "Catatan: suara Jepang (undub) dan teks video tetap aslinya"],
+    "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, Simpan/Muat, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan"],
+    "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks, pesan sistem, dan Simpan/Muat", "Deskripsi item dan skill"],
     "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, Simpan/Muat, dan pesan sistem", "Deskripsi item dan skill"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
     var tBox = el("div", "gp-blk gp-translated");
-    TRANSLATED[p.slug].forEach(function (line) { tBox.appendChild(el("div", "gp-tline", (line.indexOf("Catatan:") === 0 ? "" : "✓ ") + line)); });
+    TRANSLATED[p.slug].forEach(function (line) { tBox.appendChild(el("div", "gp-tline", "✓ " + line)); });
     root.appendChild(tBox);
   }
 
@@ -268,7 +268,7 @@ function render(p, stats, releases, builds, projects) {
     li1.appendChild(ua);
     li1.appendChild(document.createTextNode(" dan pilih file .xdelta pada Patch file."));
     ol.appendChild(li1);
-    ol.appendChild(el("li", null, p.slug === "shiren-the-wanderer-4-plus" ? "Pilih file ISO Shiren the Wanderer 4 Plus yang sudah terpatch bahasa Inggris v1.0.1 pada ROM file. Patch ini tidak cocok untuk ISO Jepang." : "Pilih file ISO yang didownload dari Link game pada ROM file."));
+    ol.appendChild(el("li", null, p.slug === "shiren-the-wanderer-4-plus" ? "Pilih file ISO yang didownload dari Link game pada ROM file. ISO itu sudah terpatch bahasa Inggris v1.0.1; patch ini tidak cocok untuk ISO Jepang." : "Pilih file ISO yang didownload dari Link game pada ROM file."));
     ol.appendChild(el("li", null, "Tentukan nama file hasil pada Output file, lalu ketuk tombol simpan di kanan bawah."));
     var li4 = el("li");
     li4.appendChild(document.createTextNode("Buka file hasil patch di "));
