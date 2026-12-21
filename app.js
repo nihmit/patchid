@@ -499,7 +499,7 @@ function gameCard(p, withDownload) {
   var card = el("article", "game-card"); card.id = "game-" + p.slug;
 
   var cw = el("div", "cover-wrap");
-  var shots = (COVER_SLIDESHOWS[p.slug] || []).slice(0, 4);
+  var shots = (COVER_SLIDESHOWS[p.slug] || []).slice(0, 5);
   if (shots.length > 1) {
     cw.classList.add("cover-slideshow");
     cw.setAttribute("data-slide", "0");
