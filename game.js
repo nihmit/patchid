@@ -17,7 +17,8 @@ var COVER_SLIDESHOWS = {
   "trails-in-the-sky": ["trails-shot-1.jpg", "trails-shot-2.jpg", "trails-shot-3.jpg", "trails-shot-4.jpg", "trails-shot-5.jpg"],
   "monster-kingdom-jewel-summoner": ["monster-kingdom-shot-1.jpg", "monster-kingdom-shot-2.jpg", "monster-kingdom-shot-3.jpg", "monster-kingdom-shot-4.jpg", "monster-kingdom-shot-5.jpg"],
   "shiren-the-wanderer-4-plus": ["shiren-shot-1.jpg", "shiren-shot-2.jpg", "shiren-shot-3.jpg", "shiren-shot-4.jpg", "shiren-shot-5.jpg"],
-  "tales-of-eternia": ["tales-shot-1.jpg", "tales-shot-2.jpg", "tales-shot-3.jpg", "tales-shot-4.jpg", "tales-shot-5.jpg"]
+  "tales-of-eternia": ["tales-shot-1.jpg", "tales-shot-2.jpg", "tales-shot-3.jpg", "tales-shot-4.jpg", "tales-shot-5.jpg"],
+  "jeanne-darc": ["jeanne-shot-1.jpg", "jeanne-shot-2.jpg", "jeanne-shot-3.jpg", "jeanne-shot-4.jpg", "jeanne-shot-5.jpg"]
 };
 var GAME_VIDEOS = {
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
@@ -30,7 +31,8 @@ var GAME_VIDEOS = {
   "ragnarok-tactics": { src: "../assets/videos/ragnarok-tactics.mp4", poster: "../assets/videos/ragnarok-tactics-poster.jpg" },
   "monster-kingdom-jewel-summoner": { src: "../assets/videos/monster-kingdom.mp4", poster: "../assets/videos/monster-kingdom-poster.jpg" },
   "shiren-the-wanderer-4-plus": { src: "../assets/videos/shiren.mp4", poster: "../assets/videos/shiren-poster.jpg" },
-  "tales-of-eternia": { src: "../assets/videos/tales-of-eternia.mp4", poster: "../assets/videos/tales-of-eternia-poster.jpg" }
+  "tales-of-eternia": { src: "../assets/videos/tales-of-eternia.mp4", poster: "../assets/videos/tales-of-eternia-poster.jpg" },
+  "jeanne-darc": { src: "../assets/videos/jeanne-darc.mp4", poster: "../assets/videos/jeanne-darc-poster.jpg" }
 };
 var GAME_LINKS = {
   "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
@@ -64,7 +66,8 @@ var GAME_PAGES = {
   "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/",
   "la-pucelle-ragnarok": "la-pucelle-ragnarok/",
   "tales-of-eternia": "tales-of-eternia/",
-  "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/"
+  "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/",
+  "jeanne-darc": "jeanne-darc/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -203,7 +206,8 @@ function render(p, stats, releases, builds, projects) {
     "la-pucelle-ragnarok": "Prier dan adiknya, Culotte, adalah anggota baru La Pucelle, kelompok pemburu iblis dari Gereja Gadis Suci di kerajaan Paprica. Legenda mengatakan Pangeran Kegelapan akan bangkit membawa kehancuran, dan hanya Gadis Cahaya yang bisa melawannya. Prier bertekad menjadi Gadis Cahaya itu, tapi tugas pertamanya justru menyeretnya ke intrik gereja saingan yang gelap.",
     "tales-of-eternia": "Reid Hershel, pemburu muda dari desa Rasheans, dan sahabatnya Farah menemukan Meredy, gadis dari Celestia — dunia yang menggantung berhadapan dengan Inferia, dipisahkan Orbus Barrier. Meredy datang membawa peringatan Grand Fall: kedua dunia itu perlahan ditarik saling mendekat dan akan bertabrakan. Bersama Keele, sahabat mereka yang mempelajari bahasa Meredy, Reid dan Farah berangkat mencari cara menghentikan kehancuran dua dunia.",
     "hexyz-force": "Di Berge, dewi Norvia menciptakan kehidupan dari Force di Holy Vessel, lalu para Hexyz mengorbankan diri menyegel Delgaia, dewa kehancuran, dengan syarat suatu hari dunia harus memilih jalan penciptaan atau kehancuran. Saat Monolith penyegelnya mulai dihancurkan, Cecilia, pendeta Palfina yang malas, dan Levant, kesatria Cerulean yang dituduh berkhianat, menjalani dua cerita berbeda menuju Hour of Judgment yang sama.",
-    "growlanser-wayfarer-of-time": "Di benua Noievarl yang terpecah menjadi empat negara yang saling berperang, Crevanille, tentara bayaran muda Arten Schwart, menyaksikan malaikat bersayap enam di langit Pulau Lamplast. Dua ribu tahun lalu, malaikat seperti itu hampir memusnahkan peradaban manusia yang maju. Kapten Dixon mempercayakan penelitiannya kepada Crevanille: menemukan cara mengalahkan para malaikat sebelum mereka kembali menghancurkan umat manusia."
+    "growlanser-wayfarer-of-time": "Di benua Noievarl yang terpecah menjadi empat negara yang saling berperang, Crevanille, tentara bayaran muda Arten Schwart, menyaksikan malaikat bersayap enam di langit Pulau Lamplast. Dua ribu tahun lalu, malaikat seperti itu hampir memusnahkan peradaban manusia yang maju. Kapten Dixon mempercayakan penelitiannya kepada Crevanille: menemukan cara mengalahkan para malaikat sebelum mereka kembali menghancurkan umat manusia.",
+    "jeanne-darc": "Di tengah Perang Seratus Tahun, Jeanne, gadis desa Domrémy, menemukan Armlet misterius dan mendengar suara yang memerintahkannya menyelamatkan Prancis. Desanya dibakar tentara Inggris yang bersekutu dengan iblis, dan Jeanne berangkat bersama sahabatnya, Roger dan Liane, untuk membebaskan negerinya. Armlet itu memberinya kekuatan berubah menjadi kesatria berzirah — tapi iblis kuno yang dulu disegel lima Armlet kini bangkit lagi melalui Raja Henry VI."
   };
   if (STORIES[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Sinopsis"));
@@ -229,7 +233,8 @@ function render(p, stats, releases, builds, projects) {
     "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"],
     "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"],
     "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, Simpan/Muat, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan", "Nama item, skill, karakter, musuh, dan tempat tetap bahasa aslinya", "Catatan: BUY dan sebagian label lokasi masih bahasa Inggris", "Catatan: suara dan film tetap bahasa Inggris"],
-    "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks, pesan sistem, dan Simpan/Muat", "Deskripsi item dan skill", "Nama karakter, item, skill, dan tempat tetap bahasa aslinya", "Catatan: label Status dan layar judul tetap bahasa Inggris", "Catatan: label menu tertanam gambar masih bahasa Inggris", "Catatan: suara Jepang (undub) dan teks video tetap aslinya"]
+    "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks, pesan sistem, dan Simpan/Muat", "Deskripsi item dan skill", "Nama karakter, item, skill, dan tempat tetap bahasa aslinya", "Catatan: label Status dan layar judul tetap bahasa Inggris", "Catatan: label menu tertanam gambar masih bahasa Inggris", "Catatan: suara Jepang (undub) dan teks video tetap aslinya"],
+    "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, Simpan/Muat, dan pesan sistem", "Deskripsi item dan skill", "Nama karakter dan skill tetap bahasa aslinya", "Catatan: label Status dan layar judul tetap bahasa Inggris", "Catatan: STAGE CLEAR, GAME OVER, dan HELP masih bahasa Inggris", "Catatan: suara cutscene tetap bahasa Inggris", "Catatan: versi v7 masih menunggu uji main dan belum dirilis"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
