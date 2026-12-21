@@ -235,7 +235,7 @@ function render(p, stats, releases, builds, projects) {
     "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"],
     "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, Simpan/Muat, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan", "Nama item, skill, karakter, musuh, dan tempat tetap bahasa aslinya", "Catatan: BUY dan sebagian label lokasi masih bahasa Inggris", "Catatan: suara dan film tetap bahasa Inggris"],
     "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks, pesan sistem, dan Simpan/Muat", "Deskripsi item dan skill", "Nama karakter, item, skill, dan tempat tetap bahasa aslinya", "Catatan: label Status dan layar judul tetap bahasa Inggris", "Catatan: label menu tertanam gambar masih bahasa Inggris", "Catatan: suara Jepang (undub) dan teks video tetap aslinya"],
-    "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, Simpan/Muat, dan pesan sistem", "Deskripsi item dan skill", "Nama karakter dan skill tetap bahasa aslinya", "Catatan: label Status dan layar judul tetap bahasa Inggris", "Catatan: STAGE CLEAR, GAME OVER, dan HELP masih bahasa Inggris", "Catatan: suara cutscene tetap bahasa Inggris"]
+    "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, Simpan/Muat, dan pesan sistem", "Deskripsi item dan skill"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
