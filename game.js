@@ -233,9 +233,9 @@ function render(p, stats, releases, builds, projects) {
     "shiren-the-wanderer-4-plus": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item dan skill"],
     "hexyz-force": ["Dialog cerita Cecilia dan Levant", "Menu, quest, dan sinopsis bab", "Deskripsi item dan skill"],
     "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"],
-    "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, Simpan/Muat, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan"],
-    "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks, pesan sistem, dan Simpan/Muat", "Deskripsi item dan skill"],
-    "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, Simpan/Muat, dan pesan sistem", "Deskripsi item dan skill"]
+    "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan"],
+    "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks dan pesan sistem", "Deskripsi item dan skill"],
+    "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, dan pesan sistem", "Deskripsi item dan skill"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
