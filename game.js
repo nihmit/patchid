@@ -51,7 +51,8 @@ var GAME_PAGES = {
   "la-pucelle-ragnarok": "la-pucelle-ragnarok/",
   "tales-of-eternia": "tales-of-eternia/",
   "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/",
-  "jeanne-darc": "jeanne-darc/"
+  "jeanne-darc": "jeanne-darc/",
+  "phantom-kingdom-portable": "phantom-kingdom-portable/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -185,7 +186,8 @@ function render(p, stats, releases, builds, projects) {
     "tales-of-eternia": "Reid Hershel, pemburu muda dari desa Rasheans, dan sahabatnya Farah menemukan Meredy, gadis dari Celestia — dunia yang menggantung berhadapan dengan Inferia, dipisahkan Orbus Barrier. Meredy datang membawa peringatan Grand Fall: kedua dunia itu perlahan ditarik saling mendekat dan akan bertabrakan. Bersama Keele, sahabat mereka yang mempelajari bahasa Meredy, Reid dan Farah berangkat mencari cara menghentikan kehancuran dua dunia.",
     "hexyz-force": "Di Berge, dewi Norvia menciptakan kehidupan dari Force di Holy Vessel, lalu para Hexyz mengorbankan diri menyegel Delgaia, dewa kehancuran, dengan syarat suatu hari dunia harus memilih jalan penciptaan atau kehancuran. Saat Monolith penyegelnya mulai dihancurkan, Cecilia, pendeta Palfina yang malas, dan Levant, kesatria Cerulean yang dituduh berkhianat, menjalani dua cerita berbeda menuju Hour of Judgment yang sama.",
     "growlanser-wayfarer-of-time": "Di benua Noievarl yang terpecah menjadi empat negara yang saling berperang, Crevanille, tentara bayaran muda Arten Schwart, menyaksikan malaikat bersayap enam di langit Pulau Lamplast. Dua ribu tahun lalu, malaikat seperti itu hampir memusnahkan peradaban manusia yang maju. Kapten Dixon mempercayakan penelitiannya kepada Crevanille: menemukan cara mengalahkan para malaikat sebelum mereka kembali menghancurkan umat manusia.",
-    "jeanne-darc": "Di tengah Perang Seratus Tahun, Jeanne, gadis desa Domrémy, menemukan Armlet misterius dan mendengar suara yang memerintahkannya menyelamatkan Prancis. Desanya dibakar tentara Inggris yang bersekutu dengan iblis, dan Jeanne berangkat bersama sahabatnya, Roger dan Liane, untuk membebaskan negerinya. Armlet itu memberinya kekuatan berubah menjadi kesatria berzirah — tapi iblis kuno yang dulu disegel lima Armlet kini bangkit lagi melalui Raja Henry VI."
+    "jeanne-darc": "Di tengah Perang Seratus Tahun, Jeanne, gadis desa Domrémy, menemukan Armlet misterius dan mendengar suara yang memerintahkannya menyelamatkan Prancis. Desanya dibakar tentara Inggris yang bersekutu dengan iblis, dan Jeanne berangkat bersama sahabatnya, Roger dan Liane, untuk membebaskan negerinya. Armlet itu memberinya kekuatan berubah menjadi kesatria berzirah — tapi iblis kuno yang dulu disegel lima Armlet kini bangkit lagi melalui Raja Henry VI.",
+    "phantom-kingdom-portable": "Pram si Peramal meramalkan kehancuran Netherworld milik Overlord Zetta. Zetta pergi ke Perpustakaan Terlarang dan menemukan Sacred Tome, buku yang mengendalikan kenyataan — tapi ramalan di dalamnya justru menyalahkan kebodohan Zetta sendiri. Marah, ia membakar buku itu, lalu sadar kehancuran bukunya berarti kehancuran dunianya. Ia mengurung jiwanya ke dalam Sacred Tome dan berkelana meminta para Overlord lain menuliskan keinginan di halamannya untuk menulis ulang dunianya. Versi PSP menambah Petta, putri Zetta dari masa depan, dan skenario Papa Is the Strongest Overlord."
   };
   if (STORIES[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Sinopsis"));
@@ -212,7 +214,8 @@ function render(p, stats, releases, builds, projects) {
     "la-pucelle-ragnarok": ["Dialog cerita bab 1-12 dan bonus", "Menu, tempur, toko, dan Dark World", "Deskripsi item, magic, title, dan skill"],
     "tales-of-eternia": ["Dialog cerita dan percakapan", "Menu, toko, dan pesan sistem", "Deskripsi item, masakan, dan gelar", "Mantra dan teks pertarungan"],
     "growlanser-wayfarer-of-time": ["Dialog cerita, pilihan, dan percakapan NPC", "Menu teks dan pesan sistem", "Deskripsi item dan skill"],
-    "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, dan pesan sistem", "Deskripsi item dan skill"]
+    "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, dan pesan sistem", "Deskripsi item dan skill"],
+    "phantom-kingdom-portable": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item, skill, dan karakter"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
@@ -393,8 +396,14 @@ function ensureGrowlanser(parts) {
   }
   return parts;
 }
+function ensurePhantomKingdom(parts) {
+  if (!parts[0].some(function (x) { return x.slug === "phantom-kingdom-portable" || x.id === 26; })) {
+    parts[0] = parts[0].concat([{ id: 26, slug: "phantom-kingdom-portable", name: "Phantom Kingdom Portable", status: "working", cover_url: "../assets/phantom-kingdom-portable.jpg" }]);
+  }
+  return parts;
+}
 function renderParts(parts) {
-  parts = ensureGrowlanser(ensureLaPucelle(parts));
+  parts = ensurePhantomKingdom(ensureGrowlanser(ensureLaPucelle(parts)));
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
   if (!p) return false;
