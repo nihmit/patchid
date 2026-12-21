@@ -224,6 +224,15 @@ section.block { padding: 2rem 0 .6rem; }
 .gp-hero { position: relative; border-radius: 16px; overflow: hidden; margin-top: 1rem; }
 .gp-hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
 .gp-hero video { width: 100%; display: block; aspect-ratio: 960/428; object-fit: contain; background: #000; }
+.gp-slideshow { background: #000; }
+.gp-slide-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.gp-slide-track::-webkit-scrollbar { display: none; }
+.gp-slide-track img { flex: 0 0 100%; width: 100%; display: block; aspect-ratio: 960/429; object-fit: contain; background: #000; scroll-snap-align: start; user-select: none; -webkit-user-drag: none; }
+.gp-slide-count { position: absolute; top: 10px; right: 10px; background: rgba(11,15,25,.72); color: #fff; font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; }
+.gp-slide-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
+.gp-slide-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.45); cursor: pointer; }
+.gp-slide-dots i.on { background: #8B5CF6; width: 18px; border-radius: 99px; }
+.gp-slide-hint { text-align: center; color: #8b97ad; font-size: .78rem; margin-top: .45rem; }
 .gp-badge { background: #8B5CF6; color: #fff; font-size: .62rem; font-weight: 800; border-radius: 12px; padding: .2rem .55rem; margin-left: auto; white-space: nowrap; }
 .gp-meta { color: #8b97ad; font-size: .85rem; margin-top: .3rem; }
 .gp-h { font-size: 1.4rem; line-height: 1.25; font-weight: 800; margin: 1.4rem 0 .6rem; position: relative; padding-left: .7rem; }
