@@ -3,24 +3,6 @@
 var SUPABASE_URL = "https://bwjjikmoumacnkybpmvz.supabase.co";
 var SUPABASE_KEY = "sb_publishable_zFK9s9Yi2jelI5gMr_XYfw_3Blygmvc";
 var SLUG = document.body.getAttribute("data-slug");
-var COVER_SLIDESHOWS = {
-  "star-ocean-second-evolution": ["star-ocean-shot-1.jpg", "star-ocean-shot-2.jpg", "star-ocean-shot-3.jpg"],
-  "persona-3-portable": ["persona-3-portable-shot-1.jpg", "persona-3-portable-shot-2.jpg", "persona-3-portable-shot-3.jpg", "persona-3-portable-shot-4.jpg"],
-  "lunar-silver-star-harmony": ["lunar-shot-1.jpg", "lunar-shot-2.jpg", "lunar-shot-3.jpg"],
-  "brandish-the-dark-revenant": ["brandish-shot-1.jpg", "brandish-shot-2.jpg", "brandish-shot-3.jpg"],
-  "mystic-chronicles": ["mystic-shot-1.jpg", "mystic-shot-2.jpg", "mystic-shot-3.jpg"],
-  "7th-dragon-2020": ["7th-dragon-shot-1.jpg", "7th-dragon-shot-2.jpg", "7th-dragon-shot-3.jpg", "7th-dragon-shot-4.jpg"],
-  "popolocrois": ["popolocrois-shot-1.jpg", "popolocrois-shot-2.jpg", "popolocrois-shot-3.jpg", "popolocrois-shot-4.jpg"],
-  "crimson-gem-saga": ["crimson-shot-1.jpg", "crimson-shot-2.jpg", "crimson-shot-3.jpg", "crimson-shot-4.jpg"],
-  "brave-story-new-traveler": ["brave-shot-1.jpg", "brave-shot-2.jpg", "brave-shot-3.jpg", "brave-shot-4.jpg"],
-  "ys-the-oath-in-felghana": ["ys-shot-1.jpg", "ys-shot-2.jpg", "ys-shot-3.jpg", "ys-shot-4.jpg"],
-  "trails-in-the-sky": ["trails-shot-1.jpg", "trails-shot-2.jpg", "trails-shot-3.jpg", "trails-shot-4.jpg"],
-  "monster-kingdom-jewel-summoner": ["monster-kingdom-shot-1.jpg", "monster-kingdom-shot-2.jpg", "monster-kingdom-shot-3.jpg", "monster-kingdom-shot-4.jpg"],
-  "shiren-the-wanderer-4-plus": ["shiren-shot-1.jpg", "shiren-shot-2.jpg", "shiren-shot-3.jpg", "shiren-shot-4.jpg"],
-  "tales-of-eternia": ["tales-shot-1.jpg", "tales-shot-2.jpg", "tales-shot-3.jpg", "tales-shot-4.jpg"],
-  "ragnarok-tactics": ["ragnarok-shot-1.jpg", "ragnarok-shot-2.jpg", "ragnarok-shot-3.jpg", "ragnarok-shot-4.jpg"],
-  "jeanne-darc": ["jeanne-shot-1.jpg", "jeanne-shot-2.jpg", "jeanne-shot-3.jpg", "jeanne-shot-4.jpg"]
-};
 var GAME_VIDEOS = {
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
   "popolocrois": { src: "../assets/videos/popolocrois.mp4", poster: "../assets/videos/popolocrois-poster.jpg" },
@@ -125,58 +107,9 @@ function fmtDate(iso) {
   var d = new Date(iso);
   return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
 }
-var slideTimers = [];
 var othersRaf = null;
 
-/* Slideshow tangkapan layar: satu gambar besar utuh (tidak kepotong),
-   digeser manual kiri/kanan, maksimal 4 gambar per game. */
-function buildSlideshow(name, shots) {
-  shots = shots.slice(0, 4);
-  var wrap = el("div", "gp-slideshow-wrap");
-  var box = el("div", "gp-hero gp-slideshow");
-  var track = el("div", "gp-slide-track");
-  shots.forEach(function (src, i) {
-    var im = el("img", "gp-slide");
-    im.src = "../assets/" + src;
-    im.alt = "Tangkapan layar " + name;
-    im.loading = i === 0 ? "eager" : "lazy";
-    im.draggable = false;
-    track.appendChild(im);
-  });
-  box.appendChild(track);
-  if (shots.length > 1) {
-    var count = el("span", "gp-slide-count", "1 / " + shots.length);
-    box.appendChild(count);
-    var dots = el("div", "gp-slide-dots");
-    shots.forEach(function (_, i) {
-      var d = el("i", i === 0 ? "on" : null);
-      d.addEventListener("click", function () {
-        track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
-      });
-      dots.appendChild(d);
-    });
-    box.appendChild(dots);
-    var ticking = false;
-    track.addEventListener("scroll", function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        var idx = Math.round(track.scrollLeft / track.clientWidth);
-        idx = Math.max(0, Math.min(shots.length - 1, idx));
-        count.textContent = (idx + 1) + " / " + shots.length;
-        Array.prototype.forEach.call(dots.children, function (d, i) {
-          d.classList.toggle("on", i === idx);
-        });
-      });
-    });
-  }
-  wrap.appendChild(box);
-  if (shots.length > 1) wrap.appendChild(el("div", "gp-slide-hint", "\u2039 Geser kiri/kanan \u203a"));
-  return wrap;
-}
 function render(p, stats, releases, builds, projects) {
-  slideTimers.forEach(clearInterval); slideTimers = [];
   if (othersRaf) cancelAnimationFrame(othersRaf);
   var root = document.getElementById("game-root");
   root.textContent = "";
@@ -187,7 +120,6 @@ function render(p, stats, releases, builds, projects) {
   var latest = pub[0] || null;
 
   var hero = el("div", "gp-hero");
-  var shots = COVER_SLIDESHOWS[p.slug];
   var vid = GAME_VIDEOS[p.slug];
   if (vid) {
     var v = el("video");
@@ -197,11 +129,9 @@ function render(p, stats, releases, builds, projects) {
     v.addEventListener("click", function () { if (v.ended) { v.currentTime = 0; v.play(); } else if (v.paused) { v.play(); } else { v.pause(); } });
     hero.appendChild(v);
     root.appendChild(hero);
-  } else if (shots && shots.length) {
-    root.appendChild(buildSlideshow(p.name, shots));
   } else {
     var img = el("img");
-    img.src = p.cover_url || "../assets/" + p.slug + ".jpg";
+    img.src = p.cover_url ? (p.cover_url.indexOf("assets/") === 0 ? "../" + p.cover_url : p.cover_url) : "../assets/" + p.slug + ".jpg";
     img.alt = "Sampul " + p.name;
     hero.appendChild(img);
     root.appendChild(hero);
@@ -291,9 +221,6 @@ function render(p, stats, releases, builds, projects) {
     root.appendChild(tBox);
   }
 
-  if (vid && shots && shots.length) {
-    root.appendChild(buildSlideshow(p.name, shots));
-  }
 
   if (ready) {
     root.appendChild(el("h4", "gp-h", "Cara Pasang Patch"));
