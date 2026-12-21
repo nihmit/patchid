@@ -148,7 +148,8 @@ var GAME_PAGES = {
   "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/",
   "la-pucelle-ragnarok": "la-pucelle-ragnarok/",
   "tales-of-eternia": "tales-of-eternia/",
-  "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/"
+  "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/",
+  "jeanne-darc": "jeanne-darc/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
@@ -165,7 +166,8 @@ var COVER_SLIDESHOWS = {
   "ragnarok-tactics": ["assets/ragnarok-shot-1.jpg", "assets/ragnarok-shot-2.jpg", "assets/ragnarok-shot-3.jpg", "assets/ragnarok-shot-4.jpg", "assets/ragnarok-shot-5.jpg"],
   "monster-kingdom-jewel-summoner": ["assets/monster-kingdom-shot-1.jpg", "assets/monster-kingdom-shot-2.jpg", "assets/monster-kingdom-shot-3.jpg", "assets/monster-kingdom-shot-4.jpg", "assets/monster-kingdom-shot-5.jpg"],
   "shiren-the-wanderer-4-plus": ["assets/shiren-shot-1.jpg", "assets/shiren-shot-2.jpg", "assets/shiren-shot-3.jpg", "assets/shiren-shot-4.jpg", "assets/shiren-shot-5.jpg"],
-  "tales-of-eternia": ["assets/tales-shot-1.jpg", "assets/tales-shot-2.jpg", "assets/tales-shot-3.jpg", "assets/tales-shot-4.jpg", "assets/tales-shot-5.jpg"]
+  "tales-of-eternia": ["assets/tales-shot-1.jpg", "assets/tales-shot-2.jpg", "assets/tales-shot-3.jpg", "assets/tales-shot-4.jpg", "assets/tales-shot-5.jpg"],
+  "jeanne-darc": ["assets/jeanne-shot-1.jpg", "assets/jeanne-shot-2.jpg", "assets/jeanne-shot-3.jpg", "assets/jeanne-shot-4.jpg", "assets/jeanne-shot-5.jpg"]
 };
 /* Tampilkan slide tertentu pada satu slideshow. */
 function showSlide(cw, idx) {
@@ -421,7 +423,8 @@ var GAME_INFO = {
   "shiren-the-wanderer-4-plus": ["Roguelike RPG", "Japan", "2012", "Chunsoft", "Spike Chunsoft"],
   "la-pucelle-ragnarok": ["Tactical RPG", "Japan", "2009", "Nippon Ichi Software", "Nippon Ichi Software"],
   "tales-of-eternia": ["RPG", "Europe", "2006", "Namco", "Ubisoft"],
-  "growlanser-wayfarer-of-time": ["Tactical RPG", "USA", "2012", "Career Soft", "Atlus USA"]
+  "growlanser-wayfarer-of-time": ["Tactical RPG", "USA", "2012", "Career Soft", "Atlus USA"],
+  "jeanne-darc": ["Tactical RPG", "USA", "2007", "Level-5", "Sony Computer Entertainment"]
 };
 
 function detailBlock(p) {
