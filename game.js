@@ -15,7 +15,8 @@ var GAME_VIDEOS = {
   "monster-kingdom-jewel-summoner": { src: "../assets/videos/monster-kingdom.mp4", poster: "../assets/videos/monster-kingdom-poster.jpg" },
   "shiren-the-wanderer-4-plus": { src: "../assets/videos/shiren.mp4", poster: "../assets/videos/shiren-poster.jpg" },
   "tales-of-eternia": { src: "../assets/videos/tales-of-eternia.mp4", poster: "../assets/videos/tales-of-eternia-poster.jpg" },
-  "jeanne-darc": { src: "../assets/videos/jeanne-darc.mp4", poster: "../assets/videos/jeanne-darc-poster.jpg" }
+  "jeanne-darc": { src: "../assets/videos/jeanne-darc.mp4", poster: "../assets/videos/jeanne-darc-poster.jpg" },
+  "phantom-kingdom-portable": { src: "../assets/videos/phantom-kingdom.mp4", poster: "../assets/videos/phantom-kingdom-poster.jpg" }
 };
 var GAME_LINKS = {
   "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
