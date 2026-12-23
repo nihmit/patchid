@@ -36,7 +36,8 @@ var GAME_LINKS = {
   "hexyz-force": "https://www.blueroms.ws/game/psp/hexyz_force",
   "shiren-the-wanderer-4-plus": "https://drive.google.com/file/d/1W7J0ze1ZMxioYZB0U5JbN6SmpEzhWazM/view?usp=drivesdk",
   "tales-of-eternia": "https://drive.google.com/file/d/1gOuIEdtwjWCb8JmR9bRn-49i_m3RqT8g/view?usp=drivesdk",
-  "jeanne-darc": "https://drive.google.com/file/d/14CoNSkLu_BrMaixImJyGT2nVfCPun-Sd/view?usp=drivesdk"
+  "jeanne-darc": "https://drive.google.com/file/d/14CoNSkLu_BrMaixImJyGT2nVfCPun-Sd/view?usp=drivesdk",
+  "phantom-kingdom-portable": "https://drive.google.com/file/d/1L-I07EWt9aGO9cg-Q-t2SYUKPJ_7RV7W/view?usp=drivesdk"
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
@@ -238,7 +239,7 @@ function render(p, stats, releases, builds, projects) {
     li1.appendChild(ua);
     li1.appendChild(document.createTextNode(" dan pilih file .xdelta pada Patch file."));
     ol.appendChild(li1);
-    ol.appendChild(el("li", null, p.slug === "shiren-the-wanderer-4-plus" ? "Pilih file ISO yang didownload dari Link game pada ROM file. ISO itu sudah terpatch bahasa Inggris v1.0.1; patch ini tidak cocok untuk ISO Jepang." : "Pilih file ISO yang didownload dari Link game pada ROM file."));
+    ol.appendChild(el("li", null, p.slug === "shiren-the-wanderer-4-plus" ? "Pilih file ISO yang didownload dari Link game pada ROM file. ISO itu sudah terpatch bahasa Inggris v1.0.1; patch ini tidak cocok untuk ISO Jepang." : p.slug === "phantom-kingdom-portable" ? "Pilih file ISO yang didownload dari Link game pada ROM file. ISO itu sudah terpatch bahasa Inggris v0.9.3; patch ini tidak cocok untuk ISO Jepang." : "Pilih file ISO yang didownload dari Link game pada ROM file."));
     ol.appendChild(el("li", null, "Tentukan nama file hasil pada Output file, lalu ketuk tombol simpan di kanan bawah."));
     var li4 = el("li");
     li4.appendChild(document.createTextNode("Buka file hasil patch di "));
@@ -246,7 +247,7 @@ function render(p, stats, releases, builds, projects) {
     pa.href = "https://play.google.com/store/apps/details?id=org.ppsspp.ppsspp";
     pa.target = "_blank"; pa.rel = "noopener noreferrer";
     li4.appendChild(pa);
-    li4.appendChild(document.createTextNode(" dan mulai bermain."));
+    li4.appendChild(document.createTextNode(p.slug === "phantom-kingdom-portable" ? ". Hapus folder Install Data NPJH50451Install bila ada, jangan pakai Data Install, dan matikan FuncReplacements di PPSSPP agar tidak layar hitam, lalu mulai bermain." : " dan mulai bermain."));
     ol.appendChild(li4);
     pasang.appendChild(ol);
     root.appendChild(pasang);
