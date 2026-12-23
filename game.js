@@ -277,7 +277,7 @@ function render(p, stats, releases, builds, projects) {
   var cPreview = el("img", "gp-shot-preview"); cPreview.alt = ""; cPreview.hidden = true;
   cFile.addEventListener("change", function () {
     var f = cFile.files && cFile.files[0];
-    if (f) { cPreview.src = URL.createObjectURL(f); cPreview.hidden = false; cShot.textContent = "Ganti screenshot"; }
+    if (f && ["image/jpeg", "image/png", "image/webp"].indexOf(f.type) >= 0) { cPreview.src = URL.createObjectURL(f); cPreview.hidden = false; cShot.textContent = "Ganti screenshot"; }
   });
   var cBtn = el("button", "gp-bug-btn", "Kirim"); cBtn.type = "button";
   cRow.appendChild(cShot); cRow.appendChild(cBtn);
