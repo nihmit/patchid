@@ -144,9 +144,6 @@ function render(p, stats, releases, builds, projects) {
   var dot = el("span", ready ? "dot-ready" : "dot-pending");
   nameRow.appendChild(dot);
   nameRow.appendChild(el("h3", null, p.name));
-  var RECENT_UPDATES = { "lunar-silver-star-harmony": "2026-12-21", "trails-in-the-sky": "2026-12-21", "persona-3-portable": "2026-12-21" };
-  var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
-  if (hasUpdate) nameRow.appendChild(el("span", "update-label", "UPDATE"));
   root.appendChild(nameRow);
 
   var btns = el("div", "btn-duo gp-btns");
