@@ -409,7 +409,7 @@ function renderParts(parts) {
   var stats = parts[1].filter(function (s) { return s.project_id === p.id; })[0] || null;
   var releases = parts[2].filter(function (r) { return r.project_id === p.id; });
   var builds = parts[3].filter(function (b) { return b.project_id === p.id; });
-  document.getElementById("game-root").innerHTML = "";
+  document.getElementById("game-root").textContent = "";
   render(p, stats, releases, builds, projects);
   return true;
 }
