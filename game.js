@@ -244,7 +244,7 @@ function render(p, stats, releases, builds, projects) {
     pa.href = "https://play.google.com/store/apps/details?id=org.ppsspp.ppsspp";
     pa.target = "_blank"; pa.rel = "noopener noreferrer";
     li4.appendChild(pa);
-    li4.appendChild(document.createTextNode(p.slug === "phantom-kingdom-portable" ? ". Hapus folder Install Data NPJH50451Install bila ada, jangan pakai Data Install, dan matikan FuncReplacements di PPSSPP agar tidak layar hitam, lalu mulai bermain." : " dan mulai bermain."));
+    li4.appendChild(document.createTextNode(" dan mulai bermain."));
     ol.appendChild(li4);
     pasang.appendChild(ol);
     root.appendChild(pasang);
