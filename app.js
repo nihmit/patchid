@@ -443,14 +443,14 @@ function detailBlock(p) {
     ["Region", gi[1]], ["Tahun rilis", gi[2]],
     ["Developer", gi[3]], ["Publisher", gi[4]],
     ["Bahasa", "Indonesia (patch)"],
-    ["Total unduhan", downloadCount != null ? fmt(downloadCount) : "—"]
+    ["Unduhan", downloadCount != null ? fmt(downloadCount) : "—"]
   ];
   var grid = el("div", "info-grid");
   rows.forEach(function (r) {
     var cell = el("div", "info-cell");
     cell.appendChild(el("div", "info-label", r[0]));
     var value = el("div", "info-value", r[1]);
-    if (r[0] === "Total unduhan") value.setAttribute("data-download-count-project", String(p.id));
+    if (r[0] === "Unduhan") value.setAttribute("data-download-count-project", String(p.id));
     cell.appendChild(value);
     grid.appendChild(cell);
   });
