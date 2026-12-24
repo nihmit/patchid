@@ -181,7 +181,8 @@ var COVER_SLIDESHOWS = {
   "tales-of-eternia": ["assets/tales-shot-1.jpg", "assets/tales-shot-2.jpg", "assets/tales-shot-3.jpg", "assets/tales-shot-4.jpg", "assets/tales-shot-5.jpg"],
   "jeanne-darc": ["assets/jeanne-shot-1.jpg", "assets/jeanne-shot-2.jpg", "assets/jeanne-shot-3.jpg", "assets/jeanne-shot-4.jpg", "assets/jeanne-shot-5.jpg"],
   "phantom-kingdom-portable": ["assets/phantom-shot-1.jpg", "assets/phantom-shot-2.jpg", "assets/phantom-shot-3.jpg", "assets/phantom-shot-4.jpg", "assets/phantom-shot-5.jpg"],
-  "innocent-life": ["assets/innocent-shot-1.jpg", "assets/innocent-shot-2.jpg", "assets/innocent-shot-3.jpg", "assets/innocent-shot-4.jpg", "assets/innocent-shot-5.jpg"]
+  "innocent-life": ["assets/innocent-shot-1.jpg", "assets/innocent-shot-2.jpg", "assets/innocent-shot-3.jpg", "assets/innocent-shot-4.jpg", "assets/innocent-shot-5.jpg"],
+  "princess-crown": ["assets/princess-shot-1.jpg", "assets/princess-shot-2.jpg", "assets/princess-shot-3.jpg", "assets/princess-shot-4.jpg", "assets/princess-shot-5.jpg"]
 };
 /* Tampilkan slide tertentu pada satu slideshow. */
 function showSlide(cw, idx) {
