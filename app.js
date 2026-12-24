@@ -160,7 +160,8 @@ var GAME_PAGES = {
   "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/",
   "jeanne-darc": "jeanne-darc/",
   "phantom-kingdom-portable": "phantom-kingdom-portable/",
-  "innocent-life": "innocent-life/"
+  "innocent-life": "innocent-life/",
+  "princess-crown": "princess-crown/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
@@ -439,7 +440,8 @@ var GAME_INFO = {
   "growlanser-wayfarer-of-time": ["Tactical RPG", "USA", "2012", "Career Soft", "Atlus USA"],
   "jeanne-darc": ["Tactical RPG", "USA", "2007", "Level-5", "Sony Computer Entertainment"],
   "phantom-kingdom-portable": ["Tactical RPG", "Japan", "2011", "Nippon Ichi Software", "Nippon Ichi Software"],
-  "innocent-life": ["Simulasi pertanian", "USA", "2007", "ArtePiazza", "Natsume"]
+  "innocent-life": ["Simulasi pertanian", "USA", "2007", "ArtePiazza", "Natsume"],
+  "princess-crown": ["Action RPG", "Japan", "2005", "Atlus", "Atlus"]
 };
 
 function detailBlock(p) {
@@ -1437,7 +1439,11 @@ function applyData(data, source) {
     data.projects = (data.projects || []).concat([{ id: 27, slug: "innocent-life", name: "Innocent Life", status: "ready", platform: "PSP", region: "USA", game_code: "ULUS10219", cover_url: "assets/innocent-life.jpg" }]);
     data.releases = (data.releases || []).concat([{ project_id: 27, published: true, released_at: "2026-12-24T17:48:00.000Z", version_label: "v1", download_url: "https://github.com/nihmit/patchid/releases/download/innocent-life-v1/InnocentLife_ID_v1.xdelta", file_size: 776787, md5_patch: "a7f90356b903b9016d02e964a03999d8", crc32_patched_iso: "d8a887f6", md5_source_iso: "234515e997e9d0cdc4bf77dcda20dcb3" }]);
     data.builds = (data.builds || []).concat([{ project_id: 27, version_label: "v1", built_at: "2026-12-24T17:48:00.000Z", xdelta_size: 776787, verification_status: "valid" }]);
-  }
+  }  }
+  if (!(data.projects || []).some(function (p) { return p.slug === "princess-crown" || p.id === 28; })) {
+    data.projects = (data.projects || []).concat([{ id: 28, slug: "princess-crown", name: "Princess Crown", status: "working", platform: "PSP", region: "Japan", game_code: "ULJM05040", cover_url: "assets/princess-crown.jpg" }]);
+    data.stats = (data.stats || []).concat([{ project_id: 28, total_raw: 7105, total_in_scope: 7105, translated: 7102, coverage_pct: 99.96, final_count: 0, final_pct: 0, draft_count: 7102, review_count: 0, untranslated: 3, held_count: 0 }]);
+
   state.projects = (data.projects || []).slice().sort(function (a, b) {
     var ia = ORDER.indexOf(a.slug), ib = ORDER.indexOf(b.slug);
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
