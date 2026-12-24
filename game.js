@@ -236,7 +236,7 @@ function render(p, stats, releases, builds, projects) {
     li1.appendChild(ua);
     li1.appendChild(document.createTextNode(" dan pilih file .xdelta pada Patch file."));
     ol.appendChild(li1);
-    ol.appendChild(el("li", null, p.slug === "shiren-the-wanderer-4-plus" ? "Pilih file ISO yang didownload dari Link game pada ROM file. ISO itu sudah terpatch bahasa Inggris v1.0.1; patch ini tidak cocok untuk ISO Jepang." : p.slug === "phantom-kingdom-portable" ? "Pilih file ISO yang didownload dari Link game pada ROM file. ISO itu sudah terpatch bahasa Inggris v0.9.3; patch ini tidak cocok untuk ISO Jepang." : "Pilih file ISO yang didownload dari Link game pada ROM file."));
+    ol.appendChild(el("li", null, p.slug === "shiren-the-wanderer-4-plus" ? "Pilih file ISO yang didownload dari Link game pada ROM file. ISO itu sudah terpatch bahasa Inggris v1.0.1; patch ini tidak cocok untuk ISO Jepang." : "Pilih file ISO yang didownload dari Link game pada ROM file."));
     ol.appendChild(el("li", null, "Tentukan nama file hasil pada Output file, lalu ketuk tombol simpan di kanan bawah."));
     var li4 = el("li");
     li4.appendChild(document.createTextNode("Buka file hasil patch di "));
