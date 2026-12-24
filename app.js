@@ -81,6 +81,12 @@ var DOWNLOADS_FALLBACK = {
     md5Patch: "9a5b29320506991c9b0103b0e2a8d1ec", crc32: "0a58e5f0",
     md5Iso: "8a3f4893f5668f80f4ac29c650e21aed"
   },
+  "innocent-life": {
+    version: "v1", size: "0,78 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/innocent-life-v1/InnocentLife_ID_v1.xdelta",
+    md5Patch: "a7f90356b903b9016d02e964a03999d8", crc32: "d8a887f6",
+    md5Iso: "234515e997e9d0cdc4bf77dcda20dcb3"
+  },
   "popolocrois": {
     version: "v6", size: "3,73 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/popolocrois-v6/PoPoLoCrois_ID_v6.xdelta",
@@ -129,7 +135,8 @@ var GAME_LINKS = {
   "shiren-the-wanderer-4-plus": "https://drive.google.com/file/d/1W7J0ze1ZMxioYZB0U5JbN6SmpEzhWazM/view?usp=drivesdk",
   "tales-of-eternia": "https://drive.google.com/file/d/1gOuIEdtwjWCb8JmR9bRn-49i_m3RqT8g/view?usp=drivesdk",
   "jeanne-darc": "https://drive.google.com/file/d/14CoNSkLu_BrMaixImJyGT2nVfCPun-Sd/view?usp=drivesdk",
-  "phantom-kingdom-portable": "https://drive.google.com/file/d/1L-I07EWt9aGO9cg-Q-t2SYUKPJ_7RV7W/view?usp=drivesdk"
+  "phantom-kingdom-portable": "https://drive.google.com/file/d/1L-I07EWt9aGO9cg-Q-t2SYUKPJ_7RV7W/view?usp=drivesdk",
+  "innocent-life": "https://drive.google.com/file/d/1S2ablRRGhi2AFOH-tpFCgAoh3Zc84wYr/view?usp=drivesdk"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var GAME_PAGES = {
@@ -152,7 +159,8 @@ var GAME_PAGES = {
   "tales-of-eternia": "tales-of-eternia/",
   "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/",
   "jeanne-darc": "jeanne-darc/",
-  "phantom-kingdom-portable": "phantom-kingdom-portable/"
+  "phantom-kingdom-portable": "phantom-kingdom-portable/",
+  "innocent-life": "innocent-life/"
 };
 var COVER_SLIDESHOWS = {
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
@@ -171,7 +179,8 @@ var COVER_SLIDESHOWS = {
   "shiren-the-wanderer-4-plus": ["assets/shiren-shot-1.jpg", "assets/shiren-shot-2.jpg", "assets/shiren-shot-3.jpg", "assets/shiren-shot-4.jpg", "assets/shiren-shot-5.jpg"],
   "tales-of-eternia": ["assets/tales-shot-1.jpg", "assets/tales-shot-2.jpg", "assets/tales-shot-3.jpg", "assets/tales-shot-4.jpg", "assets/tales-shot-5.jpg"],
   "jeanne-darc": ["assets/jeanne-shot-1.jpg", "assets/jeanne-shot-2.jpg", "assets/jeanne-shot-3.jpg", "assets/jeanne-shot-4.jpg", "assets/jeanne-shot-5.jpg"],
-  "phantom-kingdom-portable": ["assets/phantom-shot-1.jpg", "assets/phantom-shot-2.jpg", "assets/phantom-shot-3.jpg", "assets/phantom-shot-4.jpg", "assets/phantom-shot-5.jpg"]
+  "phantom-kingdom-portable": ["assets/phantom-shot-1.jpg", "assets/phantom-shot-2.jpg", "assets/phantom-shot-3.jpg", "assets/phantom-shot-4.jpg", "assets/phantom-shot-5.jpg"],
+  "innocent-life": ["assets/innocent-shot-1.jpg", "assets/innocent-shot-2.jpg", "assets/innocent-shot-3.jpg", "assets/innocent-shot-4.jpg", "assets/innocent-shot-5.jpg"]
 };
 /* Tampilkan slide tertentu pada satu slideshow. */
 function showSlide(cw, idx) {
@@ -429,7 +438,8 @@ var GAME_INFO = {
   "tales-of-eternia": ["RPG", "Europe", "2006", "Namco", "Ubisoft"],
   "growlanser-wayfarer-of-time": ["Tactical RPG", "USA", "2012", "Career Soft", "Atlus USA"],
   "jeanne-darc": ["Tactical RPG", "USA", "2007", "Level-5", "Sony Computer Entertainment"],
-  "phantom-kingdom-portable": ["Tactical RPG", "Japan", "2011", "Nippon Ichi Software", "Nippon Ichi Software"]
+  "phantom-kingdom-portable": ["Tactical RPG", "Japan", "2011", "Nippon Ichi Software", "Nippon Ichi Software"],
+  "innocent-life": ["Simulasi pertanian", "USA", "2007", "ArtePiazza", "Natsume"]
 };
 
 function detailBlock(p) {
@@ -1422,6 +1432,11 @@ function applyData(data, source) {
     data.projects = (data.projects || []).concat([{ id: 26, slug: "phantom-kingdom-portable", name: "Phantom Kingdom Portable", status: "working", platform: "PSP", region: "Japan", game_code: "NPJH50451", cover_url: "assets/phantom-kingdom-portable.jpg" }]);
     data.stats = (data.stats || []).concat([{ project_id: 26, total_raw: 11957, total_in_scope: 10810, translated: 7644, coverage_pct: 70.71, final_count: 0, draft_count: 7644, review_count: 0, untranslated: 3166, held_count: 1147 }]);
     data.builds = (data.builds || []).concat([{ project_id: 26, version_label: "v1", built_at: "2026-12-21T18:01:56.531Z", xdelta_size: 345777, verification_status: "unverified", playtest_pass_count: 0 }]);
+  }
+  if (!(data.projects || []).some(function (p) { return p.slug === "innocent-life" || p.id === 27; })) {
+    data.projects = (data.projects || []).concat([{ id: 27, slug: "innocent-life", name: "Innocent Life", status: "ready", platform: "PSP", region: "USA", game_code: "ULUS10219", cover_url: "assets/innocent-life.jpg" }]);
+    data.releases = (data.releases || []).concat([{ project_id: 27, published: true, released_at: "2026-12-24T17:48:00.000Z", version_label: "v1", download_url: "https://github.com/nihmit/patchid/releases/download/innocent-life-v1/InnocentLife_ID_v1.xdelta", file_size: 776787, md5_patch: "a7f90356b903b9016d02e964a03999d8", crc32_patched_iso: "d8a887f6", md5_source_iso: "234515e997e9d0cdc4bf77dcda20dcb3" }]);
+    data.builds = (data.builds || []).concat([{ project_id: 27, version_label: "v1", built_at: "2026-12-24T17:48:00.000Z", xdelta_size: 776787, verification_status: "valid" }]);
   }
   state.projects = (data.projects || []).slice().sort(function (a, b) {
     var ia = ORDER.indexOf(a.slug), ib = ORDER.indexOf(b.slug);
