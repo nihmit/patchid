@@ -39,7 +39,8 @@ var GAME_LINKS = {
   "tales-of-eternia": "https://drive.google.com/file/d/1gOuIEdtwjWCb8JmR9bRn-49i_m3RqT8g/view?usp=drivesdk",
   "jeanne-darc": "https://drive.google.com/file/d/14CoNSkLu_BrMaixImJyGT2nVfCPun-Sd/view?usp=drivesdk",
   "phantom-kingdom-portable": "https://drive.google.com/file/d/1L-I07EWt9aGO9cg-Q-t2SYUKPJ_7RV7W/view?usp=drivesdk",
-  "innocent-life": "https://drive.google.com/file/d/1S2ablRRGhi2AFOH-tpFCgAoh3Zc84wYr/view?usp=drivesdk"
+  "innocent-life": "https://drive.google.com/file/d/1S2ablRRGhi2AFOH-tpFCgAoh3Zc84wYr/view?usp=drivesdk",
+  "princess-crown": "https://drive.google.com/file/d/1jlme7oK_Ts6Bf0TiHUp_mmEk1CzElvae/view?usp=drivesdk"
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
@@ -222,7 +223,7 @@ function render(p, stats, releases, builds, projects) {
     "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, dan pesan sistem", "Deskripsi item dan skill"],
     "phantom-kingdom-portable": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item, skill, dan karakter"],
     "innocent-life": ["Dialog cerita", "Deskripsi item dan alat", "Menu dan pesan sistem"],
-    "princess-crown": ["Dialog cerita", "Deskripsi item", "Menu, tempur, dan pesan sistem"]
+    "princess-crown": ["Dialog cerita dan narasi", "Deskripsi item", "Menu, tempur, dan pesan sistem"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
@@ -411,7 +412,8 @@ function ensurePhantomKingdom(parts) {
 }
 function ensurePrincessCrown(parts) {
   if (!parts[0].some(function (x) { return x.slug === "princess-crown" || x.id === 28; })) {
-    parts[0] = parts[0].concat([{ id: 28, slug: "princess-crown", name: "Princess Crown", status: "working", cover_url: "../assets/princess-crown.jpg" }]);
+    parts[0] = parts[0].concat([{ id: 28, slug: "princess-crown", name: "Princess Crown", status: "ready", cover_url: "../assets/princess-crown.jpg" }]);
+    parts[2] = parts[2].concat([{ project_id: 28, published: true, released_at: "2026-12-25T06:44:00.000Z", version_label: "v1", download_url: "https://github.com/nihmit/patchid/releases/download/princess-crown-v1/PrincessCrown_ID_v1.xdelta" }]);
     parts[1] = parts[1].concat([{ project_id: 28, total_raw: 7105, total_in_scope: 7105, translated: 7102, coverage_pct: 99.96, final_count: 0, final_pct: 0, draft_count: 7102, review_count: 0, untranslated: 3, held_count: 0 }]);
   }
   return parts;

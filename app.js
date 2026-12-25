@@ -87,6 +87,12 @@ var DOWNLOADS_FALLBACK = {
     md5Patch: "a7f90356b903b9016d02e964a03999d8", crc32: "d8a887f6",
     md5Iso: "234515e997e9d0cdc4bf77dcda20dcb3"
   },
+  "princess-crown": {
+    version: "v1", size: "0,30 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/princess-crown-v1/PrincessCrown_ID_v1.xdelta",
+    md5Patch: "4b8aaf17bfc0b6fdd1ba9b1d0b193f00", crc32: "86f56f3e",
+    md5Iso: "e58422f04d1d6622a2d22cd840a99a81"
+  },
   "popolocrois": {
     version: "v6", size: "3,73 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/popolocrois-v6/PoPoLoCrois_ID_v6.xdelta",
@@ -136,7 +142,8 @@ var GAME_LINKS = {
   "tales-of-eternia": "https://drive.google.com/file/d/1gOuIEdtwjWCb8JmR9bRn-49i_m3RqT8g/view?usp=drivesdk",
   "jeanne-darc": "https://drive.google.com/file/d/14CoNSkLu_BrMaixImJyGT2nVfCPun-Sd/view?usp=drivesdk",
   "phantom-kingdom-portable": "https://drive.google.com/file/d/1L-I07EWt9aGO9cg-Q-t2SYUKPJ_7RV7W/view?usp=drivesdk",
-  "innocent-life": "https://drive.google.com/file/d/1S2ablRRGhi2AFOH-tpFCgAoh3Zc84wYr/view?usp=drivesdk"
+  "innocent-life": "https://drive.google.com/file/d/1S2ablRRGhi2AFOH-tpFCgAoh3Zc84wYr/view?usp=drivesdk",
+  "princess-crown": "https://drive.google.com/file/d/1jlme7oK_Ts6Bf0TiHUp_mmEk1CzElvae/view?usp=drivesdk"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var GAME_PAGES = {
@@ -1442,7 +1449,9 @@ function applyData(data, source) {
     data.builds = (data.builds || []).concat([{ project_id: 27, version_label: "v1", built_at: "2026-12-24T17:48:00.000Z", xdelta_size: 776787, verification_status: "valid" }]);
   }
   if (!(data.projects || []).some(function (p) { return p.slug === "princess-crown" || p.id === 28; })) {
-    data.projects = (data.projects || []).concat([{ id: 28, slug: "princess-crown", name: "Princess Crown", status: "working", platform: "PSP", region: "Japan", game_code: "ULJM05040", cover_url: "assets/princess-crown.jpg" }]);
+    data.projects = (data.projects || []).concat([{ id: 28, slug: "princess-crown", name: "Princess Crown", status: "ready", platform: "PSP", region: "Japan", game_code: "ULJM05040", cover_url: "assets/princess-crown.jpg" }]);
+    data.releases = (data.releases || []).concat([{ project_id: 28, published: true, released_at: "2026-12-25T06:44:00.000Z", version_label: "v1", download_url: "https://github.com/nihmit/patchid/releases/download/princess-crown-v1/PrincessCrown_ID_v1.xdelta", file_size: 302489, md5_patch: "4b8aaf17bfc0b6fdd1ba9b1d0b193f00", crc32_patched_iso: "86f56f3e", md5_source_iso: "e58422f04d1d6622a2d22cd840a99a81" }]);
+    data.builds = (data.builds || []).concat([{ project_id: 28, version_label: "v1", built_at: "2026-12-25T06:44:00.000Z", xdelta_size: 302489, verification_status: "valid" }]);
     data.stats = (data.stats || []).concat([{ project_id: 28, total_raw: 7105, total_in_scope: 7105, translated: 7102, coverage_pct: 99.96, final_count: 0, final_pct: 0, draft_count: 7102, review_count: 0, untranslated: 3, held_count: 0 }]);
   }
   state.projects = (data.projects || []).slice().sort(function (a, b) {
