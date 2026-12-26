@@ -4,6 +4,7 @@ var SUPABASE_URL = "https://bwjjikmoumacnkybpmvz.supabase.co";
 var SUPABASE_KEY = "sb_publishable_zFK9s9Yi2jelI5gMr_XYfw_3Blygmvc";
 var SLUG = document.body.getAttribute("data-slug");
 var GAME_VIDEOS = {
+  "growlanser-wayfarer-of-time": { src: "../assets/videos/growlanser-wayfarer-of-time.mp4", poster: "../assets/videos/growlanser-wayfarer-of-time-poster.jpg" },
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
   "popolocrois": { src: "../assets/videos/popolocrois.mp4", poster: "../assets/videos/popolocrois-poster.jpg" },
   "ys-the-oath-in-felghana": { src: "../assets/videos/ys-felghana.mp4", poster: "../assets/videos/ys-felghana-poster.jpg" },
@@ -40,7 +41,8 @@ var GAME_LINKS = {
   "jeanne-darc": "https://drive.google.com/file/d/14CoNSkLu_BrMaixImJyGT2nVfCPun-Sd/view?usp=drivesdk",
   "phantom-kingdom-portable": "https://drive.google.com/file/d/1L-I07EWt9aGO9cg-Q-t2SYUKPJ_7RV7W/view?usp=drivesdk",
   "innocent-life": "https://drive.google.com/file/d/1S2ablRRGhi2AFOH-tpFCgAoh3Zc84wYr/view?usp=drivesdk",
-  "princess-crown": "https://drive.google.com/file/d/1jlme7oK_Ts6Bf0TiHUp_mmEk1CzElvae/view?usp=drivesdk"
+  "princess-crown": "https://drive.google.com/file/d/1jlme7oK_Ts6Bf0TiHUp_mmEk1CzElvae/view?usp=drivesdk",
+  "growlanser-wayfarer-of-time": "https://drive.google.com/file/d/1-6-jIHPQeUvyGz-Z-ihwiJFaekJ1hof_/view?usp=drivesdk"
 };
 var GAME_PAGES = {
   "star-ocean-second-evolution": "star-ocean/", "persona-3-portable": "persona-3/",
@@ -400,7 +402,8 @@ function ensureLaPucelle(parts) {
 }
 function ensureGrowlanser(parts) {
   if (!parts[0].some(function (x) { return x.slug === "growlanser-wayfarer-of-time" || x.id === 25; })) {
-    parts[0] = parts[0].concat([{ id: 25, slug: "growlanser-wayfarer-of-time", name: "Growlanser: Wayfarer of Time", status: "working", cover_url: "../assets/growlanser-wayfarer-of-time.jpg" }]);
+    parts[0] = parts[0].concat([{ id: 25, slug: "growlanser-wayfarer-of-time", name: "Growlanser: Wayfarer of Time", status: "ready", cover_url: "../assets/growlanser-wayfarer-of-time.jpg" }]);
+    parts[2] = parts[2].concat([{ project_id: 25, published: true, released_at: "2026-12-26T09:07:00.000Z", version_label: "v4", download_url: "https://github.com/nihmit/patchid/releases/download/growlanser-v4/Growlanser_ID_v4.xdelta" }]);
   }
   return parts;
 }

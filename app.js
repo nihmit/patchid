@@ -93,6 +93,12 @@ var DOWNLOADS_FALLBACK = {
     md5Patch: "4b8aaf17bfc0b6fdd1ba9b1d0b193f00", crc32: "86f56f3e",
     md5Iso: "e58422f04d1d6622a2d22cd840a99a81"
   },
+  "growlanser-wayfarer-of-time": {
+    version: "v4", size: "3,05 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/growlanser-v4/Growlanser_ID_v4.xdelta",
+    md5Patch: "178340368a4e533e1799bd69823fe28e", crc32: "1194aa69",
+    md5Iso: "667a4e3a1ee103df74c3442be1b97940"
+  },
   "popolocrois": {
     version: "v6", size: "3,73 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/popolocrois-v6/PoPoLoCrois_ID_v6.xdelta",
@@ -143,7 +149,8 @@ var GAME_LINKS = {
   "jeanne-darc": "https://drive.google.com/file/d/14CoNSkLu_BrMaixImJyGT2nVfCPun-Sd/view?usp=drivesdk",
   "phantom-kingdom-portable": "https://drive.google.com/file/d/1L-I07EWt9aGO9cg-Q-t2SYUKPJ_7RV7W/view?usp=drivesdk",
   "innocent-life": "https://drive.google.com/file/d/1S2ablRRGhi2AFOH-tpFCgAoh3Zc84wYr/view?usp=drivesdk",
-  "princess-crown": "https://drive.google.com/file/d/1jlme7oK_Ts6Bf0TiHUp_mmEk1CzElvae/view?usp=drivesdk"
+  "princess-crown": "https://drive.google.com/file/d/1jlme7oK_Ts6Bf0TiHUp_mmEk1CzElvae/view?usp=drivesdk",
+  "growlanser-wayfarer-of-time": "https://drive.google.com/file/d/1-6-jIHPQeUvyGz-Z-ihwiJFaekJ1hof_/view?usp=drivesdk"
 };
 /* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
 var GAME_PAGES = {
@@ -171,6 +178,7 @@ var GAME_PAGES = {
   "princess-crown": "princess-crown/"
 };
 var COVER_SLIDESHOWS = {
+  "growlanser-wayfarer-of-time": ["assets/growlanser-shot-1.jpg", "assets/growlanser-shot-2.jpg", "assets/growlanser-shot-3.jpg", "assets/growlanser-shot-4.jpg", "assets/growlanser-shot-5.jpg"],
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
   "persona-3-portable": ["assets/persona-3-portable-shot-1.jpg", "assets/persona-3-portable-shot-2.jpg", "assets/persona-3-portable-shot-3.jpg", "assets/persona-3-portable-shot-4.jpg", "assets/persona-3-portable-shot-5.jpg"],
   "lunar-silver-star-harmony": ["assets/lunar-shot-1.jpg", "assets/lunar-shot-2.jpg", "assets/lunar-shot-3.jpg"],
@@ -1430,9 +1438,10 @@ function applyData(data, source) {
      Statistik target mengecualikan kategori held (pool debug/duplikat Jepang
      yang tidak tampil di gameplay): 37.040 dari 39.377 baris target. */
   if (!(data.projects || []).some(function (p) { return p.slug === "growlanser-wayfarer-of-time" || p.id === 25; })) {
-    data.projects = (data.projects || []).concat([{ id: 25, slug: "growlanser-wayfarer-of-time", name: "Growlanser: Wayfarer of Time", status: "working", platform: "PSP", region: "USA", game_code: "ULUS10593", cover_url: "assets/growlanser-wayfarer-of-time.jpg" }]);
+    data.projects = (data.projects || []).concat([{ id: 25, slug: "growlanser-wayfarer-of-time", name: "Growlanser: Wayfarer of Time", status: "ready", platform: "PSP", region: "USA", game_code: "ULUS10593", cover_url: "assets/growlanser-wayfarer-of-time.jpg" }]);
     data.stats = (data.stats || []).concat([{ project_id: 25, total_raw: 54760, total_in_scope: 39377, translated: 37040, coverage_pct: 94.06, final_count: 0, draft_count: 37040, review_count: 0, untranslated: 2337, held_count: 15383 }]);
-    data.builds = (data.builds || []).concat([{ project_id: 25, version_label: "v2", built_at: "2026-12-19T11:04:26.000Z", xdelta_size: 3134442, verification_status: "unverified", playtest_pass_count: 0 }]);
+    data.releases = (data.releases || []).concat([{ project_id: 25, published: true, released_at: "2026-12-26T09:07:00.000Z", version_label: "v4", download_url: "https://github.com/nihmit/patchid/releases/download/growlanser-v4/Growlanser_ID_v4.xdelta", file_size: 3049023, md5_patch: "178340368a4e533e1799bd69823fe28e", crc32_patched_iso: "1194aa69", md5_source_iso: "667a4e3a1ee103df74c3442be1b97940" }]);
+    data.builds = (data.builds || []).concat([{ project_id: 25, version_label: "v4", built_at: "2026-12-19T11:04:26.000Z", xdelta_size: 3134442, verification_status: "unverified", playtest_pass_count: 0 }]);
   }
   /* Phantom Kingdom Portable belum tersinkron dari Studio; tampilkan
      dari data lokal terverifikasi sampai sinkron manual memuat proyek 26.
