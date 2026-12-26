@@ -179,6 +179,7 @@ var GAME_PAGES = {
   "shining-ark": "shining-ark/"
 };
 var COVER_SLIDESHOWS = {
+  "shining-ark": ["assets/shining-shot-1.jpg", "assets/shining-shot-2.jpg", "assets/shining-shot-3.jpg", "assets/shining-shot-4.jpg", "assets/shining-shot-5.jpg"],
   "growlanser-wayfarer-of-time": ["assets/growlanser-shot-1.jpg", "assets/growlanser-shot-2.jpg", "assets/growlanser-shot-3.jpg", "assets/growlanser-shot-4.jpg", "assets/growlanser-shot-5.jpg"],
   "star-ocean-second-evolution": ["assets/star-ocean-shot-1.jpg", "assets/star-ocean-shot-2.jpg", "assets/star-ocean-shot-3.jpg"],
   "persona-3-portable": ["assets/persona-3-portable-shot-1.jpg", "assets/persona-3-portable-shot-2.jpg", "assets/persona-3-portable-shot-3.jpg", "assets/persona-3-portable-shot-4.jpg", "assets/persona-3-portable-shot-5.jpg"],
