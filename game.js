@@ -4,6 +4,7 @@ var SUPABASE_URL = "https://bwjjikmoumacnkybpmvz.supabase.co";
 var SUPABASE_KEY = "sb_publishable_zFK9s9Yi2jelI5gMr_XYfw_3Blygmvc";
 var SLUG = document.body.getAttribute("data-slug");
 var GAME_VIDEOS = {
+  "shining-ark": { src: "../assets/videos/shining-ark.mp4", poster: "../assets/videos/shining-ark-poster.jpg" },
   "growlanser-wayfarer-of-time": { src: "../assets/videos/growlanser-wayfarer-of-time.mp4", poster: "../assets/videos/growlanser-wayfarer-of-time-poster.jpg" },
   "7th-dragon-2020": { src: "../assets/videos/7th-dragon.mp4", poster: "../assets/videos/7th-dragon-poster.jpg" },
   "popolocrois": { src: "../assets/videos/popolocrois.mp4", poster: "../assets/videos/popolocrois-poster.jpg" },
