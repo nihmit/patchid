@@ -175,7 +175,8 @@ var GAME_PAGES = {
   "jeanne-darc": "jeanne-darc/",
   "phantom-kingdom-portable": "phantom-kingdom-portable/",
   "innocent-life": "innocent-life/",
-  "princess-crown": "princess-crown/"
+  "princess-crown": "princess-crown/",
+  "shining-ark": "shining-ark/"
 };
 var COVER_SLIDESHOWS = {
   "growlanser-wayfarer-of-time": ["assets/growlanser-shot-1.jpg", "assets/growlanser-shot-2.jpg", "assets/growlanser-shot-3.jpg", "assets/growlanser-shot-4.jpg", "assets/growlanser-shot-5.jpg"],
@@ -457,7 +458,8 @@ var GAME_INFO = {
   "jeanne-darc": ["Tactical RPG", "USA", "2007", "Level-5", "Sony Computer Entertainment"],
   "phantom-kingdom-portable": ["Tactical RPG", "Japan", "2011", "Nippon Ichi Software", "Nippon Ichi Software"],
   "innocent-life": ["Simulasi pertanian", "USA", "2007", "ArtePiazza", "Natsume"],
-  "princess-crown": ["Action RPG", "Japan", "2005", "Atlus", "Atlus"]
+  "princess-crown": ["Action RPG", "Japan", "2005", "Atlus", "Atlus"],
+  "shining-ark": ["RPG", "Japan", "2013", "Media.Vision", "Sega"]
 };
 
 function detailBlock(p) {
@@ -1442,6 +1444,10 @@ function applyData(data, source) {
     data.stats = (data.stats || []).concat([{ project_id: 25, total_raw: 54760, total_in_scope: 39377, translated: 37040, coverage_pct: 94.06, final_count: 0, draft_count: 37040, review_count: 0, untranslated: 2337, held_count: 15383 }]);
     data.releases = (data.releases || []).concat([{ project_id: 25, published: true, released_at: "2026-12-26T09:07:00.000Z", version_label: "v4", download_url: "https://github.com/nihmit/patchid/releases/download/growlanser-v4/Growlanser_ID_v4.xdelta", file_size: 3049023, md5_patch: "178340368a4e533e1799bd69823fe28e", crc32_patched_iso: "1194aa69", md5_source_iso: "667a4e3a1ee103df74c3442be1b97940" }]);
     data.builds = (data.builds || []).concat([{ project_id: 25, version_label: "v4", built_at: "2026-12-19T11:04:26.000Z", xdelta_size: 3134442, verification_status: "unverified", playtest_pass_count: 0 }]);
+  }
+  if (!(data.projects || []).some(function (p) { return p.slug === "shining-ark" || p.id === 29; })) {
+    data.projects = (data.projects || []).concat([{ id: 29, slug: "shining-ark", name: "Shining Ark", status: "working", platform: "PSP", region: "Japan", game_code: "NPJH50717", cover_url: "assets/shining-ark.jpg" }]);
+    data.stats = (data.stats || []).concat([{ project_id: 29, total_raw: 19066, total_in_scope: 13023, translated: 13023, coverage_pct: 100, final_count: 0, draft_count: 13023, review_count: 0, untranslated: 0, held_count: 6043 }]);
   }
   /* Phantom Kingdom Portable belum tersinkron dari Studio; tampilkan
      dari data lokal terverifikasi sampai sinkron manual memuat proyek 26.

@@ -61,7 +61,8 @@ var GAME_PAGES = {
   "jeanne-darc": "jeanne-darc/",
   "phantom-kingdom-portable": "phantom-kingdom-portable/",
   "innocent-life": "innocent-life/",
-  "princess-crown": "princess-crown/"
+  "princess-crown": "princess-crown/",
+  "shining-ark": "shining-ark/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -195,6 +196,7 @@ function render(p, stats, releases, builds, projects) {
     "jeanne-darc": "Di tengah Perang Seratus Tahun, Jeanne, gadis desa Domrémy, menemukan Armlet misterius dan mendengar suara yang memerintahkannya menyelamatkan Prancis. Desanya dibakar tentara Inggris yang bersekutu dengan iblis, dan Jeanne berangkat bersama sahabatnya, Roger dan Liane, untuk membebaskan negerinya. Armlet itu memberinya kekuatan berubah menjadi kesatria berzirah — tapi iblis kuno yang dulu disegel lima Armlet kini bangkit lagi melalui Raja Henry VI.",
     "phantom-kingdom-portable": "Pram si Peramal meramalkan kehancuran Netherworld milik Overlord Zetta. Zetta pergi ke Perpustakaan Terlarang dan menemukan Sacred Tome, buku yang mengendalikan kenyataan — tapi ramalan di dalamnya justru menyalahkan kebodohan Zetta sendiri. Marah, ia membakar buku itu, lalu sadar kehancuran bukunya berarti kehancuran dunianya. Ia mengurung jiwanya ke dalam Sacred Tome dan berkelana meminta para Overlord lain menuliskan keinginan di halamannya untuk menulis ulang dunianya. Versi PSP menambah Petta, putri Zetta dari masa depan, dan skenario Papa Is the Strongest Overlord.",
     "innocent-life": "Di Heartflame Island, pulau berbentuk hati dengan gunung berapi di tengahnya, Dr. Hope Grain menciptakan Life, anak android yang ditugaskan menjadi peternak. Life tinggal dan bertani di reruntuhan Easter Ruins, dibantu robot, sambil menjelajahi pulau dan membuka segel-segel kuno. Di balik kehidupan bertani itu, gunung berapi terancam meletus dan menghancurkan pulau — dan hanya dengan menenangkan roh-roh penjaga pulau, terutama Roh Api dan Roh Air, Life bisa menyelamatkan rumah barunya.",
+    "shining-ark": "Fried tinggal di Arcadia, pulau terpencil penuh reruntuhan kuno. Suatu hari ia menemukan Panis, gadis bersayap satu yang terdampar di pantai tanpa ingatan. Kehadiran Panis membuka misteri pulau itu dan kekuatan kuno yang mulai bangkit.",
     "princess-crown": "Gradriel, ratu Valendia yang baru naik takhta pada usia tiga belas tahun menggantikan ibunya, Elfaran, menyelinap keluar istana untuk melihat sendiri keadaan rakyatnya. Dua puluh lima tahun setelah ibunya mengalahkan iblis, kekuatan jahat kembali mengganggu Valendia: grimoire hidup yang merasuki manusia berusaha merebut mahkota ajaib Valendia dan kerajaan tetangga Volga untuk membangkitkan raja iblis Lalva. Dalam perjalanan melintasi kota dan dungeon Valendia, Gradriel bertemu kesatria Edward, bajak laut Portgus, dan penyihir magang Proserpina — yang kisahnya masing-masing terbuka setelah kisah Gradriel selesai."
   };
   if (STORIES[p.slug]) {
@@ -225,7 +227,8 @@ function render(p, stats, releases, builds, projects) {
     "jeanne-darc": ["Dialog cerita dan percakapan NPC", "Menu, perintah tempur, dan pesan sistem", "Deskripsi item dan skill"],
     "phantom-kingdom-portable": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item, skill, dan karakter"],
     "innocent-life": ["Dialog cerita", "Deskripsi item dan alat", "Menu dan pesan sistem"],
-    "princess-crown": ["Dialog cerita dan narasi", "Deskripsi item", "Menu, tempur, dan pesan sistem"]
+    "princess-crown": ["Dialog cerita dan narasi", "Deskripsi item", "Menu, tempur, dan pesan sistem"],
+    "shining-ark": ["Dialog cerita dan percakapan kota/toko", "Menu, tutorial, dan pesan tempur", "Deskripsi item, senjata, misi, dan objektif"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
@@ -394,6 +397,13 @@ function render(p, stats, releases, builds, projects) {
     view.addEventListener("click", function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); } }, true);
   }
 }
+function ensureShiningArk(parts) {
+  if (!parts[0].some(function (x) { return x.slug === "shining-ark" || x.id === 29; })) {
+    parts[0] = parts[0].concat([{ id: 29, slug: "shining-ark", name: "Shining Ark", status: "working", cover_url: "../assets/shining-ark.jpg" }]);
+    parts[1] = parts[1].concat([{ project_id: 29, total_raw: 19066, total_in_scope: 13023, translated: 13023, coverage_pct: 100, final_count: 0, draft_count: 13023, review_count: 0, untranslated: 0, held_count: 6043 }]);
+  }
+  return parts;
+}
 function ensureLaPucelle(parts) {
   if (!parts[0].some(function (x) { return x.slug === "la-pucelle-ragnarok" || x.id === 24; })) {
     parts[0] = parts[0].concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", cover_url: "../assets/la-pucelle-ragnarok.jpg?v=2" }]);
@@ -429,7 +439,7 @@ function ensureInnocentLife(parts) {
   return parts;
 }
 function renderParts(parts) {
-  parts = ensurePrincessCrown(ensureInnocentLife(ensurePhantomKingdom(ensureGrowlanser(ensureLaPucelle(parts)))));
+  parts = ensureShiningArk(ensurePrincessCrown(ensureInnocentLife(ensurePhantomKingdom(ensureGrowlanser(ensureLaPucelle(parts))))));
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
   if (!p) return false;
@@ -453,7 +463,7 @@ Promise.all([
   rest("releases?select=project_id,published,released_at,version_label,download_url"),
   rest("patch_builds?select=project_id,built_at,version_label")
 ]).then(function (parts) {
-  parts = ensurePrincessCrown(ensureInnocentLife(ensurePhantomKingdom(ensureGrowlanser(ensureLaPucelle(parts)))));
+  parts = ensureShiningArk(ensurePrincessCrown(ensureInnocentLife(ensurePhantomKingdom(ensureGrowlanser(ensureLaPucelle(parts))))));
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
   if (!p) { document.getElementById("game-root").textContent = "Game tidak ditemukan."; return; }
