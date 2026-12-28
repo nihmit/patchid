@@ -19,7 +19,8 @@ var GAME_VIDEOS = {
   "tales-of-eternia": { src: "../assets/videos/tales-of-eternia.mp4", poster: "../assets/videos/tales-of-eternia-poster.jpg" },
   "jeanne-darc": { src: "../assets/videos/jeanne-darc.mp4", poster: "../assets/videos/jeanne-darc-poster.jpg" },
   "phantom-kingdom-portable": { src: "../assets/videos/phantom-kingdom.mp4", poster: "../assets/videos/phantom-kingdom-poster.jpg" },
-  "princess-crown": { src: "../assets/videos/princess-crown.mp4", poster: "../assets/videos/princess-crown-poster.jpg" }
+  "princess-crown": { src: "../assets/videos/princess-crown.mp4", poster: "../assets/videos/princess-crown-poster.jpg" },
+  "hexyz-force": { src: "../assets/videos/hexyz-force.mp4", poster: "../assets/videos/hexyz-force-poster.jpg" }
 };
 var GAME_LINKS = {
   "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
