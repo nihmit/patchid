@@ -207,7 +207,6 @@ setInterval(function () {
   });
 }, 4200);
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
-var KIND_LABEL = { translation: "Terjemahan", review: "Peninjauan", finalization: "Finalisasi", qa: "QA", build: "Build", verification: "Verifikasi", release: "Rilis" };
 
 var state = { projects: [], stats: {}, releases: {}, releaseKeys: {}, builds: {}, history: {}, events: [], downloadCounts: Object.assign({}, DOWNLOAD_COUNT_FALLBACK), lastSync: null, query: "", filter: "all", source: "memuat" };
 
@@ -249,14 +248,6 @@ function displayPctText(p) {
     return floored.toFixed(2).replace(".", ",") + "%";
   }
   return displayPct(p) + "%";
-}
-function displayTranslated(p) {
-  var s = statsOf(p);
-  return s.translated;
-}
-function displayTotal(p) {
-  var s = statsOf(p);
-  return s.total_in_scope;
 }
 function platformLabel(p) {
   var base = p.platform || "PSP";
@@ -681,18 +672,9 @@ function gameCard(p, withDownload) {
   return card;
 }
 
-function glitchText(text) {
-  var wrap = el("span", "glitch");
-  wrap.appendChild(el("span", "g-main", text));
-  var red = el("span", "g-layer g-red", text); red.setAttribute("aria-hidden", "true");
-  var cyan = el("span", "g-layer g-cyan", text); cyan.setAttribute("aria-hidden", "true");
-  wrap.appendChild(red); wrap.appendChild(cyan);
-  return wrap;
-}
 
 var reqState = { sending: false, openedAt: 0 };
 
-document.addEventListener("DOMContentLoaded", function () { var n = document.getElementById("navReq"); if (n) n.addEventListener("click", function (e) { e.preventDefault(); openRequestModal(); }); });
 function openRequestModal() {
   var modal = document.getElementById("reqModal");
   if (!modal) return;
@@ -804,15 +786,6 @@ function renderDownloads() {
   }
 }
 
-function updateFilterChips() {
-  document.querySelectorAll(".chip[data-filter]").forEach(function (chip) {
-    var f = chip.getAttribute("data-filter");
-    if (f === "all") { chip.hidden = false; return; }
-    var n = state.projects.filter(function (p) { return inProgress(p) && p.status === f; }).length;
-    chip.hidden = n === 0;
-    if (chip.hidden && state.filter === f) state.filter = "all";
-  });
-}
 
 function renderPopular() {
   var track = document.getElementById("pop-track");
@@ -872,7 +845,6 @@ function renderPopular() {
 }
 
 function renderProgress() {
-  updateFilterChips();
   var grid = document.getElementById("progress-grid");
   var empty = document.getElementById("progress-empty");
   grid.textContent = "";
@@ -905,39 +877,6 @@ function renderProgress() {
   }
 }
 
-function renderLiveStrip() {
-  var strip = document.getElementById("live-strip");
-  if (!strip) return;
-  strip.textContent = "";
-  var totalT = 0, totalAll = 0, totalFinal = 0, ready = 0;
-  state.projects.forEach(function (p) {
-    var s = statsOf(p);
-    totalT += s.translated || 0;
-    totalAll += s.total_in_scope || 0;
-    totalFinal += s.final_count || 0;
-    if (p.status === "ready") ready++;
-  });
-  var pct = totalAll > 0 ? Math.round((totalT / totalAll) * 100) : 0;
-  var items = [
-    ["Game", String(state.projects.length)],
-    ["Siap unduh", String(ready)],
-    ["Baris terjemah", fmt(totalT)],
-    ["Baris Final", fmt(totalFinal)],
-    ["Cakupan keseluruhan", pct + "%"]
-  ];
-  items.forEach(function (it) {
-    var box = el("div", "live-stat");
-    box.appendChild(el("span", "live-num", it[1]));
-    box.appendChild(el("span", "live-label", it[0]));
-    strip.appendChild(box);
-  });
-  var sync = el("div", "live-stat sync");
-  var stale = state.lastSync && (Date.now() - new Date(state.lastSync).getTime() > 3600000);
-  var dot = el("span", "live-dot" + (state.source === "supabase" ? (stale ? " stale" : " on") : ""));
-  sync.appendChild(dot);
-  sync.appendChild(el("span", "live-label", "Terakhir sinkron: " + fmtDate(state.lastSync) + (stale ? " (data mungkin basi)" : "")));
-  strip.appendChild(sync);
-}
 
 function witDate(iso) {
   var d = new Date(iso);
@@ -946,17 +885,6 @@ function witDate(iso) {
 function dayKey(iso) {
   var d = witDate(iso);
   return d.getUTCFullYear() + "-" + (d.getUTCMonth() + 1) + "-" + d.getUTCDate();
-}
-function dayLabel(iso) {
-  var k = dayKey(iso);
-  var now = new Date(Date.now() + 9 * 3600 * 1000);
-  var today = now.getUTCFullYear() + "-" + (now.getUTCMonth() + 1) + "-" + now.getUTCDate();
-  var y = new Date(now.getTime() - 86400000);
-  var yest = y.getUTCFullYear() + "-" + (y.getUTCMonth() + 1) + "-" + y.getUTCDate();
-  if (k === today) return "Hari ini";
-  if (k === yest) return "Kemarin";
-  var d = witDate(iso);
-  return d.getUTCDate() + " " + MONTHS_ID[d.getUTCMonth()] + " " + d.getUTCFullYear();
 }
 function timeLabel(iso) {
   var d = witDate(iso);
@@ -1388,17 +1316,11 @@ function renderActivityLog() {
 
 function renderAll() {
   document.getElementById("stats-loading").hidden = true;
-  renderLiveStrip();
   renderDownloads();
   renderProgress();
   renderPopular();
   renderActivityLog();
   settleAnchor();
-  var upd = document.getElementById("stats-updated");
-  if (upd) {
-    var staleUpd = state.source !== "supabase" || (state.lastSync && (Date.now() - new Date(state.lastSync).getTime() > 3600000));
-    upd.textContent = "Data Patch ID · diperbarui " + fmtDate(state.lastSync) + (staleUpd ? " (data mungkin basi; data langsung tidak terjangkau atau sinkron terakhir sudah lama)." : ".");
-  }
 }
 
 function showError(msg) {
@@ -1613,15 +1535,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  var chips = document.querySelectorAll(".chip[data-filter]");
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-      chip.setAttribute("aria-pressed", "true");
-      state.filter = chip.getAttribute("data-filter");
-      renderProgress();
-    });
-  });
 
   initData();
   initRequestModal();

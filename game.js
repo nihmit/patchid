@@ -21,44 +21,6 @@ var GAME_VIDEOS = {
   "princess-crown": { src: "../assets/videos/princess-crown.mp4", poster: "../assets/videos/princess-crown-poster.jpg" },
   "hexyz-force": { src: "../assets/videos/hexyz-force.mp4", poster: "../assets/videos/hexyz-force-poster.jpg" }
 };
-var DIALOGS = {
-  "star-ocean-second-evolution": [
-    { en: "Would you mind investigating the Sorcery Globe for us, Mr. Kenny?", id: "Maukah Anda menyelidiki Bola Sihir untuk kami, Pak Kenny?" },
-    { en: "The Hero of Light? That's just a legend, isn't it?", id: "Si Pahlawan Cahaya? Itu cuma legenda saja, kan?" }
-  ],
-  "persona-3-portable": [
-    { en: "\"I chooseth this fate of mine own free will.\"", id: "\"Kupilih takdirku atas kehendak bebasku.\"" },
-    { en: "Henceforth, you shall be welcome here in the Velvet Room.", id: "Mulai sekarang, kamu disambut di sini di Velvet Room." }
-  ],
-  "lunar-silver-star-harmony": [
-    { en: "Dragonmaster Dyne... You really look up to him, don't you, Alex?", id: "Dragonmaster Dyne... Kamu benar-benar mengaguminya, ya kan, Alex?" },
-    { en: "There it is! The Azure City of Althena!", id: "Itu dia! Kota Azure Althena!" }
-  ],
-  "brandish-the-dark-revenant": [
-    { en: "Your health is being drained!", id: "Nyawamu terus berkurang!" },
-    { en: "The attack was deflected!", id: "Serangan ditangkis!" }
-  ],
-  "mystic-chronicles": [
-    { en: "We meet at last, Mr. Bunny! I've been waiting and waiting for you! I'm Corona! Nice to meet you, Mr. Bunny!", id: "Akhirnya ketemu, Tuan Kelinci! Aku sudah lama menunggumu! Aku Corona! Senang bertemu denganmu!" },
-    { en: "I'm a hero from the Holos Guild! Let's go, my Guardian Beast! We'll defeat the Dark Clan!", id: "Aku pahlawan dari Guild Holos! Ayo, Binatang Penjagaku! Kita kalahkan Klan Gelap!" }
-  ],
-  "crimson-gem-saga": [
-    { en: "We shouldn't take up arms against each other. Let us unite and use our arms for a real cause!", id: "Jangan saling mengangkat senjata. Bersatu dan gunakan senjata kita untuk tujuan sejati!" },
-    { en: "There's got to be a better way. Let's regroup and think about it.", id: "Pasti ada cara yang lebih baik. Ayo berkumpul dan pikirkan dulu." }
-  ],
-  "popolocrois": [
-    { en: "An intense fireball is hurled toward a single enemy.", id: "Bola api hebat dilempar ke satu musuh." },
-    { en: "Healing power from the Water Dragon is used to restore HP.", id: "Kekuatan penyembuh Naga Air dipakai memulihkan HP." }
-  ],
-  "brave-story-new-traveler": [
-    { en: "The world of Vision is a mirror that reflects your own world.", id: "Dunia Vision adalah cermin yang mencerminkan duniamu." },
-    { en: "I am the Snow Guardian, ward of the North, servant to the Goddess of Destiny.", id: "Akulah Penjaga Salju, penjaga Utara, pelayan Dewi Takdir." }
-  ],
-  "7th-dragon-2020": [
-    { en: "閉じ込める…？ なぜ、掃討作戦に移らないのです？", id: "Mengurung…? Kenapa tidak langsung ke operasi pembersihan?" },
-    { en: "日暈（ヒカサ）ナツメ… ムラクモの親玉だよ。", id: "Hikasa Natsume… Bosnya Murakumo." }
-  ]
-};
 function el(tag, cls, text) {
   var n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -263,7 +225,7 @@ function render(p, stats, releases, builds, projects) {
   cBox.appendChild(cRow);
   var cStatus = el("p", "gp-bug-status");
   cBox.appendChild(cStatus);
-  var cOpenedAt = Date.now(); var cSending = false; var cOffset = 0;
+  var cOpenedAt = Date.now(); var cSending = false;
   cBtn.addEventListener("click", function () {
     var message = cText.value.trim();
     var name = "Pengunjung";
