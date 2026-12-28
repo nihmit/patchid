@@ -124,7 +124,7 @@ var DOWNLOAD_COUNT_FALLBACK = {
   "persona3-v7/Persona3_ID_v7.xdelta": 18,
   "lunar-v7/Lunar_ID_v7.xdelta": 7,
   "ys-felghana-v3/Ys_Felghana_ID_v3.xdelta": 20,
-  "popolocrois-v11/PoPoLoCrois_ID_v11.xdelta": 0,
+  "popolocrois-v11/PoPoLoCrois_ID_v11.xdelta": 22,
   "star-ocean-v12/StarOceanSE_ID_v12.xdelta": 15,
   "brave-v6/Brave_ID_v6.xdelta": 18,
   "crimson-v14/Crimson_ID_v14.xdelta": 18,
@@ -608,14 +608,22 @@ function gameCard(p, withDownload) {
 
   var body = el("div", "card-body");
   var titleRow = el("div", "title-row");
-  var nameDot = badge(p.status, p.status_label);
-  nameDot.classList.add("inname");
-  titleRow.appendChild(nameDot);
+  var RECENT_UPDATES = { "popolocrois": "2027-01-02" };
+  var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
+  if (!hasUpdate) {
+    var nameDot = badge(p.status, p.status_label);
+    nameDot.classList.add("inname");
+    titleRow.appendChild(nameDot);
+  }
   var nameLink = el("a", "game-link", p.name);
   if (GAME_PAGES[p.slug]) nameLink.href = GAME_PAGES[p.slug];
   var nameH = el("h3");
   nameH.appendChild(nameLink);
   titleRow.appendChild(nameH);
+  if (hasUpdate) {
+    nameH.appendChild(document.createTextNode(" "));
+    nameH.appendChild(el("span", "update-label", "UPDATE"));
+  }
 
   body.appendChild(titleRow);
 
