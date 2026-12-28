@@ -791,7 +791,7 @@ function renderPopular() {
   var track = document.getElementById("pop-track");
   var view = document.getElementById("pop-view");
   if (!track || !view) return;
-  var ready = state.projects.filter(function (p) { return p.status === "ready" && GAME_PAGES[p.slug] && (downloadCountFor(p) || 0) >= 20; })
+  var ready = state.projects.filter(function (p) { return p.status === "ready" && GAME_PAGES[p.slug] && (downloadCountFor(p) || 0) >= 30; })
     .sort(function (x, y) { return (downloadCountFor(y) || 0) - (downloadCountFor(x) || 0); });
   var section = document.getElementById("populer");
   if (section) section.hidden = ready.length === 0;
