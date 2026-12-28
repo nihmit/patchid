@@ -1,8 +1,8 @@
 "use strict";
 /* Sumber bersama Patch ID: konstanta Supabase + GAME_LINKS + GAME_PAGES.
-   Dimuat index.html sebelum app.js. game.js masih memuat salinannya sendiri
-   karena 25 halaman game memuat game.js langsung; jaga keduanya sama
-   (cek: node tools/check-shared.js). Link game tidak diubah di sini. */
+   Dimuat index.html sebelum app.js dan tiap halaman game sebelum game.js.
+   Satu-satunya sumber; game.js tidak lagi memuat salinan (cek:
+   node tools/check-shared.js). Link game tidak diubah di sini. */
 var SUPABASE_URL = "https://bwjjikmoumacnkybpmvz.supabase.co";
 var SUPABASE_KEY = "sb_publishable_zFK9s9Yi2jelI5gMr_XYfw_3Blygmvc";
 /* Halaman game PSP yang cocok dengan versi/serial patch Patch ID. */
