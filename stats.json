@@ -1,156 +1,305 @@
 {
+ "updated": "2026-12-29",
  "games": [
   {
-   "name": "Crimson Gem Saga",
-   "pct": 100,
-   "translated": 6083,
-   "total": 6083,
-   "final": 6083,
-   "status": "ready",
-   "statusLabel": "Siap unduh",
-   "note": "Patch v14 lolos uji main; unduh di kartu atas."
-  },
-  {
    "name": "Persona 3 Portable",
+   "slug": "persona-3-portable",
+   "code": "ULUS10512",
    "pct": 100,
    "translated": 129229,
    "total": 129231,
    "final": 129229,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v7 lolos uji main; unduh di kartu atas."
+   "note": "Patch v7 sudah rilis; unduh di kartu atas."
   },
   {
    "name": "Mystic Chronicles",
+   "slug": "mystic-chronicles",
+   "code": "NPUH10189",
    "pct": 100,
    "translated": 18660,
    "total": 18660,
    "final": 18660,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v11 sudah rilis (uji main 5/6 modul lolos); unduh di kartu atas. Patch v13 terverifikasi statis; menunggu uji main."
+   "note": "Patch v11 sudah rilis; unduh di kartu atas."
   },
   {
-   "name": "Brandish - The Dark Revenant",
+   "name": "Crimson Gem Saga",
+   "slug": "crimson-gem-saga",
+   "code": "ULUS10400",
    "pct": 100,
-   "translated": 2653,
-   "total": 2653,
-   "final": 2653,
+   "translated": 6083,
+   "total": 6083,
+   "final": 6083,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v8 lolos uji main; unduh di kartu atas. Patch v14: uji main tercatat 1/6 modul PASS; modul tersisa menunggu perbaikan dan uji ulang."
+   "note": "Patch v14 sudah rilis; unduh di kartu atas."
   },
   {
    "name": "Star Ocean - Second Evolution",
+   "slug": "star-ocean-second-evolution",
+   "code": "ULUS10375",
    "pct": 100,
    "translated": 131545,
    "total": 131545,
    "final": 131545,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v12 lolos uji main; unduh di kartu atas. Patch v15 kandidat belum dirilis; menunggu uji main."
+   "note": "Patch v12 sudah rilis; unduh di kartu atas."
   },
   {
    "name": "Lunar - Silver Star Harmony",
+   "slug": "lunar-silver-star-harmony",
+   "code": "ULUS10482",
    "pct": 100,
    "translated": 13663,
    "total": 13663,
    "final": 13663,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v7 lolos uji main; unduh di kartu atas."
-  },
-  {
-   "name": "Brave Story - New Traveler",
-   "pct": 100,
-   "translated": 13556,
-   "total": 13556,
-   "final": 13556,
-   "status": "ready",
-   "statusLabel": "Siap unduh",
-   "note": "Patch v6 lolos uji main; unduh di kartu atas."
-  },
-  {
-   "name": "7th Dragon 2020",
-   "pct": 100,
-   "translated": 11921,
-   "total": 11921,
-   "final": 11721,
-   "status": "testing",
-   "statusLabel": "Menunggu uji main",
-   "note": "Patch v9 terverifikasi statis; menunggu uji main."
-  },
-  {
-   "name": "PoPoLoCrois",
-   "pct": 100,
-   "translated": 39413,
-   "total": 39413,
-   "final": 38247,
-   "status": "ready",
-   "statusLabel": "Siap unduh",
-   "note": "Patch v6 lolos uji main; unduh di kartu atas."
+   "note": "Patch v7 sudah rilis; unduh di kartu atas."
   },
   {
    "name": "Ys - The Oath in Felghana",
+   "slug": "ys-the-oath-in-felghana",
+   "code": "ULUS10558",
    "pct": 87,
    "translated": 2813,
    "total": 3252,
    "final": 2807,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v3 lolos uji main; unduh di kartu atas."
+   "note": "Patch v3 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "7th Dragon 2020",
+   "slug": "7th-dragon-2020",
+   "code": "NPJH50459",
+   "pct": 100,
+   "translated": 11921,
+   "total": 11921,
+   "final": 11721,
+   "status": "testing",
+   "statusLabel": "Dalam proses",
+   "note": "Menunggu uji main."
   },
   {
    "name": "Trails in the Sky",
+   "slug": "trails-in-the-sky",
+   "code": "ULUS10540",
    "pct": 88,
    "translated": 55326,
    "total": 63143,
    "final": 55326,
    "status": "ready",
    "statusLabel": "Siap unduh",
-   "note": "Patch v3 lolos uji main; unduh di kartu atas."
-  },
-  {
-   "name": "Ragnarok Tactics",
-   "pct": 100,
-   "translated": 31654,
-   "total": 31654,
-   "final": 30719,
-   "status": "testing",
-   "statusLabel": "Menunggu uji main",
-   "note": "Patch v5 kandidat belum dirilis; menunggu uji main."
+   "note": "Patch v3 sudah rilis; unduh di kartu atas."
   },
   {
    "name": "Monster Hunter Freedom Unite",
+   "slug": "monster-hunter-freedom-unite",
+   "code": "ULUS10391",
    "pct": 92,
    "translated": 19202,
    "total": 20903,
    "final": 0,
    "status": "working",
-   "statusLabel": "Sedang diterjemahkan",
-   "note": "Patch v2 kandidat belum dirilis; menunggu uji main."
+   "statusLabel": "Dalam proses",
+   "note": "Penerjemahan berjalan."
+  },
+  {
+   "name": "La Pucelle: Ragnarok",
+   "slug": "la-pucelle-ragnarok",
+   "code": "ULJS00244",
+   "pct": 96,
+   "translated": 29656,
+   "total": 31031,
+   "final": 0,
+   "status": "working",
+   "statusLabel": "Dalam proses",
+   "note": "Penerjemahan berjalan."
   },
   {
    "name": "Monster Kingdom - Jewel Summoner",
+   "slug": "monster-kingdom-jewel-summoner",
+   "code": "ULUS10211",
    "pct": 75,
    "translated": 8540,
    "total": 11408,
    "final": 0,
    "status": "working",
-   "statusLabel": "Sedang diterjemahkan",
-   "note": "Patch v2 kandidat belum dirilis; menunggu uji main."
+   "statusLabel": "Dalam proses",
+   "note": "Penerjemahan berjalan."
   },
   {
    "name": "Hexyz Force",
+   "slug": "hexyz-force",
+   "code": "ULUS10506",
    "pct": 84,
    "translated": 93851,
    "total": 111363,
    "final": 0,
    "status": "working",
-   "statusLabel": "Sedang diterjemahkan",
-   "note": "Patch v3 kandidat belum dirilis; menunggu uji main."
+   "statusLabel": "Dalam proses",
+   "note": "Penerjemahan berjalan."
+  },
+  {
+   "name": "Tales of Eternia",
+   "slug": "tales-of-eternia",
+   "code": "ULES00176",
+   "pct": 50,
+   "translated": 15092,
+   "total": 30072,
+   "final": 0,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v2 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Jeanne d'Arc",
+   "slug": "jeanne-darc",
+   "code": "UCUS98700",
+   "pct": 78,
+   "translated": 10503,
+   "total": 13468,
+   "final": 0,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v9 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Brave Story - New Traveler",
+   "slug": "brave-story-new-traveler",
+   "code": "ULUS10279",
+   "pct": 100,
+   "translated": 13556,
+   "total": 13556,
+   "final": 13556,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v6 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Brandish - The Dark Revenant",
+   "slug": "brandish-the-dark-revenant",
+   "code": "NPUH10195",
+   "pct": 100,
+   "translated": 2653,
+   "total": 2653,
+   "final": 2653,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v8 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Phantom Kingdom Portable",
+   "slug": "phantom-kingdom-portable",
+   "code": "NPJH50451",
+   "pct": 71,
+   "translated": 7644,
+   "total": 10810,
+   "final": 0,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v9 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Ragnarok Tactics",
+   "slug": "ragnarok-tactics",
+   "code": "ULUS10594",
+   "pct": 100,
+   "translated": 31654,
+   "total": 31654,
+   "final": 30719,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v5 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Innocent Life",
+   "slug": "innocent-life",
+   "code": "ULUS10219",
+   "pct": 95,
+   "translated": 5273,
+   "total": 5543,
+   "final": 0,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v1 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Princess Crown",
+   "slug": "princess-crown",
+   "code": "ULJM05040",
+   "pct": 100,
+   "translated": 7102,
+   "total": 7105,
+   "final": 0,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v1 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Growlanser: Wayfarer of Time",
+   "slug": "growlanser-wayfarer-of-time",
+   "code": "ULUS10593",
+   "pct": 94,
+   "translated": 37040,
+   "total": 39377,
+   "final": 0,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v4 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Shiren the Wanderer 4 Plus",
+   "slug": "shiren-the-wanderer-4-plus",
+   "code": "NPJH50698",
+   "pct": 83,
+   "translated": 8949,
+   "total": 10845,
+   "final": 0,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v4 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Shining Ark",
+   "slug": "shining-ark",
+   "code": "NPJH50717",
+   "pct": 100,
+   "translated": 13023,
+   "total": 13023,
+   "final": 0,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v1 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "PoPoLoCrois",
+   "slug": "popolocrois",
+   "code": "ULUS10018",
+   "pct": 100,
+   "translated": 39413,
+   "total": 39413,
+   "final": 38247,
+   "status": "ready",
+   "statusLabel": "Siap unduh",
+   "note": "Patch v11 sudah rilis; unduh di kartu atas."
+  },
+  {
+   "name": "Wild Arms XF",
+   "slug": "wild-arms-xf",
+   "code": "ULUS10339",
+   "pct": 100,
+   "translated": 16531,
+   "total": 16531,
+   "final": 0,
+   "status": "working",
+   "statusLabel": "Dalam proses",
+   "note": "Draf 16.531/16.531, Final 0; review manual, tekstur, video belum."
   }
- ],
- "source": "Patch ID",
- "updatedAt": "2026-12-17 07:10 WIT"
+ ]
 }

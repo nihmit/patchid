@@ -5,8 +5,7 @@
    cache lokal -> stats.json -> data tertanam. Semua rendering memakai
    textContent/DOM API (tanpa innerHTML untuk data dari jaringan). */
 
-var SUPABASE_URL = "https://bwjjikmoumacnkybpmvz.supabase.co";
-var SUPABASE_KEY = "sb_publishable_zFK9s9Yi2jelI5gMr_XYfw_3Blygmvc";
+/* SUPABASE_URL/KEY + GAME_LINKS/GAME_PAGES dari common.js */
 var CACHE_KEY = "patchid-live-cache-v1";
 
 /* Cadangan unduhan — URL & checksum dipertahankan persis; dipakai bila
@@ -105,6 +104,24 @@ var DOWNLOADS_FALLBACK = {
     md5Patch: "178340368a4e533e1799bd69823fe28e", crc32: "1194aa69",
     md5Iso: "667a4e3a1ee103df74c3442be1b97940"
   },
+  "jeanne-darc": {
+    version: "v9", size: "1,80 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/jeanne-darc-v9/JeanneDArc_ID_v9.xdelta",
+    md5Patch: "a6e6e27273cbb60ec141408dd6f3450c", crc32: "f469c455",
+    md5Iso: "306f1eb4c983a555f3b548ad7c09386e"
+  },
+  "phantom-kingdom-portable": {
+    version: "v9", size: "0,34 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/phantom-kingdom-v9/Phantom_ID_v9.xdelta",
+    md5Patch: "1a268326732bcc43de2d53ab71116e33", crc32: "405c1633",
+    md5Iso: "fa42bdca4b4afafd17cff002f023758d"
+  },
+  "tales-of-eternia": {
+    version: "v2", size: "6,64 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/tales-eternia-v2/TalesEternia_ID_v2.xdelta",
+    md5Patch: "b8265a1fcf8d311ee993d4dd0934d833", crc32: "554c4971",
+    md5Iso: "f6b0ca760a807ba3616dbbec1bd992cf"
+  },
   "popolocrois": {
     version: "v11", size: "3,74 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/popolocrois-v11/PoPoLoCrois_ID_v11.xdelta",
@@ -130,62 +147,16 @@ var DOWNLOAD_COUNT_FALLBACK = {
   "crimson-v14/Crimson_ID_v14.xdelta": 18,
   "mystic-v11/Mystic_ID_v11.xdelta": 19,
   "brandish-v8/Brandish_ID_v8.xdelta": 13,
-  "shiren-v4/Shiren4_ID_v4.xdelta": 9
+  "shiren-v4/Shiren4_ID_v4.xdelta": 9,
+  "jeanne-darc-v9/JeanneDArc_ID_v9.xdelta": 0,
+  "phantom-kingdom-v9/Phantom_ID_v9.xdelta": 0,
+  "tales-eternia-v2/TalesEternia_ID_v2.xdelta": 0,
+  "innocent-life-v1/InnocentLife_ID_v1.xdelta": 0,
+  "princess-crown-v1/PrincessCrown_ID_v1.xdelta": 0,
+  "growlanser-v4/Growlanser_ID_v4.xdelta": 0,
+  "shining-ark-v1/ShiningArk_ID_v1.xdelta": 0
 };
 
-/* Halaman game PSP yang cocok dengan versi/serial patch Patch ID. */
-var GAME_LINKS = {
-  "crimson-gem-saga": "https://www.blueroms.ws/game/psp/crimson_gem_saga",
-  "persona-3-portable": "https://www.blueroms.ws/game/psp/shin_megami_tensei_persona_3_portable",
-  "mystic-chronicles": "https://drive.google.com/file/d/1M5CsWadTAQHRdVRoY1HJeYjC3qFRpHfv/view",
-  "brandish-the-dark-revenant": "https://www.blueroms.ws/game/psp/brandish_the_dark_revenant",
-  "star-ocean-second-evolution": "https://www.blueroms.ws/game/psp/star_ocean_second_evolution",
-  "lunar-silver-star-harmony": "https://www.blueroms.ws/game/psp/lunar_silver_star_harmony",
-  "brave-story-new-traveler": "https://www.blueroms.ws/game/psp/brave_story_new_traveler",
-  "7th-dragon-2020": "https://www.romsgames.net/playstation-portable-rom-7th-dragon-2020/",
-  "popolocrois": "https://www.blueroms.ws/game/psp/popolocrois",
-  "ys-the-oath-in-felghana": "https://www.blueroms.ws/game/psp/ys_the_oath_in_felghana",
-  "trails-in-the-sky": "https://drive.google.com/file/d/1tG27_W_KZ3j_j0alzV-RppSocPOTt_Rr/view?usp=drivesdk",
-  "ragnarok-tactics": "https://www.blueroms.ws/game/psp/ragnarok_tactics",
-  "monster-hunter-freedom-unite": "https://www.blueroms.ws/game/psp/monster_hunter_freedom_unite___",
-  "monster-kingdom-jewel-summoner": "https://www.blueroms.ws/game/psp/monster_kingdom_jewel_summoner",
-  "hexyz-force": "https://www.blueroms.ws/game/psp/hexyz_force",
-  "shiren-the-wanderer-4-plus": "https://drive.google.com/file/d/1W7J0ze1ZMxioYZB0U5JbN6SmpEzhWazM/view?usp=drivesdk",
-  "tales-of-eternia": "https://drive.google.com/file/d/1gOuIEdtwjWCb8JmR9bRn-49i_m3RqT8g/view?usp=drivesdk",
-  "jeanne-darc": "https://drive.google.com/file/d/14CoNSkLu_BrMaixImJyGT2nVfCPun-Sd/view?usp=drivesdk",
-  "phantom-kingdom-portable": "https://drive.google.com/file/d/1L-I07EWt9aGO9cg-Q-t2SYUKPJ_7RV7W/view?usp=drivesdk",
-  "innocent-life": "https://drive.google.com/file/d/1S2ablRRGhi2AFOH-tpFCgAoh3Zc84wYr/view?usp=drivesdk",
-  "princess-crown": "https://drive.google.com/file/d/1jlme7oK_Ts6Bf0TiHUp_mmEk1CzElvae/view?usp=drivesdk",
-  "growlanser-wayfarer-of-time": "https://drive.google.com/file/d/1-6-jIHPQeUvyGz-Z-ihwiJFaekJ1hof_/view?usp=drivesdk",
-  "shining-ark": "https://drive.google.com/file/d/1KezQvbp64fIMC-OPSv0MihvKiKiA3lb7/view?usp=drivesdk"
-};
-/* Slideshow tangkapan layar hasil terjemahan per game (memudar perlahan, tanpa label). */
-var GAME_PAGES = {
-  "star-ocean-second-evolution": "star-ocean/",
-  "persona-3-portable": "persona-3/",
-  "lunar-silver-star-harmony": "lunar/",
-  "brandish-the-dark-revenant": "brandish/",
-  "mystic-chronicles": "mystic/",
-  "crimson-gem-saga": "crimson/",
-  "popolocrois": "popolocrois/",
-  "brave-story-new-traveler": "brave-story/",
-  "7th-dragon-2020": "7th-dragon/",
-  "ys-the-oath-in-felghana": "ys-felghana/", "trails-in-the-sky": "trails-in-the-sky/",
-  "ragnarok-tactics": "ragnarok-tactics/",
-  "monster-hunter-freedom-unite": "monster-hunter-freedom-unite/",
-  "monster-kingdom-jewel-summoner": "monster-kingdom-jewel-summoner/",
-  "hexyz-force": "hexyz-force/",
-  "shiren-the-wanderer-4-plus": "shiren-the-wanderer-4-plus/",
-  "la-pucelle-ragnarok": "la-pucelle-ragnarok/",
-  "tales-of-eternia": "tales-of-eternia/",
-  "growlanser-wayfarer-of-time": "growlanser-wayfarer-of-time/",
-  "jeanne-darc": "jeanne-darc/",
-  "phantom-kingdom-portable": "phantom-kingdom-portable/",
-  "innocent-life": "innocent-life/",
-  "princess-crown": "princess-crown/",
-  "shining-ark": "shining-ark/",
-  "wild-arms-xf": "wild-arms-xf/"
-};
 var COVER_SLIDESHOWS = {
   "shining-ark": ["assets/shining-shot-1.jpg", "assets/shining-shot-2.jpg", "assets/shining-shot-3.jpg", "assets/shining-shot-4.jpg", "assets/shining-shot-5.jpg"],
   "growlanser-wayfarer-of-time": ["assets/growlanser-shot-1.jpg", "assets/growlanser-shot-2.jpg", "assets/growlanser-shot-3.jpg", "assets/growlanser-shot-4.jpg", "assets/growlanser-shot-5.jpg"],
@@ -745,7 +716,7 @@ function sendGameRequest() {
   var status = document.getElementById("reqStatus");
   var game = document.getElementById("reqGame").value.trim();
   function fail(msg) { status.textContent = msg; status.className = "bug-status err"; reqState.sending = false; }
-  if (game.length < 2) { fail("Tulis nama game-nya dulu ya."); return; }
+  if (game.length < 2 || game.length > 120 || /https?:\/\/|www\./i.test(game)) { fail("Tulis nama game-nya dulu ya."); return; }
   var honeypot = document.getElementById("reqWebsite");
   if ((honeypot && honeypot.value) || (reqState.openedAt && Date.now() - reqState.openedAt < 2000)) {
     status.textContent = "Terima kasih! Request-mu sudah terkirim.";
@@ -1479,9 +1450,10 @@ function applyData(data, source) {
      Target mengecualikan held 1.147 baris; 3.166 baris nama/Status/judul
      tetap bahasa asli sesuai aturan. */
   if (!(data.projects || []).some(function (p) { return p.slug === "phantom-kingdom-portable" || p.id === 26; })) {
-    data.projects = (data.projects || []).concat([{ id: 26, slug: "phantom-kingdom-portable", name: "Phantom Kingdom Portable", status: "working", platform: "PSP", region: "Japan", game_code: "NPJH50451", cover_url: "assets/phantom-kingdom-portable.jpg" }]);
+    data.projects = (data.projects || []).concat([{ id: 26, slug: "phantom-kingdom-portable", name: "Phantom Kingdom Portable", status: "ready", platform: "PSP", region: "Japan", game_code: "NPJH50451", cover_url: "assets/phantom-kingdom-portable.jpg" }]);
     data.stats = (data.stats || []).concat([{ project_id: 26, total_raw: 11957, total_in_scope: 10810, translated: 7644, coverage_pct: 70.71, final_count: 0, draft_count: 7644, review_count: 0, untranslated: 3166, held_count: 1147 }]);
-    data.builds = (data.builds || []).concat([{ project_id: 26, version_label: "v1", built_at: "2026-12-21T18:01:56.531Z", xdelta_size: 345777, verification_status: "unverified", playtest_pass_count: 0 }]);
+    data.releases = (data.releases || []).concat([{ project_id: 26, published: true, released_at: "2026-12-23T12:00:00.000Z", version_label: "v9", download_url: "https://github.com/nihmit/patchid/releases/download/phantom-kingdom-v9/Phantom_ID_v9.xdelta", file_size: 344709, md5_patch: "1a268326732bcc43de2d53ab71116e33", crc32_patched_iso: "405c1633", md5_source_iso: "fa42bdca4b4afafd17cff002f023758d" }]);
+    data.builds = (data.builds || []).concat([{ project_id: 26, version_label: "v9", built_at: "2026-12-21T18:01:56.531Z", xdelta_size: 345777, verification_status: "unverified", playtest_pass_count: 0 }]);
   }
   if (!(data.projects || []).some(function (p) { return p.slug === "innocent-life" || p.id === 27; })) {
     data.projects = (data.projects || []).concat([{ id: 27, slug: "innocent-life", name: "Innocent Life", status: "ready", platform: "PSP", region: "USA", game_code: "ULUS10219", cover_url: "assets/innocent-life.jpg" }]);
@@ -1535,20 +1507,27 @@ function applyData(data, source) {
 }
 
 function fetchLive() {
-  return Promise.all([
-    rest("projects?select=*"),
-    rest("project_statistics?select=*"),
-    rest("releases?select=*&published=eq.true"),
-    rest("patch_builds?select=*"),
-    rest("statistics_history?select=*&order=recorded_at.asc"),
-    rest("activity_events?select=*&order=occurred_at.desc&limit=200"),
-    rest("sync_status?select=last_sync_at&id=eq.1")
-  ]).then(function (parts) {
-    var data = {
-      projects: parts[0], stats: parts[1], releases: parts[2], builds: parts[3],
-      history: parts[4], events: parts[5],
-      lastSync: parts[6][0] ? parts[6][0].last_sync_at : null
-    };
+  var endpoints = [
+    ["projects", "projects?select=id,slug,name,status,status_label,platform,region,game_code,cover_url,note"],
+    ["stats", "project_statistics?select=project_id,total_raw,total_in_scope,translated,coverage_pct,final_count,final_pct,draft_count,review_count,untranslated,held_count,synced_at"],
+    ["releases", "releases?select=id,project_id,published,released_at,version_label,download_url,file_size,md5_patch,crc32_patched_iso,md5_source_iso,playtest_pass_count&published=eq.true"],
+    ["builds", "patch_builds?select=project_id,built_at,version_label,xdelta_size,verification_status,playtest_pass_count&order=built_at.desc&limit=500"],
+    ["events", "activity_events?select=project_id,kind,summary,occurred_at&kind=eq.translation&order=occurred_at.desc&limit=60"],
+    ["sync", "sync_status?select=last_sync_at&id=eq.1"]
+  ];
+  return Promise.all(endpoints.map(function (e) {
+    return rest(e[1]).then(function (rows) { return [e[0], rows, null]; }, function (err) { return [e[0], null, err]; });
+  })).then(function (results) {
+    var data = { projects: [], stats: [], releases: [], builds: [], history: [], events: [], lastSync: null };
+    var failed = [];
+    results.forEach(function (r) {
+      if (r[2]) { failed.push(r[0]); return; }
+      if (r[0] === "sync") data.lastSync = r[1][0] ? r[1][0].last_sync_at : null;
+      else data[r[0]] = r[1];
+    });
+    /* Inti (projects) gagal = data live tidak bisa dipakai; endpoint lain
+       gagal tidak menjatuhkan sisanya, ensure/fallback mengisi kekosongan. */
+    if (failed.indexOf("projects") !== -1) throw new Error("projects gagal dimuat");
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) { /* cache opsional */ }
     applyData(data, "supabase");
     document.getElementById("stats-error").hidden = true;
@@ -1560,23 +1539,10 @@ function fromStatsJson() {
   return fetch("stats.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (sj) {
-      var nameToSlug = {
-        "Crimson Gem Saga": "crimson-gem-saga", "Persona 3 Portable": "persona-3-portable",
-        "Mystic Chronicles": "mystic-chronicles", "Brandish - The Dark Revenant": "brandish-the-dark-revenant",
-        "Star Ocean - Second Evolution": "star-ocean-second-evolution", "Lunar - Silver Star Harmony": "lunar-silver-star-harmony",
-        "Brave Story - New Traveler": "brave-story-new-traveler",
-        "7th Dragon 2020": "7th-dragon-2020", "PoPoLoCrois": "popolocrois"
-      };
-      var slugToCode = {
-        "crimson-gem-saga": "ULUS10400", "persona-3-portable": "ULUS10512", "mystic-chronicles": "NPUH10189",
-        "brandish-the-dark-revenant": "NPUH10195", "star-ocean-second-evolution": "ULUS10375",
-        "lunar-silver-star-harmony": "ULUS10482", "brave-story-new-traveler": "ULUS10279",
-        "7th-dragon-2020": "NPJH50459", "popolocrois": "ULUS10018"
-      };
       var projects = [], stats = [];
       sj.games.forEach(function (g, i) {
-        var slug = nameToSlug[g.name] || ("game-" + i);
-        projects.push({ id: 1000 + i, slug: slug, name: g.name, platform: "PSP", game_code: slugToCode[slug] || "", status: g.status, status_label: g.statusLabel, note: g.note, cover_url: "assets/" + slug + ".jpg" });
+        var slug = g.slug || ("game-" + i);
+        projects.push({ id: 1000 + i, slug: slug, name: g.name, platform: "PSP", game_code: g.code || "", status: g.status, status_label: g.statusLabel, note: g.note, cover_url: "assets/" + slug + ".jpg" });
         stats.push({ project_id: 1000 + i, coverage_pct: g.pct, final_pct: g.total ? Math.round(g.final / g.total * 100) : 0, translated: g.translated, total_in_scope: g.total, total_raw: g.total, final_count: g.final, draft_count: 0, review_count: 0, untranslated: g.total - g.translated, held_count: 0, health_score: null, readiness_score: null, distribution_ready: g.status === "ready" });
       });
       applyData({ projects: projects, stats: stats, releases: [], builds: [], history: [], events: [], lastSync: null }, "statsjson");
