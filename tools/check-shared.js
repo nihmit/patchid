@@ -1,11 +1,19 @@
-// Cek GAME_LINKS/GAME_PAGES common.js vs game.js tetap sama (temuan audit #5).
-const fs=require("fs");
-function block(file,name){const s=fs.readFileSync(file,"utf8");const m=s.match(new RegExp("var "+name+" = (\\{[\\s\\S]*?\\n\\});"));if(!m)throw new Error(name+" tidak ada di "+file);return eval("("+m[1]+")");}
+// Audit #5: common.js satu-satunya sumber bersama; game.js tidak boleh
+// menduplikasi, dan 25 halaman game harus memuat common.js sebelum game.js.
+const fs=require("fs"),path=require("path");
 let fail=0;
-for(const name of ["GAME_LINKS","GAME_PAGES"]){
-  const a=block("common.js",name),b=block("game.js",name);
-  const ka=Object.keys(a).sort(),kb=Object.keys(b).sort();
-  if(JSON.stringify(ka)!==JSON.stringify(kb)){console.error(name,"kunci beda");fail=1;continue;}
-  for(const k of ka)if(a[k]!==b[k]){console.error(name,k,"beda");fail=1;}
+const common=fs.readFileSync("common.js","utf8"),game=fs.readFileSync("game.js","utf8");
+for(const name of ["SUPABASE_URL","SUPABASE_KEY","GAME_LINKS","GAME_PAGES"]){
+  if(!new RegExp("var "+name+" =").test(common)){console.error(name,"tidak ada di common.js");fail=1;}
+  if(new RegExp("var "+name+" =").test(game)){console.error(name,"masih duplikat di game.js");fail=1;}
 }
-console.log(fail?"DRIFT":"shared OK");process.exit(fail);
+const pages=fs.readdirSync(".").filter(d=>fs.existsSync(path.join(d,"index.html"))&&fs.readFileSync(path.join(d,"index.html"),"utf8").includes("game.js"));
+if(pages.length!==25){console.error("halaman game",pages.length,"bukan 25");fail=1;}
+for(const p of pages){
+  const h=fs.readFileSync(path.join(p,"index.html"),"utf8");
+  const ci=h.indexOf("../common.js"),gi=h.indexOf("../game.js");
+  if(ci<0||gi<0||ci>gi){console.error(p,"common.js tidak sebelum game.js");fail=1;}
+  if(!h.includes("Content-Security-Policy")){console.error(p,"tanpa CSP");fail=1;}
+  if(h.includes('src="//gc.zgo.at')){console.error(p,"goatcounter protocol-relative");fail=1;}
+}
+console.log(fail?"DRIFT":"shared OK ("+pages.length+" halaman)");process.exit(fail);
