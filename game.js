@@ -400,8 +400,9 @@ function render(p, stats, releases, builds, projects) {
 }
 function ensureShiningArk(parts) {
   if (!parts[0].some(function (x) { return x.slug === "shining-ark" || x.id === 29; })) {
-    parts[0] = parts[0].concat([{ id: 29, slug: "shining-ark", name: "Shining Ark", status: "working", cover_url: "../assets/shining-ark.jpg" }]);
-    parts[1] = parts[1].concat([{ project_id: 29, total_raw: 19066, total_in_scope: 13023, translated: 13023, coverage_pct: 100, final_count: 0, draft_count: 13023, review_count: 0, untranslated: 0, held_count: 6043 }]);
+    parts[0] = parts[0].concat([{ id: 29, slug: "shining-ark", name: "Shining Ark", status: "ready", cover_url: "../assets/shining-ark.jpg" }]);
+    parts[1] = parts[1].concat([{ project_id: 29, total_raw: 19066, total_in_scope: 13072, translated: 13072, coverage_pct: 100, final_count: 0, draft_count: 13072, review_count: 0, untranslated: 0, held_count: 5994 }]);
+    parts[2] = parts[2].concat([{ project_id: 29, published: true, released_at: "2026-12-28T04:39:00.000Z", version_label: "v1", download_url: "https://github.com/nihmit/patchid/releases/download/shining-ark-v1/ShiningArk_ID_v1.xdelta" }]);
   }
   return parts;
 }

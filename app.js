@@ -93,6 +93,12 @@ var DOWNLOADS_FALLBACK = {
     md5Patch: "4b8aaf17bfc0b6fdd1ba9b1d0b193f00", crc32: "86f56f3e",
     md5Iso: "e58422f04d1d6622a2d22cd840a99a81"
   },
+  "shining-ark": {
+    version: "v1", size: "3,58 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/shining-ark-v1/ShiningArk_ID_v1.xdelta",
+    md5Patch: "a31e382d17d9ef5f4bcdf005e8b26d26", crc32: "1cfb5812",
+    md5Iso: "80fc4d9e93c2f782f78236722f140e23"
+  },
   "growlanser-wayfarer-of-time": {
     version: "v4", size: "3,05 MB (xdelta)",
     url: "https://github.com/nihmit/patchid/releases/download/growlanser-v4/Growlanser_ID_v4.xdelta",
@@ -1447,8 +1453,10 @@ function applyData(data, source) {
     data.builds = (data.builds || []).concat([{ project_id: 25, version_label: "v4", built_at: "2026-12-19T11:04:26.000Z", xdelta_size: 3134442, verification_status: "unverified", playtest_pass_count: 0 }]);
   }
   if (!(data.projects || []).some(function (p) { return p.slug === "shining-ark" || p.id === 29; })) {
-    data.projects = (data.projects || []).concat([{ id: 29, slug: "shining-ark", name: "Shining Ark", status: "working", platform: "PSP", region: "Japan", game_code: "NPJH50717", cover_url: "assets/shining-ark.jpg" }]);
-    data.stats = (data.stats || []).concat([{ project_id: 29, total_raw: 19066, total_in_scope: 13023, translated: 13023, coverage_pct: 100, final_count: 0, draft_count: 13023, review_count: 0, untranslated: 0, held_count: 6043 }]);
+    data.projects = (data.projects || []).concat([{ id: 29, slug: "shining-ark", name: "Shining Ark", status: "ready", platform: "PSP", region: "Japan", game_code: "NPJH50717", cover_url: "assets/shining-ark.jpg" }]);
+    data.stats = (data.stats || []).concat([{ project_id: 29, total_raw: 19066, total_in_scope: 13072, translated: 13072, coverage_pct: 100, final_count: 0, draft_count: 13072, review_count: 0, untranslated: 0, held_count: 5994 }]);
+    data.releases = (data.releases || []).concat([{ project_id: 29, published: true, released_at: "2026-12-28T04:39:00.000Z", version_label: "v1", download_url: "https://github.com/nihmit/patchid/releases/download/shining-ark-v1/ShiningArk_ID_v1.xdelta", file_size: 3583321, md5_patch: "a31e382d17d9ef5f4bcdf005e8b26d26", crc32_patched_iso: "1cfb5812", md5_source_iso: "80fc4d9e93c2f782f78236722f140e23" }]);
+    data.builds = (data.builds || []).concat([{ project_id: 29, version_label: "v1", built_at: "2026-12-28T04:39:00.000Z", xdelta_size: 3583321, verification_status: "valid" }]);
   }
   /* Phantom Kingdom Portable belum tersinkron dari Studio; tampilkan
      dari data lokal terverifikasi sampai sinkron manual memuat proyek 26.
