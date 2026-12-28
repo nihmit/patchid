@@ -183,7 +183,8 @@ var GAME_PAGES = {
   "phantom-kingdom-portable": "phantom-kingdom-portable/",
   "innocent-life": "innocent-life/",
   "princess-crown": "princess-crown/",
-  "shining-ark": "shining-ark/"
+  "shining-ark": "shining-ark/",
+  "wild-arms-xf": "wild-arms-xf/"
 };
 var COVER_SLIDESHOWS = {
   "shining-ark": ["assets/shining-shot-1.jpg", "assets/shining-shot-2.jpg", "assets/shining-shot-3.jpg", "assets/shining-shot-4.jpg", "assets/shining-shot-5.jpg"],
@@ -468,7 +469,8 @@ var GAME_INFO = {
   "phantom-kingdom-portable": ["Tactical RPG", "Japan", "2011", "Nippon Ichi Software", "Nippon Ichi Software"],
   "innocent-life": ["Simulasi pertanian", "USA", "2007", "ArtePiazza", "Natsume"],
   "princess-crown": ["Action RPG", "Japan", "2005", "Atlus", "Atlus"],
-  "shining-ark": ["RPG", "Japan", "2013", "Media.Vision", "Sega"]
+  "shining-ark": ["RPG", "Japan", "2013", "Media.Vision", "Sega"],
+  "wild-arms-xf": ["Tactical RPG", "USA", "2008", "Media.Vision", "Xseed Games"]
 };
 
 function detailBlock(p) {
@@ -1467,6 +1469,10 @@ function applyData(data, source) {
     data.stats = (data.stats || []).concat([{ project_id: 29, total_raw: 19066, total_in_scope: 13072, translated: 13072, coverage_pct: 100, final_count: 0, draft_count: 13072, review_count: 0, untranslated: 0, held_count: 5994 }]);
     data.releases = (data.releases || []).concat([{ project_id: 29, published: true, released_at: "2026-12-28T04:39:00.000Z", version_label: "v1", download_url: "https://github.com/nihmit/patchid/releases/download/shining-ark-v1/ShiningArk_ID_v1.xdelta", file_size: 3583321, md5_patch: "a31e382d17d9ef5f4bcdf005e8b26d26", crc32_patched_iso: "1cfb5812", md5_source_iso: "80fc4d9e93c2f782f78236722f140e23" }]);
     data.builds = (data.builds || []).concat([{ project_id: 29, version_label: "v1", built_at: "2026-12-28T04:39:00.000Z", xdelta_size: 3583321, verification_status: "valid" }]);
+  }
+  if (!(data.projects || []).some(function (p) { return p.slug === "wild-arms-xf" || p.id === 30; })) {
+    data.projects = (data.projects || []).concat([{ id: 30, slug: "wild-arms-xf", name: "Wild Arms XF", status: "working", platform: "PSP", region: "USA", game_code: "ULUS10339", cover_url: "assets/wild-arms-xf.jpg", note: "Draf 16.531/16.531, Final 0; review manual, tekstur, video belum." }]);
+    data.stats = (data.stats || []).concat([{ project_id: 30, total_raw: 16531, total_in_scope: 16531, translated: 16531, coverage_pct: 100, final_count: 0, final_pct: 0, draft_count: 16531, review_count: 0, untranslated: 0, held_count: 0 }]);
   }
   /* Phantom Kingdom Portable belum tersinkron dari Studio; tampilkan
      dari data lokal terverifikasi sampai sinkron manual memuat proyek 26.

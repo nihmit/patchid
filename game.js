@@ -65,7 +65,8 @@ var GAME_PAGES = {
   "phantom-kingdom-portable": "phantom-kingdom-portable/",
   "innocent-life": "innocent-life/",
   "princess-crown": "princess-crown/",
-  "shining-ark": "shining-ark/"
+  "shining-ark": "shining-ark/",
+  "wild-arms-xf": "wild-arms-xf/"
 };
 var DIALOGS = {
   "star-ocean-second-evolution": [
@@ -205,6 +206,7 @@ function render(p, stats, releases, builds, projects) {
     "phantom-kingdom-portable": "Pram si Peramal meramalkan kehancuran Netherworld milik Overlord Zetta. Zetta pergi ke Perpustakaan Terlarang dan menemukan Sacred Tome, buku yang mengendalikan kenyataan — tapi ramalan di dalamnya justru menyalahkan kebodohan Zetta sendiri. Marah, ia membakar buku itu, lalu sadar kehancuran bukunya berarti kehancuran dunianya. Ia mengurung jiwanya ke dalam Sacred Tome dan berkelana meminta para Overlord lain menuliskan keinginan di halamannya untuk menulis ulang dunianya. Versi PSP menambah Petta, putri Zetta dari masa depan, dan skenario Papa Is the Strongest Overlord.",
     "innocent-life": "Di Heartflame Island, pulau berbentuk hati dengan gunung berapi di tengahnya, Dr. Hope Grain menciptakan Life, anak android yang ditugaskan menjadi peternak. Life tinggal dan bertani di reruntuhan Easter Ruins, dibantu robot, sambil menjelajahi pulau dan membuka segel-segel kuno. Di balik kehidupan bertani itu, gunung berapi terancam meletus dan menghancurkan pulau — dan hanya dengan menenangkan roh-roh penjaga pulau, terutama Roh Api dan Roh Air, Life bisa menyelamatkan rumah barunya.",
     "shining-ark": "Fried tinggal di Arcadia, pulau terpencil penuh reruntuhan kuno. Suatu hari ia menemukan Panis, gadis bersayap satu yang terdampar di pantai tanpa ingatan. Kehadiran Panis membuka misteri pulau itu dan kekuatan kuno yang mulai bangkit.",
+    "wild-arms-xf": "Clarissa Arwin dan kakak angkatnya, Felius, datang ke Kerajaan Elesius memburu Rupert Dandridge, pembunuh ibu Clarissa yang merebut pedang Iskender Bey. Elesius sedang kacau: rajanya sakit, Putri Alexia dikabarkan tewas, dan dewan penguasa menindas rakyat lewat Martial Guard. Karena wajahnya mirip sang putri, Clarissa menyatakan diri sebagai Alexia dan memimpin Chevalet Blanc melawan dewan demi merebut kembali kerajaan itu.",
     "princess-crown": "Gradriel, ratu Valendia yang baru naik takhta pada usia tiga belas tahun menggantikan ibunya, Elfaran, menyelinap keluar istana untuk melihat sendiri keadaan rakyatnya. Dua puluh lima tahun setelah ibunya mengalahkan iblis, kekuatan jahat kembali mengganggu Valendia: grimoire hidup yang merasuki manusia berusaha merebut mahkota ajaib Valendia dan kerajaan tetangga Volga untuk membangkitkan raja iblis Lalva. Dalam perjalanan melintasi kota dan dungeon Valendia, Gradriel bertemu kesatria Edward, bajak laut Portgus, dan penyihir magang Proserpina — yang kisahnya masing-masing terbuka setelah kisah Gradriel selesai."
   };
   if (STORIES[p.slug]) {
@@ -236,7 +238,8 @@ function render(p, stats, releases, builds, projects) {
     "phantom-kingdom-portable": ["Dialog cerita dan percakapan NPC", "Menu dan pesan sistem", "Deskripsi item, skill, dan karakter"],
     "innocent-life": ["Dialog cerita", "Deskripsi item dan alat", "Menu dan pesan sistem"],
     "princess-crown": ["Dialog cerita dan narasi", "Deskripsi item", "Menu, tempur, dan pesan sistem"],
-    "shining-ark": ["Dialog cerita dan percakapan kota/toko", "Menu, tutorial, dan pesan tempur", "Deskripsi item, senjata, misi, dan objektif"]
+    "shining-ark": ["Dialog cerita dan percakapan kota/toko", "Menu, tutorial, dan pesan tempur", "Deskripsi item, senjata, misi, dan objektif"],
+    "wild-arms-xf": ["Dialog cerita dan tutorial tempur", "Menu, sistem, dan bantuan", "Deskripsi skill, item, kelas, dan syarat quest"]
   };
   if (TRANSLATED[p.slug]) {
     root.appendChild(el("h4", "gp-h", "Yang diterjemahkan"));
@@ -413,6 +416,13 @@ function ensureShiningArk(parts) {
   }
   return parts;
 }
+function ensureWildArmsXF(parts) {
+  if (!parts[0].some(function (x) { return x.slug === "wild-arms-xf" || x.id === 30; })) {
+    parts[0] = parts[0].concat([{ id: 30, slug: "wild-arms-xf", name: "Wild Arms XF", status: "working", cover_url: "../assets/wild-arms-xf.jpg" }]);
+    parts[1] = parts[1].concat([{ project_id: 30, total_raw: 16531, total_in_scope: 16531, translated: 16531, coverage_pct: 100, final_count: 0, final_pct: 0, draft_count: 16531, review_count: 0, untranslated: 0, held_count: 0 }]);
+  }
+  return parts;
+}
 function ensureLaPucelle(parts) {
   if (!parts[0].some(function (x) { return x.slug === "la-pucelle-ragnarok" || x.id === 24; })) {
     parts[0] = parts[0].concat([{ id: 24, slug: "la-pucelle-ragnarok", name: "La Pucelle: Ragnarok", status: "working", cover_url: "../assets/la-pucelle-ragnarok.jpg?v=2" }]);
@@ -448,7 +458,7 @@ function ensureInnocentLife(parts) {
   return parts;
 }
 function renderParts(parts) {
-  parts = ensureShiningArk(ensurePrincessCrown(ensureInnocentLife(ensurePhantomKingdom(ensureGrowlanser(ensureLaPucelle(parts))))));
+  parts = ensureWildArmsXF(ensureShiningArk(ensurePrincessCrown(ensureInnocentLife(ensurePhantomKingdom(ensureGrowlanser(ensureLaPucelle(parts)))))));
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
   if (!p) return false;
