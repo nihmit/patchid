@@ -151,9 +151,14 @@ function render(p, stats, releases, builds, projects) {
   }
 
   var nameRow = el("div", "title-row");
-  var dot = el("span", ready ? "dot-ready" : "dot-pending");
-  nameRow.appendChild(dot);
+  var RECENT_UPDATES = { "popolocrois": "2027-01-02" };
+  var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
+  if (!hasUpdate) {
+    var dot = el("span", ready ? "dot-ready" : "dot-pending");
+    nameRow.appendChild(dot);
+  }
   nameRow.appendChild(el("h3", null, p.name));
+  if (hasUpdate) nameRow.appendChild(el("span", "update-label", "UPDATE"));
   root.appendChild(nameRow);
 
   var btns = el("div", "btn-duo gp-btns");
