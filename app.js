@@ -106,9 +106,9 @@ var DOWNLOADS_FALLBACK = {
     md5Iso: "667a4e3a1ee103df74c3442be1b97940"
   },
   "popolocrois": {
-    version: "v6", size: "3,73 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/popolocrois-v6/PoPoLoCrois_ID_v6.xdelta",
-    md5Patch: "9653bf66542577b67e50dac107a0bd7f", crc32: "e0f94bd9",
+    version: "v11", size: "3,74 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/popolocrois-v11/PoPoLoCrois_ID_v11.xdelta",
+    md5Patch: "6e328202e4ed8c3fe2f4d6d682c6c7ad", crc32: "9f3a29b4",
     md5Iso: "2881ef285d3ad2233237d7aa912155c5"
   }
 };
@@ -124,7 +124,7 @@ var DOWNLOAD_COUNT_FALLBACK = {
   "persona3-v7/Persona3_ID_v7.xdelta": 18,
   "lunar-v7/Lunar_ID_v7.xdelta": 7,
   "ys-felghana-v3/Ys_Felghana_ID_v3.xdelta": 20,
-  "popolocrois-v6/PoPoLoCrois_ID_v6.xdelta": 15,
+  "popolocrois-v11/PoPoLoCrois_ID_v11.xdelta": 0,
   "star-ocean-v12/StarOceanSE_ID_v12.xdelta": 15,
   "brave-v6/Brave_ID_v6.xdelta": 18,
   "crimson-v14/Crimson_ID_v14.xdelta": 18,
