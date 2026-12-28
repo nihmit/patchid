@@ -433,15 +433,15 @@ try {
 } catch (e) {}
 if (!renderedCache) { try { renderedCache = renderParts(FALLBACK_PARTS); } catch (e) {} }
 Promise.all([
-  rest("projects?select=id,slug,name,status,cover_url"),
-  rest("project_statistics?select=project_id,total_raw,total_in_scope,translated,coverage_pct,final_count,final_pct,draft_count,review_count,untranslated,held_count"),
-  rest("releases?select=project_id,published,released_at,version_label,download_url&published=eq.true"),
-  rest("patch_builds?select=project_id,built_at,version_label&order=built_at.desc&limit=100")
+  "projects?select=id,slug,name,status,cover_url",
+  "project_statistics?select=project_id,total_raw,total_in_scope,translated,coverage_pct,final_count,final_pct,draft_count,review_count,untranslated,held_count",
+  "releases?select=project_id,published,released_at,version_label,download_url&published=eq.true",
+  "patch_builds?select=project_id,built_at,version_label&order=built_at.desc&limit=100"
 ].map(function (path) { return rest(path).catch(function () { return []; }); })).then(function (parts) {
   parts = ensureWildArmsXF(ensureShiningArk(ensurePrincessCrown(ensureInnocentLife(ensurePhantomKingdom(ensureGrowlanser(ensureLaPucelle(parts)))))));
   var projects = parts[0];
   var p = projects.filter(function (x) { return x.slug === SLUG; })[0];
-  if (!p) { document.getElementById("game-root").textContent = "Game tidak ditemukan."; return; }
+  if (!p) { if (!renderedCache) document.getElementById("game-root").textContent = "Game tidak ditemukan."; return; }
   var stats = parts[1].filter(function (s) { return s.project_id === p.id; })[0] || null;
   var releases = parts[2].filter(function (r) { return r.project_id === p.id; });
   var builds = parts[3].filter(function (b) { return b.project_id === p.id; });
