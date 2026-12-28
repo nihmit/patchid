@@ -120,6 +120,14 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://nihmit.github.io/patchid/shining-ark/</loc></url>
-  <url><loc>https://nihmit.github.io/patchid/wild-arms-xf/</loc></url>
+  <url>
+    <loc>https://nihmit.github.io/patchid/shining-ark/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nihmit.github.io/patchid/wild-arms-xf/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
