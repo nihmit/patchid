@@ -1511,8 +1511,8 @@ function fetchLive() {
     ["projects", "projects?select=id,slug,name,status,status_label,platform,region,game_code,cover_url,note"],
     ["stats", "project_statistics?select=project_id,total_raw,total_in_scope,translated,coverage_pct,final_count,final_pct,draft_count,review_count,untranslated,held_count,synced_at"],
     ["releases", "releases?select=id,project_id,published,released_at,version_label,download_url,file_size,md5_patch,crc32_patched_iso,md5_source_iso,playtest_pass_count&published=eq.true"],
-    ["builds", "patch_builds?select=project_id,built_at,version_label,xdelta_size,verification_status,playtest_pass_count&order=built_at.desc&limit=500"],
-    ["events", "activity_events?select=project_id,kind,summary,occurred_at&kind=eq.translation&order=occurred_at.desc&limit=60"],
+    ["builds", "patch_builds?select=project_id,built_at,version_label,xdelta_size,verification_status,playtest_pass_count&order=built_at.desc&limit=100"],
+    ["events", "activity_events?select=project_id,kind,summary,occurred_at&kind=eq.translation&order=occurred_at.desc&limit=40"],
     ["sync", "sync_status?select=last_sync_at&id=eq.1"]
   ];
   return Promise.all(endpoints.map(function (e) {
@@ -1627,5 +1627,5 @@ document.addEventListener("DOMContentLoaded", function () {
   initRequestModal();
   fetchDownloadCounts();
   initRealtime();
-  setInterval(function () { fetchLive().catch(function () { /* diam */ }); }, 120000);
+  setInterval(function () { if (!document.hidden) fetchLive().catch(function () { /* diam */ }); }, 300000);
 });
