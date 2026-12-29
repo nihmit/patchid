@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "games": [
   {
    "name": "Persona 3 Portable",
@@ -72,18 +72,6 @@
    "status": "ready",
    "statusLabel": "Siap unduh",
    "note": "Patch v3 sudah rilis; unduh di kartu atas."
-  },
-  {
-   "name": "7th Dragon 2020",
-   "slug": "7th-dragon-2020",
-   "code": "NPJH50459",
-   "pct": 100,
-   "translated": 11921,
-   "total": 11921,
-   "final": 11721,
-   "status": "testing",
-   "statusLabel": "Dalam proses",
-   "note": "Menunggu uji main."
   },
   {
    "name": "Trails in the Sky",

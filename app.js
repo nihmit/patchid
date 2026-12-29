@@ -165,7 +165,6 @@ var COVER_SLIDESHOWS = {
   "lunar-silver-star-harmony": ["assets/lunar-shot-1.jpg", "assets/lunar-shot-2.jpg", "assets/lunar-shot-3.jpg"],
   "brandish-the-dark-revenant": ["assets/brandish-shot-1.jpg", "assets/brandish-shot-2.jpg", "assets/brandish-shot-3.jpg"],
   "mystic-chronicles": ["assets/mystic-shot-1.jpg", "assets/mystic-shot-2.jpg", "assets/mystic-shot-3.jpg"],
-  "7th-dragon-2020": ["assets/7th-dragon-shot-1.jpg", "assets/7th-dragon-shot-2.jpg", "assets/7th-dragon-shot-3.jpg", "assets/7th-dragon-shot-4.jpg", "assets/7th-dragon-shot-5.jpg"],
   "popolocrois": ["assets/popolocrois-shot-1.jpg", "assets/popolocrois-shot-2.jpg", "assets/popolocrois-shot-3.jpg", "assets/popolocrois-shot-4.jpg", "assets/popolocrois-shot-5.jpg"],
   "crimson-gem-saga": ["assets/crimson-shot-1.jpg", "assets/crimson-shot-2.jpg", "assets/crimson-shot-3.jpg", "assets/crimson-shot-4.jpg", "assets/crimson-shot-5.jpg"],
   "brave-story-new-traveler": ["assets/brave-shot-1.jpg", "assets/brave-shot-2.jpg", "assets/brave-shot-3.jpg", "assets/brave-shot-4.jpg", "assets/brave-shot-5.jpg"],
@@ -415,7 +414,6 @@ var GAME_INFO = {
   "lunar-silver-star-harmony": ["RPG", "USA", "2010", "Game Arts", "Xseed Games"],
   "brave-story-new-traveler": ["RPG", "USA", "2007", "Game Republic", "Xseed Games"],
   "brandish-the-dark-revenant": ["Action RPG", "USA", "2015", "Nihon Falcom", "Xseed Games"],
-  "7th-dragon-2020": ["RPG", "Japan", "2011", "Imageepoch", "Sega"],
   "popolocrois": ["RPG", "USA", "2005", "Epics / Sugar & Rockets", "Agetec"],
   "ys-the-oath-in-felghana": ["Action RPG", "USA", "2010", "Nihon Falcom", "Xseed Games"],
   "trails-in-the-sky": ["RPG", "USA", "2011", "Nihon Falcom", "Xseed Games"],
@@ -1340,6 +1338,12 @@ function rest(path) {
 }
 
 function applyData(data, source) {
+  /* 7th Dragon 2020 dihapus dari web (2026-12-30): saring dari data live,
+     cache lama, dan stats.json supaya tidak muncul lagi di Dalam proses. */
+  data.projects = (data.projects || []).filter(function (p) { return p.slug !== "7th-dragon-2020" && p.id !== 11; });
+  ["stats", "releases", "builds", "history", "events"].forEach(function (k) {
+    data[k] = (data[k] || []).filter(function (r) { return r.project_id !== 11; });
+  });
   /* La Pucelle: Ragnarok belum tersinkron dari Studio; tampilkan dari data
      lokal terverifikasi sampai sinkron manual memuat proyek 24. */
   if (!(data.projects || []).some(function (p) { return p.slug === "la-pucelle-ragnarok" || p.id === 24; })) {
