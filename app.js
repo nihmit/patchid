@@ -382,10 +382,10 @@ function verificationLabel(status) {
   return labels[status] || status || "—";
 }
 
-function buildEntry(b, latest) {
+function buildEntry(b, latest, hideVersion) {
   var entry = el("div", "build-entry" + (latest ? " latest" : ""));
   var head = el("div", "build-head");
-  head.appendChild(el("strong", null, b.version_label + " · " + fmtBytes(b.xdelta_size).replace(" (xdelta)", "")));
+  head.appendChild(el("strong", null, (hideVersion ? "" : b.version_label + " · ") + fmtBytes(b.xdelta_size).replace(" (xdelta)", "")));
   head.appendChild(el("span", "build-status" + (b.verification_status === "valid" ? " ready" : ""), verificationLabel(b.verification_status)));
   entry.appendChild(head);
   entry.appendChild(el("div", "build-date", fmtDate(b.built_at)));
@@ -451,7 +451,7 @@ function detailBlock(p) {
       if (released) { shown = released; heading = "Patch rilis"; }
     }
     if (heading !== "Patch rilis") det.appendChild(el("h4", null, heading));
-    det.appendChild(buildEntry(shown, true));
+    det.appendChild(buildEntry(shown, true, heading === "Patch rilis"));
   }
   return det;
 }
