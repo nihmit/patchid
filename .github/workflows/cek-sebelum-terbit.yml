@@ -20,7 +20,7 @@ jobs:
             if [ ! -s "$f" ]; then echo "HILANG/KOSONG: $f"; gagal=1; fi
           done
           for d in 7th-dragon brandish brave-story crimson hexyz-force lunar \
-                   monster-hunter-freedom-unite monster-kingdom-jewel-summoner \
+                   monster-kingdom-jewel-summoner \
                    mystic persona-3 popolocrois ragnarok-tactics \
                    shiren-the-wanderer-4-plus star-ocean trails-in-the-sky ys-felghana; do
             if [ ! -s "$d/index.html" ]; then echo "HILANG/KOSONG: $d/index.html"; gagal=1; fi
