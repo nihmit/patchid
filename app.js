@@ -192,19 +192,6 @@ function showSlide(cw, idx) {
   if (bgEl) bgEl.src = slides[next].src;
   cw.setAttribute("data-slide", String(next));
 }
-/* Satu pengatur global: majukan semua slideshow yang sedang tampil. */
-setInterval(function () {
-  if (document.hidden) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll(".cover-slideshow").forEach(function (cw) {
-    if (cw.getAttribute("data-auto-done") === "1") return;
-    if (Number(cw.getAttribute("data-paused-until") || 0) > Date.now()) return;
-    var cur = Number(cw.getAttribute("data-slide") || 0);
-    var total = cw.querySelectorAll(".cover-slide").length;
-    showSlide(cw, cur + 1);
-    if (total > 1 && cur + 1 >= total) cw.setAttribute("data-auto-done", "1");
-  });
-}, 4200);
 var ORDER = ["crimson-gem-saga", "persona-3-portable", "mystic-chronicles", "brandish-the-dark-revenant", "star-ocean-second-evolution", "lunar-silver-star-harmony", "brave-story-new-traveler"];
 
 var state = { projects: [], stats: {}, releases: {}, releaseKeys: {}, builds: {}, history: {}, events: [], downloadCounts: Object.assign({}, DOWNLOAD_COUNT_FALLBACK), lastSync: null, query: "", filter: "all", source: "memuat" };
@@ -525,11 +512,10 @@ function gameCard(p, withDownload) {
     dots.setAttribute("aria-hidden", "true");
     shots.forEach(function (_, i) { dots.appendChild(el("i", i === 0 ? "on" : null)); });
     cw.appendChild(dots);
-    /* Geser (sentuh/seret) untuk berpindah gambar; otomatis tetap berjalan sesudah jeda. */
+    /* Geser (sentuh/seret) untuk berpindah gambar secara manual. */
     var swipeStartX = null;
     cw.addEventListener("pointerdown", function (e) {
       swipeStartX = e.clientX;
-      cw.setAttribute("data-paused-until", String(Date.now() + 8000));
     });
     cw.addEventListener("pointerup", function (e) {
       if (swipeStartX == null) return;
@@ -538,7 +524,6 @@ function gameCard(p, withDownload) {
       if (Math.abs(dx) < 40) return;
       var cur = Number(cw.getAttribute("data-slide") || 0);
       showSlide(cw, cur + (dx < 0 ? 1 : -1));
-      cw.setAttribute("data-paused-until", String(Date.now() + 8000));
     });
     cw.addEventListener("pointercancel", function () { swipeStartX = null; });
     /* Titik indikator bisa diketuk untuk melompat ke gambar tertentu. */
@@ -546,7 +531,6 @@ function gameCard(p, withDownload) {
       var idx = Array.prototype.indexOf.call(dots.children, e.target);
       if (idx < 0) return;
       showSlide(cw, idx);
-      cw.setAttribute("data-paused-until", String(Date.now() + 8000));
     });
   } else {
     var img = el("img", "cover-main");
