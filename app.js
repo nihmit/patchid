@@ -437,20 +437,19 @@ function detailBlock(p) {
   var det = el("details", "checksum detail-stats");
   det.appendChild(el("summary", null, "Informasi Game"));
   var gi = GAME_INFO[p.slug] || ["RPG", "USA", "—", "—", "—"];
-  var downloadCount = downloadCountFor(p);
+  var release = downloadData(p);
   var rows = [
     ["Genre", gi[0]], ["Platform", "PSP"],
     ["Region", gi[1]], ["Tahun rilis", gi[2]],
     ["Developer", gi[3]], ["Publisher", gi[4]],
     ["Bahasa", "Indonesia (patch)"],
-    ["Unduhan", downloadCount != null ? fmt(downloadCount) : "—"]
+    ["Patch rilis", release && release.version ? release.version : "—"]
   ];
   var grid = el("div", "info-grid");
   rows.forEach(function (r) {
     var cell = el("div", "info-cell");
     cell.appendChild(el("div", "info-label", r[0]));
     var value = el("div", "info-value", r[1]);
-    if (r[0] === "Unduhan") value.setAttribute("data-download-count-project", String(p.id));
     cell.appendChild(value);
     grid.appendChild(cell);
   });
@@ -464,7 +463,7 @@ function detailBlock(p) {
       var released = builds.filter(function (b) { return b.version_label === d.version; })[0];
       if (released) { shown = released; heading = "Patch rilis"; }
     }
-    det.appendChild(el("h4", null, heading));
+    if (heading !== "Patch rilis") det.appendChild(el("h4", null, heading));
     det.appendChild(buildEntry(shown, true));
   }
   return det;
