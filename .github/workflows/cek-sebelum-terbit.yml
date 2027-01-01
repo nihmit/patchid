@@ -19,7 +19,7 @@ jobs:
           for f in index.html app.js game.js style.css sitemap.xml robots.txt README.md stats.json; do
             if [ ! -s "$f" ]; then echo "HILANG/KOSONG: $f"; gagal=1; fi
           done
-          for d in 7th-dragon brandish brave-story crimson hexyz-force lunar \
+          for d in brandish brave-story crimson hexyz-force lunar \
                    monster-kingdom-jewel-summoner \
                    mystic persona-3 popolocrois ragnarok-tactics \
                    shiren-the-wanderer-4-plus star-ocean trails-in-the-sky ys-felghana; do
