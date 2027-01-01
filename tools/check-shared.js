@@ -1,5 +1,5 @@
 // Audit #5: common.js satu-satunya sumber bersama; game.js tidak boleh
-// menduplikasi, dan 24 halaman game harus memuat common.js sebelum game.js.
+// menduplikasi, dan 23 halaman game harus memuat common.js sebelum game.js.
 const fs=require("fs"),path=require("path");
 let fail=0;
 const common=fs.readFileSync("common.js","utf8"),game=fs.readFileSync("game.js","utf8");
@@ -8,7 +8,7 @@ for(const name of ["SUPABASE_URL","SUPABASE_KEY","GAME_LINKS","GAME_PAGES"]){
   if(new RegExp("var "+name+" =").test(game)){console.error(name,"masih duplikat di game.js");fail=1;}
 }
 const pages=fs.readdirSync(".").filter(d=>fs.existsSync(path.join(d,"index.html"))&&fs.readFileSync(path.join(d,"index.html"),"utf8").includes("game.js"));
-if(pages.length!==24){console.error("halaman game",pages.length,"bukan 24");fail=1;}
+if(pages.length!==23){console.error("halaman game",pages.length,"bukan 23");fail=1;}
 for(const p of pages){
   const h=fs.readFileSync(path.join(p,"index.html"),"utf8");
   const ci=h.indexOf("../common.js"),gi=h.indexOf("../game.js");

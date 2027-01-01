@@ -418,7 +418,6 @@ var GAME_INFO = {
   "ys-the-oath-in-felghana": ["Action RPG", "USA", "2010", "Nihon Falcom", "Xseed Games"],
   "trails-in-the-sky": ["RPG", "USA", "2011", "Nihon Falcom", "Xseed Games"],
   "ragnarok-tactics": ["Tactical RPG", "USA", "2012", "Apollosoft", "Aksys Games"],
-  "monster-hunter-freedom-unite": ["Action RPG", "USA", "2009", "Capcom", "Capcom"],
   "monster-kingdom-jewel-summoner": ["RPG", "USA", "2007", "Gaia", "Atlus"],
   "hexyz-force": ["RPG", "USA", "2010", "Sting Entertainment", "Atlus"],
   "shiren-the-wanderer-4-plus": ["Roguelike RPG", "Japan", "2012", "Chunsoft", "Spike Chunsoft"],
