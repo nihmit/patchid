@@ -18,7 +18,8 @@ var GAME_VIDEOS = {
   "jeanne-darc": { src: "../assets/videos/jeanne-darc.mp4", poster: "../assets/videos/jeanne-darc-poster.jpg" },
   "phantom-kingdom-portable": { src: "../assets/videos/phantom-kingdom.mp4", poster: "../assets/videos/phantom-kingdom-poster.jpg" },
   "princess-crown": { src: "../assets/videos/princess-crown.mp4", poster: "../assets/videos/princess-crown-poster.jpg" },
-  "hexyz-force": { src: "../assets/videos/hexyz-force.mp4", poster: "../assets/videos/hexyz-force-poster.jpg" }
+  "hexyz-force": { src: "../assets/videos/hexyz-force.mp4", poster: "../assets/videos/hexyz-force-poster.jpg" },
+   "brandish-the-dark-revenant": { src: "../assets/videos/brandish.mp4", poster: "../assets/brandish-shot-1.jpg" }
 };
 function el(tag, cls, text) {
   var n = document.createElement(tag);
