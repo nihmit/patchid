@@ -19,9 +19,9 @@ var DOWNLOADS_FALLBACK = {
     extraNote: "Catatan: sebagian tanda tanya dialog dipertahankan sesuai batas byte game."
   },
   "mystic-chronicles": {
-    version: "v11", size: "8,72 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/mystic-v11/Mystic_ID_v11.xdelta",
-    md5Patch: "7fb15b2329f30d9dd974e5dbae8bdc69", crc32: "1749619d",
+    version: "v21", size: "8,67 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/mystic-v21/Mystic_ID_v21.xdelta",
+    md5Patch: "d0aa2f3e5119a01a084cc675ee15ff26", crc32: "a1c627e7",
     md5Iso: "e5e21ca5bc966878d859c32dee058908"
   },
   "crimson-gem-saga": {
@@ -145,7 +145,7 @@ var DOWNLOAD_COUNT_FALLBACK = {
   "star-ocean-v12/StarOceanSE_ID_v12.xdelta": 15,
   "brave-v6/Brave_ID_v6.xdelta": 18,
   "crimson-v14/Crimson_ID_v14.xdelta": 18,
-  "mystic-v11/Mystic_ID_v11.xdelta": 19,
+  "mystic-v21/Mystic_ID_v21.xdelta": 28,
   "brandish-v25/Brandish_ID_v25.xdelta": 22,
   "shiren-v4/Shiren4_ID_v4.xdelta": 9,
   "jeanne-darc-v9/JeanneDArc_ID_v9.xdelta": 0,
@@ -164,7 +164,7 @@ var COVER_SLIDESHOWS = {
   "persona-3-portable": ["assets/persona-3-portable-shot-1.jpg", "assets/persona-3-portable-shot-2.jpg", "assets/persona-3-portable-shot-3.jpg", "assets/persona-3-portable-shot-4.jpg", "assets/persona-3-portable-shot-5.jpg"],
   "lunar-silver-star-harmony": ["assets/lunar-shot-1.jpg", "assets/lunar-shot-2.jpg", "assets/lunar-shot-3.jpg"],
   "brandish-the-dark-revenant": ["assets/brandish-shot-1.jpg", "assets/brandish-shot-2.jpg", "assets/brandish-shot-3.jpg", "assets/brandish-shot-4.jpg", "assets/brandish-shot-5.jpg"],
-  "mystic-chronicles": ["assets/mystic-shot-1.jpg", "assets/mystic-shot-2.jpg", "assets/mystic-shot-3.jpg"],
+  "mystic-chronicles": ["assets/mystic-shot-2.jpg", "assets/mystic-shot-3.jpg", "assets/mystic-shot-4.jpg", "assets/mystic-shot-5.jpg", "assets/mystic-shot-6.jpg"],
   "popolocrois": ["assets/popolocrois-shot-1.jpg", "assets/popolocrois-shot-2.jpg", "assets/popolocrois-shot-3.jpg", "assets/popolocrois-shot-4.jpg", "assets/popolocrois-shot-5.jpg"],
   "crimson-gem-saga": ["assets/crimson-shot-1.jpg", "assets/crimson-shot-2.jpg", "assets/crimson-shot-3.jpg", "assets/crimson-shot-4.jpg", "assets/crimson-shot-5.jpg"],
   "brave-story-new-traveler": ["assets/brave-shot-1.jpg", "assets/brave-shot-2.jpg", "assets/brave-shot-3.jpg", "assets/brave-shot-4.jpg", "assets/brave-shot-5.jpg"],
@@ -553,7 +553,7 @@ function gameCard(p, withDownload) {
 
   var body = el("div", "card-body");
   var titleRow = el("div", "title-row");
-  var RECENT_UPDATES = { "popolocrois": "2027-01-02", "brandish-the-dark-revenant": "2027-01-07" };
+  var RECENT_UPDATES = { "popolocrois": "2027-01-02", "brandish-the-dark-revenant": "2027-01-07", "mystic-chronicles": "2027-01-07" };
   var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
   if (!hasUpdate) {
     var nameDot = badge(p.status, p.status_label);
