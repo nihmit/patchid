@@ -19,7 +19,7 @@ var GAME_VIDEOS = {
   "phantom-kingdom-portable": { src: "../assets/videos/phantom-kingdom.mp4", poster: "../assets/videos/phantom-kingdom-poster.jpg" },
   "princess-crown": { src: "../assets/videos/princess-crown.mp4", poster: "../assets/videos/princess-crown-poster.jpg" },
   "hexyz-force": { src: "../assets/videos/hexyz-force.mp4", poster: "../assets/videos/hexyz-force-poster.jpg" },
-   "brandish-the-dark-revenant": { src: "../assets/videos/brandish.mp4?v=2", poster: "../assets/brandish-shot-1.jpg" }
+   "mystic-chronicles": { src: "../assets/videos/mystic.mp4", poster: "../assets/mystic-poster.jpg" }, "brandish-the-dark-revenant": { src: "../assets/videos/brandish.mp4?v=2", poster: "../assets/brandish-shot-1.jpg" }
 };
 function el(tag, cls, text) {
   var n = document.createElement(tag);
@@ -68,7 +68,7 @@ function render(p, stats, releases, builds, projects) {
   }
 
   var nameRow = el("div", "title-row");
-  var RECENT_UPDATES = { "popolocrois": "2027-01-02" };
+  var RECENT_UPDATES = { "popolocrois": "2027-01-02", "brandish-the-dark-revenant": "2027-01-07", "mystic-chronicles": "2027-01-07" };
   var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
   if (!hasUpdate) {
     var dot = el("span", ready ? "dot-ready" : "dot-pending");
@@ -132,7 +132,7 @@ function render(p, stats, releases, builds, projects) {
     "persona-3-portable": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, skill, dan Social Link"],
     "lunar-silver-star-harmony": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
     "brandish-the-dark-revenant": ["Dialog cerita", "Deskripsi item", "Menu dan teks sistem", "Teks toko", "Subtitle video"],
-    "mystic-chronicles": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, skill, dan misi"],
+    "mystic-chronicles": ["Dialog cerita dan percakapan NPC", "Deskripsi item, skill, dan misi", "Menu dan petunjuk permainan", "Teks toko", "Teks gambar menu"],
     "crimson-gem-saga": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
     "popolocrois": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
     "brave-story-new-traveler": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
