@@ -63,9 +63,9 @@ var DOWNLOADS_FALLBACK = {
     md5Iso: "0b69495ad8303f51dba079cfc9b97cc8"
   },
   "brandish-the-dark-revenant": {
-    version: "v8", size: "1,96 MB (xdelta)",
-    url: "https://github.com/nihmit/patchid/releases/download/brandish-v8/Brandish_ID_v8.xdelta",
-    md5Patch: "55cc98316b8c7921d0bfbb0e9bf279ff", crc32: "883ac659",
+    version: "v25", size: "31,53 MB (xdelta)",
+    url: "https://github.com/nihmit/patchid/releases/download/brandish-v25/Brandish_ID_v25.xdelta",
+    md5Patch: "d46b346ae29d33726855a32bf4eb8aab", crc32: "ec7a93fd",
     md5Iso: "e1917af29b9f1bd71dab6a975416ad78"
   },
   "ragnarok-tactics": {
@@ -146,7 +146,7 @@ var DOWNLOAD_COUNT_FALLBACK = {
   "brave-v6/Brave_ID_v6.xdelta": 18,
   "crimson-v14/Crimson_ID_v14.xdelta": 18,
   "mystic-v11/Mystic_ID_v11.xdelta": 19,
-  "brandish-v8/Brandish_ID_v8.xdelta": 13,
+  "brandish-v25/Brandish_ID_v25.xdelta": 22,
   "shiren-v4/Shiren4_ID_v4.xdelta": 9,
   "jeanne-darc-v9/JeanneDArc_ID_v9.xdelta": 0,
   "phantom-kingdom-v9/Phantom_ID_v9.xdelta": 0,
@@ -553,7 +553,7 @@ function gameCard(p, withDownload) {
 
   var body = el("div", "card-body");
   var titleRow = el("div", "title-row");
-  var RECENT_UPDATES = { "popolocrois": "2027-01-02" };
+  var RECENT_UPDATES = { "popolocrois": "2027-01-02", "brandish-the-dark-revenant": "2027-01-07" };
   var hasUpdate = RECENT_UPDATES[p.slug] && new Date() < new Date(RECENT_UPDATES[p.slug] + "T23:59:59+09:00");
   if (!hasUpdate) {
     var nameDot = badge(p.status, p.status_label);
