@@ -130,7 +130,7 @@ function render(p, stats, releases, builds, projects) {
     "star-ocean-second-evolution": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
     "persona-3-portable": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, skill, dan Social Link"],
     "lunar-silver-star-harmony": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
-    "brandish-the-dark-revenant": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
+    "brandish-the-dark-revenant": ["Dialog cerita", "Deskripsi item", "Menu dan teks sistem", "Teks toko", "Subtitle video"],
     "mystic-chronicles": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item, skill, dan misi"],
     "crimson-gem-saga": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
     "popolocrois": ["Dialog cerita dan percakapan NPC", "Menu dan petunjuk permainan", "Deskripsi item dan skill"],
